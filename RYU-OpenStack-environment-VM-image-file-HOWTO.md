@@ -176,7 +176,7 @@ NOTE: the results depends on your setup
 
     $ euca-describe-images
     IMAGE   aki-00000001    None (cirros-0.3.0-x86_64-uec-kernel)         available                           public                  kernel                  instance-store
-    IMAGE   ari-00000002    None (cirros-0.3.0-x86_64-uec-ramdisk)          available       public                  ramdisk                 instance-store
+    IMAGE   ari-00000002    None (cirros-0.3.0-x86_64-uec-ramdisk)        available       public                  ramdisk                 instance-store
     IMAGE   ami-00000003    None (cirros-0.3.0-x86_64-uec)          available      public                   machine aki-00000001    ari-00000002    instance-store
 
 Run the guest VM instance by "demo" user
