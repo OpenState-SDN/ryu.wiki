@@ -194,7 +194,8 @@ If you'd like to run on specificied compute node, you can use
     # in the above example, ryu-all, ryu-comp-1, ryu-comp-2
 
 Run the instance by mode user like
-    $ . ./eucarc mode mode
-    $ euca-run-instance -t m1.tiny ami-00000003
+
+     $ . ./eucarc mode mode
+     $ euca-run-instance -t m1.tiny ami-00000003
 
 Now you have instances in demo/mode tenants. Operate on them as usual.
