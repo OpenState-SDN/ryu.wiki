@@ -129,9 +129,9 @@ the all-in-one node VM.
 After succesful run of stack.sh on the all-in-one node (i.e. step 5),
 you'll have eucarc and openrc in the devstack directory.
 
-GUI example
+###GUI example
 
-* Run your web browser and connect to http://192.168.122.10. (you need to use <ip address of all-in-one> here). Then you'll see the dashboard login screen.
+* Run your web browser and connect to http://192.168.122.10. (you need to use "ip address of all-in-one" here). Then you'll see the dashboard login screen.
 * login as admin
     user: admin
     pass: admin
@@ -148,9 +148,9 @@ GUI example
 * press VNC tab, then you'll have the login console of the guest VM instance
 * operate in the guest VM instance. do what you want
 
-Command line example
+###Command line example
 On all-in-one node
-note that In this example euca2ools is used. Off course nova-client can also be used if you like. Please refer to devstack and nova document for details.
+Note that In this example euca2ools is used. Off course nova-client can also be used if you like. Please refer to devstack and nova document for details.
 
     $ cd devstack
     $ ls eucarc openrc
