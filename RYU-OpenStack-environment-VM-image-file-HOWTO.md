@@ -2,15 +2,15 @@
 
 ## 1. Introduction
 
-Setting up an OpenStack Nova environment is not easy. This VM image
-file enable you to easily set up Nova environment with ryu in your
+It's not easy to set up an OpenStack Nova environment. This VM image
+file enables you to easily set up Nova environment with Ryu in your
 desktop machine. Several KVM instances run on your machine. They work
 like a multi-node OpenStack environment. We tested this VM image file
 on ubuntu12.04 (you need to install virtinst package). But the file
 might work fine too on other distributions.
 
 A multi-node environment consists of a single all-in-one node and
-several compute nodes. The all-in-one node provides all the service of
+several compute nodes. The all-in-one node provides all the services of
 Nova (also works as a compute node). You can add as many compute nodes
 as you like. We give an instruction how to set up a multi-node
 environment consisting of two nodes: one all-in-one node and one
@@ -35,7 +35,7 @@ Then you copy it to appropriate places:
     $ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu2.qcow2
 
 
-## 3. Seting up an all-in-on node VM
+## 3. Setting up an all-in-on node VM
 
 Use 'virt-install' tool:
 
