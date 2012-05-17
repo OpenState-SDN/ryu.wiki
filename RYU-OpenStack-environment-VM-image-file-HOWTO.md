@@ -135,14 +135,14 @@ After succesful run of stack.sh on the all-in-one node (i.e. step 5),
 you'll have eucarc and openrc in the devstack directory.
 
 GUI example
-1. Run your web browser and connect to http://<ip address of all-in-one>/
-  Then you'll see the dashboard login screen.
-2. login as admin
+* Run your web browser and connect to http://<ip address of all-in-one>/
+   Then you'll see the dashboard login screen.
+* login as admin
   user: admin
   pass: admin
   Now you can operate on it.
-3. press project tab and select project name to demo or mode
-4. press instances & volumes button
+* press project tab and select project name to demo or mode
+* press instances & volumes button
 * press launch instance
   Then you'll have a dialog
 * Input server name and press launch instance button
@@ -150,53 +150,53 @@ GUI example
   Then you'll have a guest VM instance in demo/mode
 * wait the instance boots up
 * press the instance name, then switches to instance the detail screen
-- press VNC tab, then you'll have the login console of the guest VM instance
-- operate in the guest VM instance. do what you want
+* press VNC tab, then you'll have the login console of the guest VM instance
+* operate in the guest VM instance. do what you want
 
 Command line example
 On all-in-one node
-NOTE: In this example euca2ools is used. Off course nova-client can also be
-      used if you like. Please refer to devstack and nova document for
-      details.
+note that In this example euca2ools is used. Off course nova-client can also be used if you like. Please refer to devstack and nova document for details.
 
-$ cd devstack
-$ ls eucarc openrc
-eucarc  openrc
-$ . ./eucarc admin admin
-$ euca-describe-availability-zones 
-AVAILABILITYZONE        nova    available
-$ euca-describe-availability-zones verbos
-AVAILABILITYZONE        nova    available
-AVAILABILITYZONE        |- ryu-all
-AVAILABILITYZONE        | |- nova-compute       enabled :-) 2012-05-16 17:19:18
-AVAILABILITYZONE        | |- nova-cert  enabled :-) 2012-05-16 17:19:18
-AVAILABILITYZONE        | |- nova-volume        enabled :-) 2012-05-16 17:19:19
-AVAILABILITYZONE        | |- nova-scheduler     enabled :-) 2012-05-16 17:19:23
-AVAILABILITYZONE        | |- nova-network       enabled :-) 2012-05-16 17:19:23
-AVAILABILITYZONE        | |- nova-consoleauth   enabled :-) 2012-05-16 17:19:17
-AVAILABILITYZONE        |- ryu-comp-1
-AVAILABILITYZONE        | |- nova-compute       enabled :-) 2012-05-16 17:19:21
-AVAILABILITYZONE        |- ryu-comp-2
-AVAILABILITYZONE        | |- nova-compute       enabled :-) 2012-05-16 17:19:17
-# NOTE: the results depends on your setup
-$ euca-describe-images 
-IMAGE   aki-00000001    None (cirros-0.3.0-x86_64-uec-kernel)           available       public                  kernel                  instance-store
-IMAGE   ari-00000002    None (cirros-0.3.0-x86_64-uec-ramdisk)          available       public                  ramdisk                 instance-store
-IMAGE   ami-00000003    None (cirros-0.3.0-x86_64-uec)          available      public                   machine aki-00000001    ari-00000002    instance-store
+`$ cd devstack`
+`$ ls eucarc openrc`
+`eucarc  openrc`
+`$ . ./eucarc admin admin`
+`$ euca-describe-availability-zones` 
+`AVAILABILITYZONE        nova    available`
+`$ euca-describe-availability-zones verbos`
+`AVAILABILITYZONE        nova    available`
+`AVAILABILITYZONE        |- ryu-all`
+`AVAILABILITYZONE        | |- nova-compute       enabled :-) 2012-05-16 17:19:18`
+`AVAILABILITYZONE        | |- nova-cert  enabled :-) 2012-05-16 17:19:18`
+`AVAILABILITYZONE        | |- nova-volume        enabled :-) 2012-05-16 17:19:19`
+`AVAILABILITYZONE        | |- nova-scheduler     enabled :-) 2012-05-16 17:19:23`
+`AVAILABILITYZONE        | |- nova-network       enabled :-) 2012-05-16 17:19:23`
+`AVAILABILITYZONE        | |- nova-consoleauth   enabled :-) 2012-05-16 17:19:17`
+`AVAILABILITYZONE        |- ryu-comp-1`
+`AVAILABILITYZONE        | |- nova-compute       enabled :-) 2012-05-16 17:19:21`
+`AVAILABILITYZONE        |- ryu-comp-2`
+`AVAILABILITYZONE        | |- nova-compute       enabled :-) 2012-05-16 17:19:17`
+
+NOTE: the results depends on your setup
+
+`$ euca-describe-images`
+`IMAGE   aki-00000001    None (cirros-0.3.0-x86_64-uec-kernel)           available`       `public                  kernel                  instance-store`
+`IMAGE   ari-00000002    None (cirros-0.3.0-x86_64-uec-ramdisk)          available`       `public                  ramdisk                 instance-store`
+`IMAGE   ami-00000003    None (cirros-0.3.0-x86_64-uec)          available      public`                   `machine aki-00000001    ari-00000002    instance-store`
 
 Run the guest VM instance by "demo" user
 
-$ . ./eucarc demo demo
-$ euca-run-instance -t m1.tiny ami-00000003
-# Here ami-00000003 is obtained by the above euca-describe-images
-# and repeat this as you like
+`$ . ./eucarc demo demo`
+`$ euca-run-instance -t m1.tiny ami-00000003`
+
+Here ami-00000003 is obtained by the above euca-describe-images and repeat this as you like
 
 If you'd like to run on specificied compute node, you can use
-$ euca-run-instance -t m1.tiny -z nova:$NODE ami-00000003
-# -z <zone name>:<node name>
-# the zone is obtained by euca-describe-availability-zone
-# the compute node name is obtained by euca-describe-availability-zone verbose
-# in the above example, ryu-all, ryu-comp-1, ryu-comp-2
+`$ euca-run-instance -t m1.tiny -z nova:$NODE ami-00000003`
+`# -z <zone name>:<node name>`
+`# the zone is obtained by euca-describe-availability-zone`
+`# the compute node name is obtained by euca-describe-availability-zone verbose`
+`# in the above example, ryu-all, ryu-comp-1, ryu-comp-2`
 
 Run the instance by mode user like
 $ . ./eucarc mode mode
