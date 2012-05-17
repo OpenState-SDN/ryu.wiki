@@ -31,61 +31,57 @@ The downloading automatically starts (the size is 217.9 MB).
 
 Then you copy it to appropriate places:
 
-`$ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu1.qcow2`
-
-`$ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu2.qcow2`
+    $ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu1.qcow2
+    $ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu2.qcow2
 
 
 ## 3. Seting up an all-in-on node VM
 
 Use 'virt-install' tool:
 
-`$ sudo virt-install --name ryu1 --ram 1024 --vcpus 1 --import --os-type linux \`
-`  --os-variant ubuntuprecise --disk path=/var/lib/libvirt/images/ryu1.qcow2 \`
-`  --network network=default --hvm --virt-type kvm --arch x86_64 --nographics`
+    $ sudo virt-install --name ryu1 --ram 1024 --vcpus 1 --import --os-type linux \
+      --os-variant ubuntuprecise --disk path=/var/lib/libvirt/images/ryu1.qcow2 \
+      --network network=default --hvm --virt-type kvm --arch x86_64 --nographics
 
 A new VM is created and automatically starts up. You should see a
 login prompt. When "Escape character is ^]" message shows up, press
 the Enter key:
 
->  Starting install...
->  Creating domain...
->  Connected to domain ryuvm
->  Escape character is ^]    <------------- press [Enter]
->  
->  Ubuntu 12.04 LTS ryu ttyS0
->  
->  ryu login:
+    Starting install...
+    Creating domain...
+    Connected to domain ryuvm
+    Escape character is ^]    <------------- press [Enter]
+    Ubuntu 12.04 LTS ryu ttyS0
+    ryu login:
 
 Log in with the username 'ubuntu' and the password 'ubuntu'
-
 
 ##4. Configurating the all-in-one node VM
 
 First, you need to configure the IP address; change
 /etc/network/intarefaces file to use a static IP instead of DHCP.
 
-`$ sudo vi /etc/network/intarefaces`
+    $ sudo vi /etc/network/intarefaces
 
 This instruction uses 192.168.122/24 subnet and uses 192.168.122.10
 for the all-in-one node. You need to modify /etc/network/interfaces
 file in the following way:
 
->iface eth0 inet static
->        address 192.168.122.10
->        netmask 255.255.255.0
->        gateway 192.168.122.1
->        dns-nameservers 192.168.122.1
+    iface eth0 inet static
+         address 192.168.122.10
+         netmask 255.255.255.0
+         gateway 192.168.122.1
+         dns-nameservers 192.168.122.1
 
 Secondly, change the hostname ('ryu' by default). This is optional
 though.
 
-`$ sudo sh -c 'echo ryu1 > /etc/hostname'`
-`$ sudo sed -i 's/ryu/ryu1/g' /etc/hosts`
+    $ sudo sh -c 'echo ryu1 > /etc/hostname'
+    $ sudo sed -i 's/ryu/ryu1/g' /etc/hosts
 
 Then reboot the VM.
 
-`$ sudo reboot`
+    $ sudo reboot
 
 
 ##5. Starting devstack
@@ -97,19 +93,18 @@ The VM starts up, again log in with "ubuntu" user and ""ubuntu"
 password. You need to modify ~/devstack/localrc file to set
 "SERVICE_HOST" valuable:
 
-`$ cd devstack`
-`$ vi localrc`
+    $ cd devstack
+    $ vi localrc
 
 You need to set SERVICE_HOST to the IP address of the all-in-one node
 VM. We need to use 192.168.122.10. Make sure localrc file includes the
 following line:
 
-`SERVICE_HOST=192.168.122.10`
+   SERVICE_HOST=192.168.122.10
 
 Now you are ready to start devstack:
 
-`$ ./stack.sh`
-
+    $ ./stack.sh
 
 ##6. Setting up compute node(s)
 
@@ -118,11 +113,11 @@ all-in-one node. You need to use a different IP address in the same
 subnet.  For example, you can use the following etc/network/interfaces
 file for the second node:
 
->iface eth0 inet static
->        address 192.168.122.10
->        netmask 255.255.255.0
->        gateway 192.168.122.1
->        dns-nameservers 192.168.122.1
+    iface eth0 inet static
+         address 192.168.122.10
+         netmask 255.255.255.0
+         gateway 192.168.122.1
+         dns-nameservers 192.168.122.1
 
 You also need to modify ~/devstack/localrc file to set "SERVICE_HOST"
 valuable. Note that you need to set SERVICE_HOST to the IP address of
@@ -135,13 +130,13 @@ After succesful run of stack.sh on the all-in-one node (i.e. step 5),
 you'll have eucarc and openrc in the devstack directory.
 
 GUI example
-* Run your web browser and connect to http://<ip address of all-in-one>/
-   Then you'll see the dashboard login screen.
-* login as admin
++ Run your web browser and connect to http://<ip address of all-in-one>/
+  Then you'll see the dashboard login screen.
++ login as admin
   user: admin
   pass: admin
   Now you can operate on it.
-* press project tab and select project name to demo or mode
++ press project tab and select project name to demo or mode
 * press instances & volumes button
 * press launch instance
   Then you'll have a dialog
