@@ -130,15 +130,15 @@ After succesful run of stack.sh on the all-in-one node (i.e. step 5),
 you'll have eucarc and openrc in the devstack directory.
 
 GUI example
-+ Run your web browser and connect to http://<ip address of all-in-one>/
-  Then you'll see the dashboard login screen.
-+ login as admin
-  user: admin
-  pass: admin
-  Now you can operate on it.
+
+* Run your web browser and connect to http://192.168.122.10. (you need to use <ip address of all-in-one> here). Then you'll see the dashboard login screen.
+* login as admin
+    user: admin
+    pass: admin
+    Now you can operate on it.
 + press project tab and select project name to demo or mode
-* press instances & volumes button
-* press launch instance
+- press instances & volumes button
+- press launch instance
   Then you'll have a dialog
 * Input server name and press launch instance button
   (customize other parameter as you like)
