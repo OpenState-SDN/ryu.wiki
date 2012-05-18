@@ -114,7 +114,7 @@ subnet.  For example, you can use the following etc/network/interfaces
 file for the second node:
 
     iface eth0 inet static
-         address 192.168.122.10
+         address 192.168.122.11
          netmask 255.255.255.0
          gateway 192.168.122.1
          dns-nameservers 192.168.122.1
