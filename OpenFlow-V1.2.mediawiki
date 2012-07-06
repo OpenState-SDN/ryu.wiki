@@ -1,0 +1,82 @@
+= Test Results of Ryu with Open vSwtich =
+
+
+== Matches ==
+
+{|
+! !! OVS !! Test !! Result !! issue
+|-
+| Ingress Port || Yes || Yes || OK || -
+|-
+| Metadata || No || No || - || -
+|-
+| Physical Port || No || No || - || -
+|-
+| Ether Source || Yes || Yes || OK || -
+|-
+| Ether Destination || Yes || Yes || OK || -
+|-
+| Ether Type || Yes || Yes || OK || -
+|-
+| VLAN Id || WIP || No || - || -
+|-
+| VLAN PCP (VLAN Priority) || WIP || No || - || -
+|-
+| VLAN TCI || N/A || N/A || - || -
+|-
+| IPv4 DSCP (IPv4 ToS) || Yes || Yes || OK || -
+|-
+| IP ECN || Yes || Yes || OK || -
+|-
+| IP Proto || Yes || Yes || OK || -
+|-
+| IPv4 Source || Yes || Yes || OK || -
+|-
+| IPv4 Destination || Yes || Yes || OK || -
+|-
+| TCP Source Port || Yes || Yes || OK || -
+|-
+| TCP Destination Port || Yes || Yes || OK || -
+|-
+| UDP Source Port || Yes || Yes || OK || -
+|-
+| UDP Destination Port || Yes || Yes || OK || -
+|-
+| SCTP Source Port || Yes || Yes || N/A || ovs doesn't support sctp yet
+|-
+| SCTP Destination Port || Yes || Yes || N/A || ovs doesn't support sctp yet
+|-
+| ICMPv4 Type || Yes || Yes || OK || -
+|-
+| ICMPv4 Code || Yes || Yes || OK || -
+|-
+| ARP Opcode || Yes || Yes || OK || -
+|-
+| ARP SPA || Yes || No || - || -
+|-
+| ARP TPA || Yes || No || - || -
+|-
+| ARP SHA || Yes || No || - || -
+|-
+| ARP THA || Yes || No || - || -
+|-
+| IPv6 Source || Yes || No || - || -
+|-
+| IPv6 Destination || Yes || No || - || -
+|-
+| IPv6 Flow Label || Yes || No || - || -
+|-
+| ICMPv6 Type || Yes || No || - || -
+|-
+| ICMPv6 Code || Yes || No || - || -
+|-
+| IPv6 ND Target || Yes || No || - || -
+|-
+| IPv6 ND SLL || Yes || No || - || -
+|-
+| IPv6 ND TLL || Yes || No || - || -
+|-
+| MPLS Label || WIP || No || - || -
+|-
+| MPLS Traffic Class || WIP || No || - || -
+|}
