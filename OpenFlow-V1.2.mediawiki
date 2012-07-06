@@ -1,4 +1,4 @@
-== Test Results of Ryu with Open vSwtich ==
+== Test Results with Open vSwtich ==
 
 
 == Matches ==
