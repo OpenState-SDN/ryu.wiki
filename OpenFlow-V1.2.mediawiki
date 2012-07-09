@@ -18,7 +18,7 @@
 |-
 | Ether Type || Yes || Yes || OK || -
 |-
-| VLAN Id || WIP || Yes || NG || -
+| VLAN Id || WIP || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
 |-
 | VLAN PCP (VLAN Priority) || WIP || Yes || OK || -
 |-
@@ -40,9 +40,9 @@
 |-
 | UDP Destination Port || Yes || Yes || OK || -
 |-
-| SCTP Source Port || Yes || Yes || N/A || ovs doesn't support sctp yet
+| SCTP Source Port || Yes || Yes || N/A || [[https://github.com/horms/openvswitch/issues/2|#2 ovs doesn't support sctp yet]]
 |-
-| SCTP Destination Port || Yes || Yes || N/A || ovs doesn't support sctp yet
+| SCTP Destination Port || Yes || Yes || N/A || [[https://github.com/horms/openvswitch/issues/2|#2 ovs doesn't support sctp yet]]
 |-
 | ICMPv4 Type || Yes || Yes || OK || -
 |-
@@ -54,15 +54,15 @@
 |-
 | ARP TPA || Yes || Yes || OK || -
 |-
-| ARP SHA || Yes || No || - || -
+| ARP SHA || Yes || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
 |-
-| ARP THA || Yes || No || - || -
+| ARP THA || Yes || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
 |-
 | IPv6 Source || Yes || Yes || OK || -
 |-
 | IPv6 Destination || Yes || Yes || OK || -
 |-
-| IPv6 Flow Label || Yes || No || - || -
+| IPv6 Flow Label || Yes || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
 |-
 | ICMPv6 Type || Yes || Yes || OK || -
 |-
