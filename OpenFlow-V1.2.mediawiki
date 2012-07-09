@@ -68,7 +68,7 @@
 |-
 | ICMPv6 Code || Yes || Yes || OK || -
 |-
-| IPv6 ND Target || Yes || Yes || NG || -
+| IPv6 ND Target || Yes || Yes || OK || -
 |-
 | IPv6 ND SLL || Yes || Yes || OK || -
 |-
