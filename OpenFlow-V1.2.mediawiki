@@ -18,9 +18,9 @@
 |-
 | Ether Type || Yes || Yes || OK || -
 |-
-| VLAN Id || WIP || No || - || -
+| VLAN Id || WIP || Yes || NG || -
 |-
-| VLAN PCP (VLAN Priority) || WIP || No || - || -
+| VLAN PCP (VLAN Priority) || WIP || Yes || OK || -
 |-
 | IPv4 DSCP (IPv4 ToS) || Yes || Yes || OK || -
 |-
@@ -50,29 +50,29 @@
 |-
 | ARP Opcode || Yes || Yes || OK || -
 |-
-| ARP SPA || Yes || No || - || -
+| ARP SPA || Yes || Yes || OK || -
 |-
-| ARP TPA || Yes || No || - || -
+| ARP TPA || Yes || Yes || OK || -
 |-
 | ARP SHA || Yes || No || - || -
 |-
 | ARP THA || Yes || No || - || -
 |-
-| IPv6 Source || Yes || No || - || -
+| IPv6 Source || Yes || Yes || OK || -
 |-
-| IPv6 Destination || Yes || No || - || -
+| IPv6 Destination || Yes || Yes || OK || -
 |-
 | IPv6 Flow Label || Yes || No || - || -
 |-
-| ICMPv6 Type || Yes || No || - || -
+| ICMPv6 Type || Yes || Yes || OK || -
 |-
-| ICMPv6 Code || Yes || No || - || -
+| ICMPv6 Code || Yes || Yes || OK || -
 |-
-| IPv6 ND Target || Yes || No || - || -
+| IPv6 ND Target || Yes || Yes || NG || -
 |-
-| IPv6 ND SLL || Yes || No || - || -
+| IPv6 ND SLL || Yes || Yes || OK || -
 |-
-| IPv6 ND TLL || Yes || No || - || -
+| IPv6 ND TLL || Yes || Yes || OK || -
 |-
 | MPLS Label || WIP || No || - || -
 |-
