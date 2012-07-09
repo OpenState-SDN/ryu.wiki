@@ -22,8 +22,6 @@
 |-
 | VLAN PCP (VLAN Priority) || WIP || No || - || -
 |-
-| VLAN TCI || N/A || N/A || - || -
-|-
 | IPv4 DSCP (IPv4 ToS) || Yes || Yes || OK || -
 |-
 | IP ECN || Yes || Yes || OK || -
