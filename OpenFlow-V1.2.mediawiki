@@ -1,5 +1,10 @@
 = Test Results with Open vSwtich =
 
+=== Test Repo ===
+
+* git://github.com/osrg/openvswitch.git mpls-of12
+* commit c6076a67919ed86b45eb697c84831506e037c710
+
 == Actions ==
 
 === General Actions ===
@@ -104,7 +109,7 @@
 |-
 | IPv6 ND TLL || Yes || Yes || OK || -
 |-
-| MPLS Label || WIP || No || - || -
+| MPLS Label || WIP || Yes || OK || -
 |-
-| MPLS Traffic Class || WIP || No || - || -
+| MPLS Traffic Class || WIP || Yes || OK || -
 |}
