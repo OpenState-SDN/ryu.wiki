@@ -53,7 +53,7 @@
 |-
 | Ether Type || Yes || Yes || OK || -
 |-
-| VLAN Id || WIP || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
+| VLAN Id || WIP || Yes || OK || <del>[[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]</del>
 |-
 | VLAN PCP (VLAN Priority) || WIP || Yes || OK || -
 |-
@@ -89,9 +89,9 @@
 |-
 | ARP TPA || Yes || Yes || OK || -
 |-
-| ARP SHA || Yes || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
+| ARP SHA || Yes || Yes || OK || <del>[[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]</del>
 |-
-| ARP THA || Yes || Yes || NG || [[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]
+| ARP THA || Yes || Yes || OK || <del>[[https://github.com/horms/openvswitch/issues/4|#4 masked fails]]</del>
 |-
 | IPv6 Source || Yes || Yes || OK || -
 |-
