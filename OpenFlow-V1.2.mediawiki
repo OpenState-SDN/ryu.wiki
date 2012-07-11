@@ -12,11 +12,11 @@
 {|
 ! !! OVS !! Test !! Result !! issue
 |-
-| Output (Forward) || Yes || No || - || -
+| Output (Forward) || Yes || Yes || OK || -
 |-
 | Set-Queue (Enqueue)  || No || No || - || -
 |-
-| Drop || Yes || No || - || -
+| Drop || Yes || Yes || OK || -
 |-
 | Group || No || No || - || -
 |}
@@ -26,13 +26,13 @@
 {|
 ! !! OVS !! Test !! Result !! issue
 |-
-| Push VLAN Header || Yes || No || - || -
+| Push VLAN Header || Yes || Yes || OK || -
 |-
-| Push VLAN Header || Yes || No || - || -
+| Push VLAN Header || Yes || Yes || OK || -
 |-
-| Push MPLS Header  || WIP || No || - || -
+| Push MPLS Header  || WIP || Yes || OK || -
 |-
-| Pop MPLS Header || WIP || No || - || -
+| Pop MPLS Header || WIP || Yes || OK || -
 |}
 
 
