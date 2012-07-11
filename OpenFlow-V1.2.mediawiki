@@ -35,6 +35,104 @@
 | Pop MPLS Header || WIP || Yes || OK || -
 |}
 
+=== Set-Field (Modify-Feild) Actions ===
+
+{|
+! !! OVS !! Test !! Result !! issue
+|-
+| In Port || No || No || - || -
+|-
+| Physical Port || No || No || - || -
+|-
+| Metadata || No || No || - || -
+|-
+| Ethernet Destination || Yes[**] || No || - || -
+|-
+| Ethernet Source || Yes[**] || No || - || -
+|-
+| Ethernet Type || No || No || - || -
+|-
+| VLAN ID || Yes[**] || No || - || -
+|-
+| VLAN PCP (VLAN Priority) || Yes[**] || No || - || -
+|-
+| IP DSCP (IPv4 ToS) || Yes[**] || No || - || -
+|-
+| IP ECN (IPv4 ECN) || No || No || - || -
+|-
+| IP Protocol || No || No || - || -
+|-
+| IPv4 Source || Yes[**] || No || - || -
+|-
+| IPv4 Destination || Yes[**] || No || - || -
+|-
+| TCP Source Port || Yes[**] || No || - || -
+|-
+| TCP Destination Port || Yes[**] || No || - || -
+|-
+| UDP Source Port || Yes[**] || No || - || -
+|-
+| UDP Destination Port || Yes[**] || No || - || -
+|-
+| SCTP Source Port || Yes[**] || No || - || -
+|-
+| SCTP Destination Port || Yes[**] || No || - || -
+|-
+| ICMPv4 Type || No || No || - || -
+|-
+| ICMPv4 Code || No || No || - || -
+|-
+| ARP Opcode || No || No || - || -
+|-
+| ARP SPA || No || No || - || -
+|-
+| ARP TPA || No || No || - || -
+|-
+| ARP SHA || No || No || - || -
+|-
+| ARP THA || No || No || - || -
+|-
+| IPv6 Source || No || No || - || -
+|-
+| IPv6 Destination || No || No || - || -
+|-
+| IPv6 Flow Label || No || No || - || -
+|-
+| ICMPv6 Type || No || No || - || -
+|-
+| ICMPv6 Code || No || No || - || -
+|-
+| ICMPv6 ND Target || No || No || - || -
+|-
+| ICMPv6 ND SLL || No || No || - || -
+|-
+| ICMPv6 ND TLL || No || No || - || -
+|-
+| MPLS Label || WIP || No || - || -
+|-
+| MPLS Traffic Class || WIP || No || - || -
+|}
+
+[**] Pending completion of Open Flow 1.2 set-field encoder/decoder.
+
+=== Change-TTL Actions ===
+
+{|
+! !! OVS !! Test !! Result !! issue
+|-
+| Set MPLS TTL || WIP || No || - || -
+|-
+| Decrement MPLS TTL || WIP || No || - || -
+|-
+| Set IP TTL || No || No || - || -
+|-
+| Decrement IP TTL || No || No || - || -
+|-
+| Copy TTL Outwards || No || No || - || -
+|-
+| Copy TTL Inwards || No || No || - || -
+|}
+
 
 == Matches ==
 
