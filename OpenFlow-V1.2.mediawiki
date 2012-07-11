@@ -46,15 +46,15 @@
 |-
 | Metadata || No || No || - || -
 |-
-| Ethernet Destination || Yes[**] || No || - || -
+| Ethernet Destination || Yes[**] || Yes || NG || -
 |-
-| Ethernet Source || Yes[**] || No || - || -
+| Ethernet Source || Yes[**] || Yes || NG || -
 |-
 | Ethernet Type || No || No || - || -
 |-
-| VLAN ID || Yes[**] || No || - || -
+| VLAN ID || Yes[**] || Yes || OK || -
 |-
-| VLAN PCP (VLAN Priority) || Yes[**] || No || - || -
+| VLAN PCP (VLAN Priority) || Yes[**] || Yes || OK || -
 |-
 | IP DSCP (IPv4 ToS) || Yes[**] || No || - || -
 |-
@@ -108,9 +108,9 @@
 |-
 | ICMPv6 ND TLL || No || No || - || -
 |-
-| MPLS Label || WIP || No || - || -
+| MPLS Label || WIP || Yes || OK || -
 |-
-| MPLS Traffic Class || WIP || No || - || -
+| MPLS Traffic Class || WIP || Yes || OK || -
 |}
 
 [**] Pending completion of Open Flow 1.2 set-field encoder/decoder.
