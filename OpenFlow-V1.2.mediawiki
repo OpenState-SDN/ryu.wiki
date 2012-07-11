@@ -195,7 +195,7 @@
 |-
 | IPv6 Destination || Yes || Yes || OK || -
 |-
-| IPv6 Flow Label || Yes || Yes || NG || [https://github.com/horms/openvswitch/issues/4| #4 masked fails]
+| IPv6 Flow Label || Yes || Yes || OK || <del>[https://github.com/horms/openvswitch/issues/4| #4 masked fails]</del>
 |-
 | ICMPv6 Type || Yes || Yes || OK || -
 |-
