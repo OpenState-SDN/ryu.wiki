@@ -46,9 +46,9 @@
 |-
 | Metadata || No || No || - || -
 |-
-| Ethernet Destination || Yes[**] || Yes || NG || -
+| Ethernet Destination || Yes[**] || Yes || OK || -
 |-
-| Ethernet Source || Yes[**] || Yes || NG || -
+| Ethernet Source || Yes[**] || Yes || OK || -
 |-
 | Ethernet Type || No || No || - || -
 |-
@@ -56,27 +56,27 @@
 |-
 | VLAN PCP (VLAN Priority) || Yes[**] || Yes || OK || -
 |-
-| IP DSCP (IPv4 ToS) || Yes[**] || No || - || -
+| IP DSCP (IPv4 ToS) || Yes[**] || Yes || OK || -
 |-
 | IP ECN (IPv4 ECN) || No || No || - || -
 |-
 | IP Protocol || No || No || - || -
 |-
-| IPv4 Source || Yes[**] || No || - || -
+| IPv4 Source || Yes[**] || Yes || OK || -
 |-
-| IPv4 Destination || Yes[**] || No || - || -
+| IPv4 Destination || Yes[**] || Yes || OK || -
 |-
-| TCP Source Port || Yes[**] || No || - || -
+| TCP Source Port || Yes[**] || Yes || OK || -
 |-
-| TCP Destination Port || Yes[**] || No || - || -
+| TCP Destination Port || Yes[**] || Yes || OK || -
 |-
-| UDP Source Port || Yes[**] || No || - || -
+| UDP Source Port || Yes[**] || Yes || OK || -
 |-
-| UDP Destination Port || Yes[**] || No || - || -
+| UDP Destination Port || Yes[**] || Yes || OK || -
 |-
-| SCTP Source Port || Yes[**] || No || - || -
+| SCTP Source Port || Yes[**] || No || N/A || [https://github.com/horms/openvswitch/issues/2| #2 ovs doesn't support sctp yet]
 |-
-| SCTP Destination Port || Yes[**] || No || - || -
+| SCTP Destination Port || Yes[**] || No || N/A || [https://github.com/horms/openvswitch/issues/2| #2 ovs doesn't support sctp yet]
 |-
 | ICMPv4 Type || No || No || - || -
 |-
