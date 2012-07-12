@@ -194,7 +194,7 @@
 |-
 | IPv6 Destination || Yes || Yes || OK || -
 |-
-| IPv6 Flow Label || Yes || Yes || OK || <del>[https://github.com/horms/openvswitch/issues/4| #4 masked fails]</del>
+| IPv6 Flow Label || Yes || Yes || OK[**] || [https://github.com/horms/openvswitch/issues/4| #4 masked fails]
 |-
 | ICMPv6 Type || Yes || Yes || OK || -
 |-
@@ -210,3 +210,5 @@
 |-
 | MPLS Traffic Class || WIP || Yes || OK || -
 |}
+
+[**] not merged in osrg/mpls-of12 yet.
