@@ -44,7 +44,7 @@
 |-
 | Physical Port || No || No || - || -
 |-
-| Metadata || Yes || Yes || NG || checking
+| Metadata || Yes || Yes || OK || -
 |-
 | Ethernet Destination || Yes || WIP || - || -
 |-
@@ -60,7 +60,7 @@
 |-
 | IP ECN (IPv4 ECN) || No || No || - || -
 |-
-| IP Protocol || Yes || Yes || NG || checking
+| IP Protocol || Yes || Yes || OK || -
 |-
 | IPv4 Source || Yes || Yes || OK || -
 |-
@@ -78,35 +78,35 @@
 |-
 | SCTP Destination Port || Yes || No || N/A || [https://github.com/horms/openvswitch/issues/2| #2 ovs doesn't support sctp yet]
 |-
-| ICMPv4 Type || Yes || Yes || NG || checking
+| ICMPv4 Type || Yes || Yes || OK || -
 |-
-| ICMPv4 Code || Yes || Yes || NG || checking
+| ICMPv4 Code || Yes || Yes || OK || -
 |-
-| ARP Opcode || Yes || Yes || NG || checking
+| ARP Opcode || Yes || Yes || OK || -
 |-
-| ARP SPA || Yes || Yes || NG || checking
+| ARP SPA || Yes || Yes || OK || -
 |-
-| ARP TPA || Yes || Yes || NG || checking
+| ARP TPA || Yes || Yes || OK || -
 |-
-| ARP SHA || Yes || Yes || NG || checking
+| ARP SHA || Yes || Yes || OK || -
 |-
-| ARP THA || Yes || Yes || NG || checking
+| ARP THA || Yes || Yes || OK || -
 |-
 | IPv6 Source || Yes || Yes || OK || -
 |-
 | IPv6 Destination || Yes || Yes || OK || -
 |-
-| IPv6 Flow Label || Yes || Yes || NG || checking
+| IPv6 Flow Label || Yes || Yes || OK || -
 |-
-| ICMPv6 Type || Yes || Yes || NG || checking
+| ICMPv6 Type || Yes || Yes || OK || -
 |-
-| ICMPv6 Code || Yes || Yes || NG || checking
+| ICMPv6 Code || Yes || Yes || OK || -
 |-
-| ICMPv6 ND Target || Yes || Yes || NG || checking
+| ICMPv6 ND Target || Yes || Yes || OK || -
 |-
-| ICMPv6 ND SLL || Yes || Yes || NG || checking
+| ICMPv6 ND SLL || Yes || Yes || OK || -
 |-
-| ICMPv6 ND TLL || Yes || Yes || NG || checking
+| ICMPv6 ND TLL || Yes || Yes || OK || -
 |-
 | MPLS Label || WIP || Yes || OK || -
 |-
