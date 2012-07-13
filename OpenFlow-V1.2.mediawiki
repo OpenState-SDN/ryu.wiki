@@ -46,11 +46,11 @@
 |-
 | Metadata || Yes || Yes || OK || -
 |-
-| Ethernet Destination || Yes || WIP || - || -
+| Ethernet Destination || Yes || Yes || OK || -
 |-
-| Ethernet Source || Yes || WIP || - || -
+| Ethernet Source ||Yes || Yes || OK || -
 |-
-| Ethernet Type || No || No || - || -
+| Ethernet Type || Yes || Yes || OK || -
 |-
 | VLAN ID || Yes || Yes || OK || -
 |-
@@ -58,7 +58,7 @@
 |-
 | IP DSCP (IPv4 ToS) || Yes || Yes || OK || -
 |-
-| IP ECN (IPv4 ECN) || No || No || - || -
+| IP ECN (IPv4 ECN) || Yes || Yes || OK || -
 |-
 | IP Protocol || Yes || Yes || OK || -
 |-
@@ -119,17 +119,17 @@
 {|
 ! !! OVS !! Test !! Result !! issue
 |-
-| Set MPLS TTL || WIP || No || - || -
+| Set MPLS TTL || Yes || Yes || OK || -
 |-
-| Decrement MPLS TTL || WIP || No || - || -
+| Decrement MPLS TTL || Yes || Yes || OK || -
 |-
-| Set IP TTL || No || No || - || -
+| Set IP TTL || Yes || No || - || -
 |-
-| Decrement IP TTL || No || No || - || -
+| Decrement IP TTL || Yes || No || - || -
 |-
-| Copy TTL Outwards || No || No || - || -
+| Copy TTL Outwards || Yes || No || - || -
 |-
-| Copy TTL Inwards || No || No || - || -
+| Copy TTL Inwards || Yes || No || - || -
 |}
 
 
