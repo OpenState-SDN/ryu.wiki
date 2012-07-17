@@ -3,7 +3,7 @@
 === Test Repo ===
 
 * git://github.com/osrg/openvswitch.git mpls-of12
-* commit f2152fd50c8951c043e7ce7573cc9fd273fd4035
+* commit ec785d39fbe2429436bf0648a2f21471338d4386
 
 == Actions ==
 
