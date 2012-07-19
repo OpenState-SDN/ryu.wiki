@@ -46,7 +46,7 @@
 |-
 | Physical Port || N/A || No || - || -
 |-
-| Metadata || N/A || Yes || OK || -
+| Metadata || N/A || No || - || -
 |-
 | Ethernet Destination || Yes[***] || Yes || OK || -
 |-
@@ -132,9 +132,9 @@
 |-
 | Decrement IP TTL || No || No || - || -
 |-
-| Copy TTL Outwards || Yes[*] || No || - || -
+| Copy TTL Outwards || Yes[*] || Yes || OK || -
 |-
-| Copy TTL Inwards || Yes[*] || No || - || -
+| Copy TTL Inwards || Yes[*] || Yes || OK || -
 |}
 
 [*] needs more testing
