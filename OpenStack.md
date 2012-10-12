@@ -4,6 +4,6 @@
 
      This VM image file enables you to easily set up multi-node Nova environment with ryu in your desktop machine.
 
-* [Setup instructions for Ryu and OpenStack Folsom (Japanese)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO)
+* [Setup instructions for Ryu and OpenStack Folsom](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO)
 
     The explanation of the method to easily construct Ryu environment using devstack.
