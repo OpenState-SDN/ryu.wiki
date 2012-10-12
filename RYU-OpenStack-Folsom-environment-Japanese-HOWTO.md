@@ -4,8 +4,7 @@ devstackを使用したFolsom環境構築手順
 
 このドキュメントでは、RyuとOpenStack Folsomを組み合わせた環境を、devstackを使用して構築する手順を説明します。
 
-システム構成
-============
+## 1. システム構成
 
 次のシステム構成を前提とします。
 
@@ -90,8 +89,7 @@ devstackを使用したFolsom環境構築手順
     * ホスト名: client
     * IPアドレス: 192.168.100.200
 
-インストールと設定
-===============
+## 2. インストールと設定
 
 各ノードとも、Ubuntu 12.04 Serverのインストールが完了しているものとします。
 
@@ -104,8 +102,7 @@ devstackを取得します。
     $ cd
     $ git clone git://github.com/yamahata/devstack -b ryu-gre-tunnel-oct-11-2012
 
-Controller Node
----------------
+### 2.1 Controller Node
 
 ネットワークインターフェイスを設定します。
 
@@ -175,8 +172,7 @@ local.sh:
 
     sudo ovs-vsctl --no-wait -- --may-exist add-port br-ex eth1
 
-Compute Node
-------------
+### 2.2 Compute Node
 
 ネットワークインターフェイスを設定します。
 
@@ -230,11 +226,9 @@ localrc:
     KEYSTONE_BRANCH=stable/folsom
     HORIZON_BRANCH=stable/folsom
 
-動作確認
-========
+## 3. 動作確認
 
-devstackの起動
---------------
+### 3.1 devstackの起動
 
 まず、Controller Nodeのdevstackを起動します。
 
@@ -272,8 +266,7 @@ Controller Nodeで、サービスが起動されたことを確認します。
     nova-compute     compute                              nova             enabled    :-)   2012-10-11 09:17:48
     $
 
-VMの起動
---------
+### 3.2 VMの起動
 
 次のコマンドでVMを起動します。
 
@@ -315,8 +308,8 @@ VMの起動
     | 3f22f259-ab36-435e-9d58-1b5c5efb1b57 | vm1  | ACTIVE | net1=10.0.0.3 |
     +--------------------------------------+------+--------+---------------+
 
-Security Groupsの設定
----------------------
+
+### 3.3 Security Groupsの設定
 
 次のコマンドでSecurity Groupsの設定を行います。
 
@@ -329,8 +322,8 @@ Security Groupsの設定
     $ nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
     $ nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
 
-Floating IPの割り当て
----------------------
+
+### 3.4 Floating IPの割り当て
 
 次のコマンドでVMにFloating IPを割り当てます。
 
@@ -376,8 +369,8 @@ Floating IPの割り当て
     | dcfeeb00-298f-4b17-9b85-b1918a2ae84d | 10.0.0.3         | 192.168.100.3       | 2487aacc-bc52-4b28-b959-f20989288ec5 |
     +--------------------------------------+------------------+---------------------+--------------------------------------+
 
-ClientホストからVMへのアクセス
-------------------------------
+
+### 3.5 ClientホストからVMへのアクセス
 
 VMへのpingおよびsshログインが行えます。
 
