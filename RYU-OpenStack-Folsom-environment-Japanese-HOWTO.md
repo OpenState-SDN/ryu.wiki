@@ -4,7 +4,9 @@ devstackを使用したFolsom環境構築手順
 
 このドキュメントでは、RyuとOpenStack Folsomを組み合わせた環境を、devstackを使用して構築する手順を説明します。
 
-# システム構成
+システム構成
+============
+
 次のシステム構成を前提とします。
 
     +--------+
@@ -26,13 +28,21 @@ devstackを使用したFolsom環境構築手順
           |  Horizon        |
           +-----------------+
 
-Controller Nodeは、RyuとOpenStackの各コンポーネントを実行します。nova-computeも実行し、このノードでもVMを起動します。また、Compute Nodeで起動したVMが、外部のネットワークへアクセスする際には、このノードを経由します。
+* Controller Node:
 
-Compute Nodeは、nova-computeとQuantum Ryu pluginのryu-agentを実行します。
+  RyuとOpenStackの各コンポーネントを実行します。nova-computeも実行し、このノードでもVMを起動します。また、Compute Nodeで起動したVMが、外部のネットワークへアクセスする際には、このノードを経由します。
 
-Public Networkは、VMの外部のネットワークへのアクセス、ClientからFloatingIPを経由したVMへのアクセスで使用されます。
+* Compute Node:
 
-Private Networkは、RyuとOVS、OpenStackのコンポーネント同士の通信、Controller NodeとCompute NodeのOVSをGRE Tunnelで接続するために使用されます。
+  nova-computeとQuantum Ryu pluginのryu-agentを実行します。
+
+* Public Network:
+
+  VMの外部のネットワークへのアクセス、ClientからFloatingIPを経由したVMへのアクセスで使用されます。
+
+* Private Network:
+
+  RyuとOVS、OpenStackのコンポーネント同士の通信、Controller NodeとCompute NodeのOVSをGRE Tunnelで接続するために使用されます。
 
 なお、各ホストのOSは、Ubuntu 12.04 Serverを使用します。
 
@@ -69,16 +79,20 @@ Private Networkは、RyuとOVS、OpenStackのコンポーネント同士の通�
 
 * ホスト
   * Controller Node:
-    ホスト名: controller
-    IPアドレス: 192.168.0.10
-  * Compute Node:
-    ホスト名: compute
-    IPアドレス: 192.168.0.11
-  * Client:
-    ホスト名: client
-    IPアドレス: 192.168.100.200
+    * ホスト名: controller
+    * IPアドレス: 192.168.0.10
 
-# インストールと設定
+  * Compute Node:
+    * ホスト名: compute
+    * IPアドレス: 192.168.0.11
+
+  * Client:
+    * ホスト名: client
+    * IPアドレス: 192.168.100.200
+
+インストールと設定
+===============
+
 各ノードとも、Ubuntu 12.04 Serverのインストールが完了しているものとします。
 
 必要となるソフトウェアをGitHubから取得するため、gitコマンドをインストールします。
@@ -90,7 +104,9 @@ devstackを取得します。
     $ cd
     $ git clone git://github.com/yamahata/devstack -b ryu-gre-tunnel-oct-11-2012
 
-## Controller Node
+Controller Node
+---------------
+
 ネットワークインターフェイスを設定します。
 
     $ sudo vi /etc/network/interfaces
@@ -159,7 +175,9 @@ local.sh:
 
     sudo ovs-vsctl --no-wait -- --may-exist add-port br-ex eth1
 
-## Compute Node
+Compute Node
+------------
+
 ネットワークインターフェイスを設定します。
 
     $ sudo vi /etc/network/interfaces
@@ -212,9 +230,11 @@ localrc:
     KEYSTONE_BRANCH=stable/folsom
     HORIZON_BRANCH=stable/folsom
 
-# 動作確認
+動作確認
+========
 
-## devstackの起動
+devstackの起動
+--------------
 
 まず、Controller Nodeのdevstackを起動します。
 
@@ -252,11 +272,12 @@ Controller Nodeで、サービスが起動されたことを確認します。
     nova-compute     compute                              nova             enabled    :-)   2012-10-11 09:17:48
     $
 
-## VMの起動
+VMの起動
+--------
 
 次のコマンドでVMを起動します。
 
-    nova boot --flavor <flavor-id> --image <image-id> --nic net-id=<net-id> <VM name>
+    nova boot --flavor <flavor-id> --image <image-id> --nic net-id=<net-id> <VM-name>
 
 実行例:
 
@@ -294,7 +315,8 @@ Controller Nodeで、サービスが起動されたことを確認します。
     | 3f22f259-ab36-435e-9d58-1b5c5efb1b57 | vm1  | ACTIVE | net1=10.0.0.3 |
     +--------------------------------------+------+--------+---------------+
 
-## Security Groupsの設定
+Security Groupsの設定
+---------------------
 
 次のコマンドでSecurity Groupsの設定を行います。
 
@@ -307,7 +329,8 @@ Controller Nodeで、サービスが起動されたことを確認します。
     $ nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
     $ nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
 
-## Floating IPの割り当て
+Floating IPの割り当て
+---------------------
 
 次のコマンドでVMにFloating IPを割り当てます。
 
@@ -353,7 +376,8 @@ Controller Nodeで、サービスが起動されたことを確認します。
     | dcfeeb00-298f-4b17-9b85-b1918a2ae84d | 10.0.0.3         | 192.168.100.3       | 2487aacc-bc52-4b28-b959-f20989288ec5 |
     +--------------------------------------+------------------+---------------------+--------------------------------------+
 
-## ClientホストからVMへのアクセス
+ClientホストからVMへのアクセス
+------------------------------
 
 VMへのpingおよびsshログインが行えます。
 
