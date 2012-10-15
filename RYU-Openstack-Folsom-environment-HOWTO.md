@@ -35,6 +35,10 @@ Assuming the following systems as a goal.
 
   The nova-compute and the agent for Quantum Ryu plugin are run on this node.
 
+* Client:
+
+  This host is used to confirm communication of VM and a remote host on an external network.
+
 * Public Network:
 
   This network is used by communication between VM and the external network, and client access to VM via Floating IP.
@@ -45,6 +49,24 @@ Assuming the following systems as a goal.
 
 We use Ubuntu 12.04 Server on both node.
 
+On this document, the following addresses are used in each network and host.
+
+* Networks
+  * Public Network: 192.168.100.0/24
+  * Private Network: 192.168.0.0/24
+
+* Hosts
+  * Controller Node:
+    * Host name: controller
+    * IP address: 192.168.0.10
+
+  * Compute Node:
+    * Host name: compute
+    * IP address: 192.168.0.11
+
+  * Client:
+    * Host name: client
+    * IP address: 192.168.100.200
 
 This picture illustrates network components of the inside of each node.
 
@@ -69,26 +91,6 @@ This picture illustrates network components of the inside of each node.
     <> Linux bridge
     () Network interface
     .. IP Routing
-
-
-On this document, the following addresses are used in each network and host.
-
-* Networks
-  * Public Network: 192.168.100.0/24
-  * Private Network: 192.168.0.0/24
-
-* Hosts
-  * Controller Node:
-    * Host name: controller
-    * IP address: 192.168.0.10
-
-  * Compute Node:
-    * Host name: compute
-    * IP address: 192.168.0.11
-
-  * Client:
-    * Host name: client
-    * IP address: 192.168.100.200
 
 ## 2. Getting and setting
 
