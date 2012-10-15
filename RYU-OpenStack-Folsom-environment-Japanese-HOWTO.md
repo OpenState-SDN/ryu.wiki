@@ -35,6 +35,10 @@ devstackを使用したFolsom環境構築手順
 
   nova-computeとQuantum Ryu pluginのryu-agentを実行します。
 
+* Client:
+
+  VMと外部ネットワーク上のホストの通信を確認するために使います。
+
 * Public Network:
 
   VMの外部のネットワークへのアクセス、ClientからFloatingIPを経由したVMへのアクセスで使用されます。
@@ -44,6 +48,25 @@ devstackを使用したFolsom環境構築手順
   RyuとOVS、OpenStackのコンポーネント同士の通信、Controller NodeとCompute NodeのOVSをGRE Tunnelで接続するために使用されます。
 
 なお、各ホストのOSは、Ubuntu 12.04 Serverを使用します。
+
+このドキュメントでは、各ネットワークおよびホストのアドレスに以下の値を使用します。
+
+* ネットワーク
+  * Public Network: 192.168.100.0/24
+  * Private Network: 192.168.0.0/24
+
+* ホスト
+  * Controller Node:
+    * ホスト名: controller
+    * IPアドレス: 192.168.0.10
+
+  * Compute Node:
+    * ホスト名: compute
+    * IPアドレス: 192.168.0.11
+
+  * Client:
+    * ホスト名: client
+    * IPアドレス: 192.168.100.200
 
 各ノードの内部のネットワーク構成は以下のようになります。
 
@@ -68,26 +91,6 @@ devstackを使用したFolsom環境構築手順
     <> Linux bridge
     () Network interface
     .. IP Routing
-
-
-このドキュメントでは、各ネットワークおよびホストのアドレスに以下の値を使用します。
-
-* ネットワーク
-  * Public Network: 192.168.100.0/24
-  * Private Network: 192.168.0.0/24
-
-* ホスト
-  * Controller Node:
-    * ホスト名: controller
-    * IPアドレス: 192.168.0.10
-
-  * Compute Node:
-    * ホスト名: compute
-    * IPアドレス: 192.168.0.11
-
-  * Client:
-    * ホスト名: client
-    * IPアドレス: 192.168.100.200
 
 ## 2. インストールと設定
 
