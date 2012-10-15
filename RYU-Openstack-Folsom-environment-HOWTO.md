@@ -37,7 +37,7 @@ Assuming the following systems as a goal.
 
 * Client:
 
-  This host is used to confirm communication of VM and a remote host on an external network.
+  This host is used for confirmation of communication of VM and a remote host on an external network.
 
 * Public Network:
 
