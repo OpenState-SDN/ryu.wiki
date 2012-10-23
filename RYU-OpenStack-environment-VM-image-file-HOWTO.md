@@ -31,8 +31,8 @@ The downloading automatically starts (the size is 217.9 MB).
 
 Then you copy it to appropriate places:
 
-    $ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu1.qcow2
-    $ sudo cp ryuvm2.qcow2 /var/lib/libvirt/images/ryu2.qcow2
+    $ sudo cp ryuvm.qcow2 /var/lib/libvirt/images/ryu1.qcow2
+    $ sudo cp ryuvm.qcow2 /var/lib/libvirt/images/ryu2.qcow2
 
 
 ## 3. Setting up an all-in-on node VM
