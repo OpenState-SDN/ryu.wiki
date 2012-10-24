@@ -7,3 +7,7 @@
 * [Setup instructions for Ryu and OpenStack Folsom](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO)
 
     The explanation of the method to easily construct Ryu environment using devstack.
+
+* [Easy setup for Folsom with pre-configured VM image file](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-VM-image-file-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-VM-image-file-Japanese-HOWTO)
+
+     This VM image file enables you to easily set up multi-node OpenStack Folsom environment with ryu in your desktop machine.
