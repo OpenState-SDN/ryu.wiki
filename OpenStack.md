@@ -1,5 +1,9 @@
 **Using Ryu Network Operating System with OpenStack as Network controller!**
 
+* [Easy setup for Grizzly with pre-configured VM image file](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Grizzly-environment-VM-image-file-HOWTO)
+
+    This VM image file enables you to easily set up multi-node OpenStack Grizzly environment with ryu in your desktop machine.
+
 * [Setup instructions for Ryu and OpenStack Folsom](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO)
 
     The explanation of the method to easily construct Ryu environment using devstack.
