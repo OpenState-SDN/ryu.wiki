@@ -416,7 +416,7 @@ Then, restart libvirt-bin after confirm there are no VMs.
 
     $ sudo service libvirt-bin restart
 
-Start VMs and modify ~/devstack/localrc.
+Start VMs and modify ~/devstack/localrc on each VM.
 
     HOST_NAME=$(hostname)
     SERVICE_HOST_NAME=ryu1
