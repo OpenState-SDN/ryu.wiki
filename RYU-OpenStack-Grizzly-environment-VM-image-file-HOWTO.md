@@ -456,6 +456,7 @@ By default configuration, Ryu constructs GRE tunneled network. <br>
 Ryu is also supporting VLAN network model. <br>
 If you want to use VLAN network, modify localrc on each VM.
 
+    <snip>
     # ryu
     RYU_API_HOST=$SERVICE_HOST
     RYU_OFP_HOST=$SERVICE_HOST
@@ -464,6 +465,7 @@ If you want to use VLAN network, modify localrc on each VM.
     ## VLAN
     RYU_APPS=ryu.app.simple_vlan,ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_conf_switch,ryu.app.rest_tunnel,ryu.app.rest_quantum
     RYU_INTERNAL_INTERFACE=eth1
+    <snip>
 
 Comment out the first RYU_APPS and uncomment the second RYU_APPS and RYU_INTERNAL_INTERFACE.
 
