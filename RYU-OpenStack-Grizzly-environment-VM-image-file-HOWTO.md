@@ -152,7 +152,7 @@ Log in and start devstack:
     $ cd devstack
     $ ./stack.sh
 
-If you want to add a further compute node, please refer to following [Add compute nodes][add-compute-nodes].
+If you want to add a further compute node, please refer to following "Add compute nodes".
 
 ## 6. Enjoying OpenStack Nova environment
 
@@ -390,3 +390,64 @@ Note that it is necessary for all VMs to be terminated.
       </ip>
     </network>
     
+### Change an IP address
+
+By default, an IP address in the range of 192.168.0.0/24 is assigned to VM.
+
+If you want to change the IP range, follow this instructions.
+
+Modify the configuration of ryu_pub in /etc/libvirt/qemu/networks/ryu_pub.xml.
+In this example, the IP range is set in 172.16.0.0/24.
+
+* ip
+
+> \<ip address='172.16.0.1' netmask='255.255.255.0'\>
+
+* dhcp/range
+
+> \<range start='172.16.0.100' end='172.16.0.254' /\>
+
+* dhcp/host
+
+> \<host mac='10:00:00:00:00:11' name='ryu1' ip='172.16.0.10' /\> <br>
+> \<host mac='10:00:00:00:00:21' name='ryu2' ip='172.16.0.11' /\>
+
+Then, restart libvirt-bin after confirm there are no VMs.
+
+    $ sudo service libvirt-bin restart
+
+Start VMs and modify ~/devstack/localrc.
+
+    HOST_NAME=$(hostname)
+    SERVICE_HOST_NAME=ryu1
+    SERVICE_HOST=172.16.0.10
+    
+    if [ "$HOST_NAME" = "$SERVICE_HOST_NAME" ]; then
+        # controller node
+        disable_service n-net
+        enable_service q-svc q-agt q-dhcp q-l3 q-meta quantum ryu
+    else
+        # compute node
+        disable_all_services
+        enable_service n-cpu q-agt quantum
+    fi
+    
+    FLOATING_RANGE=192.168.100.0/24
+    Q_PLUGIN=ryu
+    <snip>
+
+* SERVICE_HOST
+
+> SERVICE_HOST=172.16.0.10
+
+Specify the IP address of the all-in-one node (ryu1).
+
+* FLOATING_RANGE
+
+> FLOATING_RANGE=192.168.100.0/24
+
+If you want to change the Floating IP range, modify this value.
+
+At last, modify the route to the Floating IP address on the physical host.
+
+    $ sudo route add -net 192.168.100.0/24 gw 172.16.0.10
