@@ -103,8 +103,7 @@ Run virsh to start an all-in-one node VM.
     
 
 Wait for VM to boot. VM obtains several network informations(IP Address,
-Host name, DNS Server Address, etc) by DHCP.
-
+Host name, DNS Server Address, etc) by DHCP. <br>
 After VM booted, you can log in by SSH or 'virsh console' with the username
 'ubuntu' and the password 'ubuntu'.
 
@@ -330,8 +329,8 @@ Specify the path to the new VM image.
 > \<mac address='10:00:00:00:00:31' /\> <br>
 > \<mac address='10:00:00:00:00:32' /\>
 
-Specify the unique MAC address for the new VM.
-Note that there are two NICs, so you should modify two values.
+Specify the unique MAC address for the new VM. <br>
+Note that there are two NICs, so you should modify two values. <br>
 The MAC address of first one is also used in the network configuration below.
 
 Third, modify the network configuration of 'ryu_pub'.
@@ -357,8 +356,7 @@ Add the host element of the new VM to the dhcp content.
 
 > \<host mac='10:00:00:00:00:31' name='ryu3' ip='192.168.0.12' /\>
 
-The MAC address is the value of the first NIC which you specified in the VM configuration above.
-
+The MAC address is the value of the first NIC which you specified in the VM configuration above. <br>
 "ryu1" is the special name for the all-in-one node. VM of the name except it becomes a compute node.
 
 At last, restart libvirt-bin.
@@ -392,8 +390,7 @@ Note that it is necessary for all VMs to be terminated.
     
 ### Change an IP address
 
-By default, an IP address in the range of 192.168.0.0/24 is assigned to VM.
-
+By default, an IP address in the range of 192.168.0.0/24 is assigned to VM. <br>
 If you want to change the IP range, follow this instructions.
 
 Modify the configuration of ryu_pub in /etc/libvirt/qemu/networks/ryu_pub.xml.
@@ -451,3 +448,45 @@ If you want to change the Floating IP range, modify this value.
 At last, modify the route to the Floating IP address on the physical host.
 
     $ sudo route add -net 192.168.100.0/24 gw 172.16.0.10
+
+
+### Select a network model of Ryu
+
+By default configuration, Ryu constructs GRE tunneled network. <br>
+Ryu is also supporting VLAN network model. <br>
+If you want to use VLAN network model, modify localrc on each VM.
+
+    # ryu
+    RYU_API_HOST=$SERVICE_HOST
+    RYU_OFP_HOST=$SERVICE_HOST
+    ## GRE
+    #RYU_APPS=ryu.app.gre_tunnel,ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_conf_switch,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.rest_quantum
+    ## VLAN
+    RYU_APPS=ryu.app.simple_vlan,ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_conf_switch,ryu.app.rest_tunnel,ryu.app.rest_quantum
+    RYU_INTERNAL_INTERFACE=eth1
+
+Comment out the first RYU_APPS and uncomment the second RYU_APPS and RYU_INTERNAL_INTERFACE.
+
+GRE tunneled network:
+
+      ----+----------------+--- br_ryu_pub
+          |     _______    |
+          |    /  GRE  \   |
+    +---[eth0]-|-+   +-|-[eth0]---+
+    |          / |   | \          |
+    |  <br-int>  |   |  <br-int>  |
+    |            |   |            |
+    +------------+   +------------+
+
+VLAN network:
+
+      ----+----------------+--- br_ryu_pub
+          |                |
+          |                |
+    +---[eth0]---+   +---[eth0]---+
+    |            |   |            |
+    |  <br-int>  |   |  <br-int>  |
+    |     |      |   |     |      |
+    +---[eth1]---+   +---[eth1]---+
+          |      VLAN      |
+      ----+----------------+--- br_ryu_priv
