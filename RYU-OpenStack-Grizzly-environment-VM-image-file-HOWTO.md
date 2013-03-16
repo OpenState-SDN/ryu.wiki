@@ -450,11 +450,11 @@ At last, modify the route to the Floating IP address on the physical host.
     $ sudo route add -net 192.168.100.0/24 gw 172.16.0.10
 
 
-### Select a network model of Ryu
+### Network model of Ryu
 
 By default configuration, Ryu constructs GRE tunneled network. <br>
 Ryu is also supporting VLAN network model. <br>
-If you want to use VLAN network model, modify localrc on each VM.
+If you want to use VLAN network, modify localrc on each VM.
 
     # ryu
     RYU_API_HOST=$SERVICE_HOST
