@@ -11,10 +11,6 @@ The VM in ovf format can be found here.
 [OVF format, 64-bit ubuntu, mininet-2.0](http://people.valinux.co.jp/~yamahata/ryu/openflow-tutorial/OpenFlow_Tutorial_Ryu.zip).
 This can be imported into virtualbox, VMWare or other hypervisors.
 
-## import Virtual Machine Image
-  Virtual Machine Image(OVF format, 64-bit, Mininet 2.0)
-  This VM image is setup for Ryu
-
 ## Finish VM Setup
 
 If your virtual box is new,
