@@ -6,7 +6,7 @@ This page is Ryu version of
 Basically, please refer to
 http://www.openflow.org/wk/index.php/OpenFlow_Tutorial
 Except VM image.
-The VM can be found here[OpenFlow_Tutorial_Ryu](http:XXX).
+The VM can be found here[OpenFlow_Tutorial_Ryu] TODO find the place to upload 1.3G file.
 
 ## import Virtual Machine Image
   Virtual Machine Image(OVF format, 64-bit, Mininet 2.0)
