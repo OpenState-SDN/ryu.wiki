@@ -9,6 +9,7 @@ except VM image.
 
 The VM in ovf format can be found here.
 [OVF format, 64-bit ubuntu, mininet-2.0](http://people.valinux.co.jp/~yamahata/ryu/openflow-tutorial/OpenFlow_Tutorial_Ryu.zip).
+Important: For this image, the user is `ryu` with the password `ryu`.
 This can be imported into virtualbox, VMWare or other hypervisors.
 
 ## Finish VM Setup
