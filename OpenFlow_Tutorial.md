@@ -5,8 +5,10 @@ This page is Ryu version of
 ## Set up Virtual Machine
 Basically, please refer to
 http://www.openflow.org/wk/index.php/OpenFlow_Tutorial
-Except VM image.
-The VM can be found here[OpenFlow_Tutorial_Ryu] TODO find the place to upload 1.3G file.
+except VM image.
+
+The VM in ovf format can be found here[OpenFlow_Tutorial_Ryu](http://people.valinux.co.jp/~yamahata/ryu/openflow-tutorial/OpenFlow_Tutorial_Ryu.zip).
+This can be import by virtualbox.
 
 ## import Virtual Machine Image
   Virtual Machine Image(OVF format, 64-bit, Mininet 2.0)
