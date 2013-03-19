@@ -1,7 +1,7 @@
 **Using Ryu Network Operating System with OpenStack as Network controller!**
 
 * OpenStack setup <br>
-[Using ryu with OpenStack](https://github.com/osrg/ryu/wiki/using_with_openstack)
+[Using Ryu with OpenStack](https://github.com/osrg/ryu/wiki/using_with_openstack)
 
 * Grizzly <br>
 This VM image file enables you to easily set up multi-node OpenStack Grizzly environment with Ryu in your desktop machine.<br>
