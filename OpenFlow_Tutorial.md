@@ -2,19 +2,26 @@
 This page is Ryu version of
 [OpenFlow Tutorial](http://www.openflow.org/wk/index.php/OpenFlow_Tutorial)
 
-## Set up Virtual Machine
+## Set up Virtual Machine and import Virtual Machine Image
 Basically, please refer to
 http://www.openflow.org/wk/index.php/OpenFlow_Tutorial
 except VM image.
 
 The VM in ovf format can be found here.
-[OVF format, 64-bit ubuntu, mininet-2.0](http://people.valinux.co.jp/~yamahata/ryu/openflow-tutorial/OpenFlow_Tutorial_Ryu.zip).
-Important: For this image, the user is `ryu` with the password `ryu`.
-This can be imported into virtualbox, VMWare or other hypervisors.
+
+* [Virtual Machine Image(zipped OVF format, 64-bit, Mininet 2.0)](http://people.valinux.co.jp/~yamahata/ryu/openflow-tutorial/OpenFlow_Tutorial_Ryu-ovf.zip).
+This can be import into virtualbox, VMWare or other popular virtualization
+programs.
+
+Important: For this VM image, the user name is 'ryu' with password 'ryu'.
+
+For details on how to import, please refer to
+[Set up Virtual Machine](http://www.openflow.org/wk/index.php/OpenFlow_Tutorial#Set_up_Virtual_Machine)
 
 ## Finish VM Setup
 
-If your virtual box is new,
+If you have troubles with ssh to guest VM from host machine,
+the followings would help.
   * Add host-only network (If your virtual box is not so-new, the host-only
     network is already created by default. In that case, skip to the next step)
     file menu/Preferences/Network and "Add host-only network" button with
