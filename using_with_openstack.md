@@ -97,8 +97,8 @@ configuration specific to ryu plugin.:
     ovsdb_interface = eth0
     # Instead of interface name, the pair of ip address and port can be
     # specified
-    # ovsdb_port=<IP address ovsdb server is listening to>
-    # ovsdb_ip=<port number ovsdb server is listening to>
+    # ovsdb_port = <IP address ovsdb server is listening to>
+    # ovsdb_ip = <port number ovsdb server is listening to>
 
     [SECURITYGROUP]
     firewall_driver = quantum.agent.linux.iptables_firewall.OVSHybridIptablesFirewallDriver
@@ -117,42 +117,42 @@ enabled.:
 same as OVS plugin.:
 
     [DEFAULT]
-    libvirt_vif_driver=nova.virt.libvirt.vif.LibvirtHybridOVSBridgeDriver
+    libvirt_vif_driver = nova.virt.libvirt.vif.LibvirtHybridOVSBridgeDriver
 
 ## Configuration for Ryu /etc/ryu/ryu.conf
 If you use devstack, you don't have to create ryu.conf.
 devstack will create /etc/ryu/ryu.conf automatically for you.:
 
     [DEFAULT]
-    # app_lists=$RYU_APPS
+    # app_lists = $RYU_APPS
     # mac address based isolation
-    # app_lists=RYU_APPS=ryu.app.simple_isolation,ryu.app.rest
+    # app_lists = ryu.app.simple_isolation,ryu.app.rest
     # vlan
-    #app_lists=ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.simple_vlan
+    #app_lists = ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.simple_vlan
     # GRE tunneling
-    app_lists=ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.gre_tunnel
+    app_lists = ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.gre_tunnel
 
-    # wsapi_host=$RYU_API_HOST
-    # wsapi_port=$RYU_API_PORT
-    # ofp_listen_host=$RYU_OFP_HOST
-    # ofp_tcp_listen_port=$RYU_OFP_PORT
-    wsapi_host=0.0.0.0
-    wsapi_port=8080
-    ofp_listen_host=0.0.0.0
-    ofp_tcp_listen_port=6633
+    # wsapi_host = $RYU_API_HOST
+    # wsapi_port = $RYU_API_PORT
+    # ofp_listen_host = $RYU_OFP_HOST
+    # ofp_tcp_listen_port = $RYU_OFP_PORT
+    wsapi_host = 0.0.0.0
+    wsapi_port = 8080
+    ofp_listen_host = 0.0.0.0
+    ofp_tcp_listen_port = 6633
     
     # the followings must be set according to quantum settings
-    # quantum_url=http://$Q_HOST:$Q_PORT
-    # quantum_admin_username=$Q_ADMIN_USERNAME
-    # quantum_admin_password=$SERVICE_PASSWORD
-    # quantum_admin_tenant_name=$SERVICE_TENANT_NAME
-    # quantum_admin_auth_url=$KEYSTONE_SERVICE_PROTOCOL://$KEYSTONE_SERVICE_HOST:$KEYSTONE_AUTH_PORT/v2.0
-    # quantum_auth_strategy=$Q_AUTH_STRATEGY
-    # quantum_controller_addr=tcp:$RYU_OFP_HOST:$RYU_OFP_PORT
-    quantum_url=http://127.0.0.1:9696
-    quantum_admin_username=admin
-    quantum_admin_password=admin_password
-    quantum_admin_tenant_name=admin
-    quantum_admin_auth_url=http://127.0.0.1:5000/v2.0
-    quantum_auth_strategy=keystone
-    quantum_controller_addr=tcp:127.0.0.1:6633
+    # quantum_url = http://$Q_HOST:$Q_PORT
+    # quantum_admin_username = $Q_ADMIN_USERNAME
+    # quantum_admin_password = $SERVICE_PASSWORD
+    # quantum_admin_tenant_name = $SERVICE_TENANT_NAME
+    # quantum_admin_auth_url = $KEYSTONE_SERVICE_PROTOCOL://$KEYSTONE_SERVICE_HOST:$KEYSTONE_AUTH_PORT/v2.0
+    # quantum_auth_strategy = $Q_AUTH_STRATEGY
+    # quantum_controller_addr = tcp:$RYU_OFP_HOST:$RYU_OFP_PORT
+    quantum_url = http://127.0.0.1:9696
+    quantum_admin_username = admin
+    quantum_admin_password = admin_password
+    quantum_admin_tenant_name = admin
+    quantum_admin_auth_url = http://127.0.0.1:5000/v2.0
+    quantum_auth_strategy = keystone
+    quantum_controller_addr = tcp:127.0.0.1:6633
