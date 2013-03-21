@@ -7,77 +7,17 @@ openstack documentation
 * [Openstack Administration Guide](http://docs.openstack.org/run/)
 * [OpenStack Network Administration Guide](http://docs.openstack.org/trunk/openstack-network/admin/content/index.html).
 
-
-## Using with devstack
-devstack now supports Ryu plugin. So you can use upstream devstack:
-
-    # git clone git://github.com/openstack-dev/devstack.git
-    # cd devstack
-    <edit localrc appropriately>
-    # ./stack.sh
-
-You might want to try stable branch if not brave to try bleeding edge.
-
-
-### localrc
-Almost all of setting is same to OVS plugin case.
-The difference is Q_PLUGIN and RYU specific settings.
-Here is quantum-specific and Ryu-specific part of localrc.
-The part of non-quantum component is not shown.:
-
-    # disable nova network
-    disable_service n-net
-
-    # quantum settings
-    # enable quantum
-    enable_service quantum
-    enable_service q-agt
-    enable_service q-l3
-    enable_service q-dhcp
-    enable_service q-meta
-    enable_service q-svc
-    enable_service q-lbaas
-
-    # quantum ryu plugin
-    Q_PLUGIN=ryu
-
-    # Ryu settings
-    # enable ryu
-    enable_service ryu
-
-    # ryu repository.
-    # RYU_REPO=git://github.com/osrg/ryu.git
-    # RYU_BRANCH=master
-
-    # IP address and port of Ryu REST API
-    # In all-in-one setting 127.0.0.1 works. If you use multiple node,
-    # non-local IP address must be set
-    RYU_API_HOST=127.0.0.1
-    RYU_API_PORT=8080
-
-    # IP address and port of OpenFlow channel
-    RYU_OFP_HOST=0.0.0.0
-    RYU_OFP_PORT=6633
-
-    # mac address based isolation
-    # RYU_APPS=ryu.app.simple_isolation,ryu.app.rest
-
-    # vlan
-    # RYU_APPS=ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.simple_vlan
-
-    # GRE tunneling
-    RYU_APPS=ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.gre_tunnel
-
+TODO: update links once the Grizzly branch is created.
 
 ## Configuration for OpenStack Grizzly
 
-#### quantum.conf
+### quantum.conf
 configuration for quantum plugin.:
 
     [PLUGIN]
     core_plugin = quantum.plugins.ryu.ryu_quantum_plugin.RyuQuantumPluginV2
 
-#### plugins/ryu.ini
+### plugins/ryu.ini
 configuration specific to ryu plugin.:
 
     [DATABASE]
@@ -102,7 +42,7 @@ configuration specific to ryu plugin.:
     [SECURITYGROUP]
     firewall_driver = quantum.agent.linux.iptables_firewall.OVSHybridIptablesFirewallDriver
 
-#### dhcp\_agent.ini, l3\_agent.ini and lbaas\_agent.ini
+### dhcp\_agent.ini, l3\_agent.ini and lbaas\_agent.ini
 quantum agent configuration. dhcp_agent.ini, l3_agent.ini and, lbaas_agent.ini.
 use OVSInterfaceDriver as interface driver with ovs_use_veth and use_namespace
 enabled.:
@@ -112,7 +52,7 @@ enabled.:
     ovs_use_veth = True
     use_namespace = True
 
-#### nova.conf
+### nova.conf
 same as OVS plugin.:
 
     [DEFAULT]

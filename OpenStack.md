@@ -18,6 +18,6 @@ Those VM image files enable you to easily set up multi-node OpenStack environmen
 [Setup instructions for Ryu and OpenStack Folsom using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO) <br>
 
 
-## How to setup/configure Openstack with Ryu
+## Configurations of OpenStack with Ryu
 * Grizzly
-[How to setup Openstack Grizzly with Ryu](https://github.com/osrg/ryu/wiki/using_with_openstack_grizzly)
+[Configurations of Openstack Grizzly with Ryu](https://github.com/osrg/ryu/wiki/configuration_openstack_grizzly_with_ryu)
