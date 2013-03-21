@@ -1,4 +1,4 @@
-# How to setup Openstack with Quantum Ryu plugin and Ryu
+# How to setup Openstack Grizzly with Quantum Ryu plugin and Ryu
 This page describes how to configure Quantum Ryu plugin with opentack.
 If you are not familiar with opentsack installation, please refer to
 openstack documentation
@@ -69,8 +69,7 @@ The part of non-quantum component is not shown.:
     RYU_APPS=ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.gre_tunnel
 
 
-## Configuration for OpenStack
-### Grizzly
+## Configuration for OpenStack Grizzly
 
 #### quantum.conf
 configuration for quantum plugin.:
