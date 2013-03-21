@@ -1,15 +1,23 @@
-**Using Ryu Network Operating System with OpenStack as Network controller!**
+# Using Ryu Network Operating System with OpenStack as Network controller!
 
-* OpenStack setup <br>
-[Using Ryu with OpenStack](https://github.com/osrg/ryu/wiki/using_with_openstack)
+## Pre-setup VM image for easy try
+There are presetup VM image so that it can be easily tried.
+Those VM image files enable you to easily set up multi-node OpenStack environment with Ryu in your desktop machine.
 
-* Grizzly <br>
-This VM image file enables you to easily set up multi-node OpenStack Grizzly environment with Ryu in your desktop machine.<br>
+* Grizzly
 [Easy setup for Grizzly with pre-configured VM image file](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Grizzly-environment-VM-image-file-HOWTO)
-
-* Folsom <br>
-[Setup instructions for Ryu and OpenStack Folsom using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO) <br>
+* Folsom
 [Easy setup for Folsom with pre-configured VM image file](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-VM-image-file-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-VM-image-file-Japanese-HOWTO)
-
-* Older <br>
+* Essex
 [Easy setup for Essex with pre-configured VM image file](https://github.com/osrg/ryu/wiki/RYU-OpenStack-environment-VM-image-file-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-environment-VM-image-file-Japanese-HOWTO)
+
+## How to setup devstack with Ryu
+* Grizzly
+TODO
+* Folsom
+[Setup instructions for Ryu and OpenStack Folsom using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO) <br>
+
+
+## How to setup/configure Openstack with Ryu
+* Grizzly
+[How to setup Openstack Grizzly with Ryu](https://github.com/osrg/ryu/wiki/using_with_openstack_grizzly)
