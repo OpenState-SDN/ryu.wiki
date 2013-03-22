@@ -21,3 +21,8 @@ Those VM image files enable you to easily set up multi-node OpenStack environmen
 ## Configurations of OpenStack with Ryu
 * Grizzly
 [Configurations of Openstack Grizzly with Ryu](https://github.com/osrg/ryu/wiki/configuration_openstack_grizzly_with_ryu)
+
+
+## Technical Information
+* Grizzly
+[Details of Ryu in cooperation with OpenStack Grizzly](https://github.com/osrg/ryu/wiki/Details-of-Ryu-in-cooperation-with-OpenStack-Grizzly)
