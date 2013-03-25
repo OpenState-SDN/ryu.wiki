@@ -251,9 +251,9 @@ associates source MAC address to network uuid.
 * When VM sending L2-unicast packet, Ryu checks if the destination MAC
   address belongs to the same network ID of the source MAC address which
   is same to the network uuid that the OVS port is associated to.
-* If no, the packet is dropped.
-* If yes, the packet is sent to ports which belongs to the same
-  network uuid and external port.
+    + If no, the packet is dropped.
+    + If yes, the packet is sent to ports which belongs to the same
+      network uuid and external port.
 
 **unicast filtering**
 
@@ -272,10 +272,9 @@ associates source MAC address to network uuid.
   to the same network uuid of the source MAC address.
 * When receiving broadcast/multicast packet from the external ports,
   Ryu checks if the source MAC address belongs to known network uuid.
-
-+ If yes, send the packet to the external ports except incoming one
-  and the all OVS ports that belongs to the network uuid.
-+ If no, drop the packet.
+    + If yes, send the packet to the external ports except incoming one
+      and the all OVS ports that belongs to the network uuid.
+    + If no, drop the packet.
 
 **broadcast filtering**
 
