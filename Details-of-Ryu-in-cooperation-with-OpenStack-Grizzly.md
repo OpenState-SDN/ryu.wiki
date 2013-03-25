@@ -12,7 +12,7 @@ technology. For example, 12 bit in VLAN case, 24 bit in GRE case.)
 Quantum Ryu plugin doesn't know about what technology Ryu uses for L2
 isolation.
 
-<!-- fig1 -->
+![fig1](http://osrg.github.com/ryu/wiki_images/fig1_overview.png)
 
 Quantum doesn't necessarily knows all the informations Ryu needs like
 MAC address attached to the interface. Ryu can gather those informations
@@ -38,14 +38,14 @@ needs to set. Even if Ryu is enhanced for new feature and some additional
 configuration to OVS is needed (for example multi-controller for HA),
 Ryu agent doesn't need to be modified due to 2 step initialization.
 
-<!-- fig2 -->
+![fig2](http://osrg.github.com/ryu/wiki_images/fig2_node_boot_up.png)
 
 ### Network creation
 
 When a network is created, Quantum Ryu plugin assigns a key value to
 the created network, and tell the association to Ryu
 
-<!-- fig3 -->
+![fig3](http://osrg.github.com/ryu/wiki_images/fig3_network_creation.png)
 
 ### VM instance creation
 
@@ -56,7 +56,7 @@ and get the information of the created port for (port uuid, attached
 MAC address) via OVSDB protocol, and then sets up network configuration
 to OVS.
 
-<!-- fig4 -->
+![fig4](http://osrg.github.com/ryu/wiki_images/fig4_instance_creation.png)
 
 ### quantum_adapter RyuApp
 
@@ -76,7 +76,7 @@ are triggered when live-migration starts/on-going/ends/error-abort.
 Traditional live-migration uses GARP to tell switches the used MAC address
 is moved.
 
-<!-- fig5 -->
+![fig5](http://osrg.github.com/ryu/wiki_images/fig5_live-migration.png)
 
 ## VLAN
 
@@ -108,9 +108,9 @@ OVS built-in mac-learning.
 
 OVS supports tunneling and Ryu utilizes it for L2 isolation as follows.
 
-<!-- fig6 -->
+![fig6](http://osrg.github.com/ryu/wiki_images/fig6_gre-tunnel.png)
 
-### tunnel_port_updator RyuApp
+### tunnel_port_updater RyuApp
 
 This application watches the VM port creation/deletion, and creates/deletes
 tunnel port on OVS when necessary. 
@@ -129,28 +129,28 @@ Ryu installs the following flow entries.
 
 <table>
 <tr>
-  <td>in port</td>
-  <td>
+  <th valign="bottom">in port</th>
+  <th>
     src table<br>
     table 0<br>
     <table>
       <tr><td>match</td><td>action</td></tr>
     </table>
-  </td>
-  <td>
+  </th>
+  <th>
     tunnel out<br>
     table 1<br>
     <table>
       <tr><td>match</td><td>action</td></tr>
     </table>
-  </td>
-  <td>
+  </th>
+  <th>
     local out<br>
     table 2<br>
     <table>
       <tr><td>match</td><td>action</td></tr>
     </table>
-  </td>
+  </th>
 </tr>
 <tr>
   <td>vm port</td>
@@ -220,9 +220,17 @@ Ryu installs flows that duplicates packet so that packets destined to
 the MAC address will be duplicated and sent to both ports. 
 GARP from hypervisor isn't used.
 
-<!-- fig7 -->
-<!-- fig8 -->
-<!-- fig9 -->
+**(1) before preparation**
+
+![fig7](http://osrg.github.com/ryu/wiki_images/fig7_live-migration_before_preparation.png)
+
+**(2) during migration**
+
+![fig8](http://osrg.github.com/ryu/wiki_images/fig8_live-migration_during_migration.png)
+
+**(3) after migration**
+
+![fig9](http://osrg.github.com/ryu/wiki_images/fig9_live-migration_after_migration.png)
 
 
 ## MAC address based L2 isolation
@@ -235,7 +243,7 @@ In this case key isn't used.
 When VM sends packets, Ryu determines network uuid from OVS port and then
 associates source MAC address to network uuid.
 
-<!-- fig10 -->
+![fig10](http://osrg.github.com/ryu/wiki_images/fig10_mac_learning.png)
 
 
 ### Packet filtering (L2 unicast case)
@@ -247,8 +255,13 @@ associates source MAC address to network uuid.
 * If yes, the packet is sent to ports which belongs to the same
   network uuid and external port.
 
-<!-- fig11 -->
-<!-- fig12 -->
+**unicast filtering**
+
+![fig11](http://osrg.github.com/ryu/wiki_images/fig11_unicast_filtering.png)
+
+**incoming filtering**
+
+![fig12](http://osrg.github.com/ryu/wiki_images/fig12_incoming_filtering.png)
 
 
 ### Packet filtering (L2 broadcast case)
@@ -264,7 +277,9 @@ associates source MAC address to network uuid.
   and the all OVS ports that belongs to the network uuid.
 + If no, drop the packet.
 
-<!-- fig13 -->
+**broadcast filtering**
+
+![fig13](http://osrg.github.com/ryu/wiki_images/fig13_broadcast_filtering.png)
 
 ### live-migration
 
