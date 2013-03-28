@@ -29,7 +29,7 @@ When VM instance is created, corresponding Quantum port is created.
 
 ### Compute node boot up
 
-When a compute note boots up, minimal initialization work is done by
+When a compute node boots up, minimal initialization work is done by
 Ryu-quantum-agent which tell necessary informations to Ryu.
 Then Ryu set up OVS such that OVS connects to Ryu via OpenFlow. 
 There are 2 steps of OVS initialization. By agent and by Ryu. 
