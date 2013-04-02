@@ -12,7 +12,7 @@ technology. For example, 12 bit in VLAN case, 24 bit in GRE case.)
 Quantum Ryu plugin doesn't know about what technology Ryu uses for L2
 isolation.
 
-![fig1](http://osrg.github.com/ryu/wiki_images/fig1_overview.png)
+![fig1](images/details/fig1_overview.png)
 
 Quantum doesn't necessarily knows all the informations Ryu needs like
 MAC address attached to the interface. Ryu can gather those informations
@@ -38,14 +38,14 @@ needs to set. Even if Ryu is enhanced for new feature and some additional
 configuration to OVS is needed (for example multi-controller for HA),
 Ryu agent doesn't need to be modified due to 2 step initialization.
 
-![fig2](http://osrg.github.com/ryu/wiki_images/fig2_node_boot_up.png)
+![fig2](images/details/fig2_node_boot_up.png)
 
 ### Network creation
 
 When a network is created, Quantum Ryu plugin assigns a key value to
 the created network, and tell the association to Ryu
 
-![fig3](http://osrg.github.com/ryu/wiki_images/fig3_network_creation.png)
+![fig3](images/details/fig3_network_creation.png)
 
 ### VM instance creation
 
@@ -56,7 +56,7 @@ and get the information of the created port for (port uuid, attached
 MAC address) via OVSDB protocol, and then sets up network configuration
 to OVS.
 
-![fig4](http://osrg.github.com/ryu/wiki_images/fig4_instance_creation.png)
+![fig4](images/details/fig4_instance_creation.png)
 
 ### quantum_adapter RyuApp
 
@@ -76,7 +76,7 @@ are triggered when live-migration starts/on-going/ends/error-abort.
 Traditional live-migration uses GARP to tell switches the used MAC address
 is moved.
 
-![fig5](http://osrg.github.com/ryu/wiki_images/fig5_live-migration.png)
+![fig5](images/details/fig5_live-migration.png)
 
 ## VLAN
 
@@ -108,7 +108,7 @@ OVS built-in mac-learning.
 
 OVS supports tunneling and Ryu utilizes it for L2 isolation as follows.
 
-![fig6](http://osrg.github.com/ryu/wiki_images/fig6_gre-tunnel.png)
+![fig6](images/details/fig6_gre-tunnel.png)
 
 ### tunnel_port_updater RyuApp
 
@@ -222,15 +222,15 @@ GARP from hypervisor isn't used.
 
 **(1) before preparation**
 
-![fig7](http://osrg.github.com/ryu/wiki_images/fig7_live-migration_before_preparation.png)
+![fig7](images/details/fig7_live-migration_before_preparation.png)
 
 **(2) during migration**
 
-![fig8](http://osrg.github.com/ryu/wiki_images/fig8_live-migration_during_migration.png)
+![fig8](images/details/fig8_live-migration_during_migration.png)
 
 **(3) after migration**
 
-![fig9](http://osrg.github.com/ryu/wiki_images/fig9_live-migration_after_migration.png)
+![fig9](images/details/fig9_live-migration_after_migration.png)
 
 
 ## MAC address based L2 isolation
@@ -243,7 +243,7 @@ In this case key isn't used.
 When VM sends packets, Ryu determines network uuid from OVS port and then
 associates source MAC address to network uuid.
 
-![fig10](http://osrg.github.com/ryu/wiki_images/fig10_mac_learning.png)
+![fig10](images/details/fig10_mac_learning.png)
 
 
 ### Packet filtering (L2 unicast case)
@@ -257,11 +257,11 @@ associates source MAC address to network uuid.
 
 **unicast filtering**
 
-![fig11](http://osrg.github.com/ryu/wiki_images/fig11_unicast_filtering.png)
+![fig11](images/details/fig11_unicast_filtering.png)
 
 **incoming filtering**
 
-![fig12](http://osrg.github.com/ryu/wiki_images/fig12_incoming_filtering.png)
+![fig12](images/details/fig12_incoming_filtering.png)
 
 
 ### Packet filtering (L2 broadcast case)
@@ -278,7 +278,7 @@ associates source MAC address to network uuid.
 
 **broadcast filtering**
 
-![fig13](http://osrg.github.com/ryu/wiki_images/fig13_broadcast_filtering.png)
+![fig13](images/details/fig13_broadcast_filtering.png)
 
 ### live-migration
 
