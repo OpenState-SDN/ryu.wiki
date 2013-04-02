@@ -6,12 +6,14 @@ A Ryu application is a python module which defines a subclass of
 app_manager.RyuApp.
 If two or more such classes are defined in a module, the first one
 (by name order) will be picked by app_manager.
+Ryu application is singleton: only single instance of a given Ryu
+application is supported.
 
 #### class attributes
-A RyuApp subclass can have attributes with the following special names,
-which are recognized by app_manager.
+A RyuApp subclass can have class attributes with the following special
+names, which are recognized by app_manager.
 ##### _CONTEXTS
-A dictionary to list contexts used by this Ryu Application.
+A dictionary to list contexts used by this Ryu application.
 Its key is a name of context and its value is an ordinary class
 which implements the context.  The class is instantiated by app_manager
 and the instance is shared among RyuApp subclasses which has _CONTEXTS
@@ -27,6 +29,11 @@ the instance via its __init__'s kwargs as the following.
         self.network = kwargs['network']
 ```
 
+##### _EVENTS
+A list of event classes which this RyuApp subclass would generate.
+This should be specified if and only if event classes are defined in
+a different python module from the RyuApp subclass is.
+
 ##### OFP_VERSIONS
 A list of supported OpenFlow versions.
 ```python
@@ -34,18 +41,24 @@ A list of supported OpenFlow versions.
                     ofproto_v1_2.OFP_VERSION]
 ```
 
-The RyuApp class provides the following methods.
+##### __name__
+The name of the class is used for message routing among Ryu applications.
+Cf. send_event
 
-#### __init__
-#### send_request
+A RyuApp object provides the following attributes.
+
+#### __init__(self, *args, *kwargs)
+__init__ should RyuApp.__init__ with the same arguments.
+#### send_request(self, req)
 Send a synchronous request.
 The argument should be an instance of EventRequestBase.
-#### send_reply
+#### send_reply(self, rep)
 Send a reply for a synchronous request.
 The argument should be an instance of EventReplyBase.
-#### send_event
-Send the specified event to the specified RyuApp.
-#### send_event_to_observers
+#### send_event(self, name, ev)
+Send the specified event to the RyuApp instance specified by name.
+name is a name of the RyuApp subclass.  (in the sense of __class__.__name__)
+#### send_event_to_observers(self, ev)
 Send the specified event to all obervers of this RyuApp.
 
 ### ryu.controller.handler.set_ev_cls(ev_cls, dispatchers=None)
@@ -74,6 +87,15 @@ An object which describes the corresponding OpenFlow message.
 A ryu.controller.controller.Datapath instance which describes an OpenFlow
 switch from which we receive this OpenFlow message.
 
+depending on the corresponding OpenFlow message,
+the msg object has some more additional members.
+For example, OFPPacketIn has the following attributes.
+#### msg.buffer_id
+#### msg.total_len
+#### msg.in_port
+#### msg.in_reason
+#### msg.data
+
 ### ryu.ofproto.ofproto_v1_0
 This module exports OpenFlow 1.0 definitions.
 
@@ -82,8 +104,12 @@ This module exports OpenFlow 1.0 wire protocol decoder and encoder.
 
 ### ryu.controller.controller.Datapath
 A class to describe an OpenFlow switch.
-#### set_xid
-#### send_msg
+#### set_xid(self, msg)
+Generate an OpenFlow XID and put it in msg.xid.
+#### send_msg(self, msg)
+Queue a message to send to the corresponding switch.
+If msg.xid is None, set_xid is automatically called on the message
+before queueing.
 #### send_packet_out
 #### send_flow_mod
 #### send_flow_del
