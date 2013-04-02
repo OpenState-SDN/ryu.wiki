@@ -32,3 +32,39 @@ A list of supported OpenFlow versions.
     OFP_VERSIONS = [ofproto_v1_0.OFP_VERSION,
                     ofproto_v1_2.OFP_VERSION]
 ```
+
+## ryu.controller.handler
+
+### ryu.controller.handler.set_ev_cls
+A decorator for RyuApp to define a event callback method.
+
+### ryu.controller.handler.MAIN_DISPATCHER
+
+## ryu.controller.ofp_event
+### OpenFlow Event classes
+ryu.controller.ofp_event module exports classes which describes
+OpenFlow messages.  For example, EventOFPPacketIn for packet-in message.
+They have at least the following attributes.
+#### msg
+An object which has at least the following attributes.
+##### datapath
+A ryu.controller.controller.Datapath instance which describes an OpenFlow
+switch from which we receive this OpenFlow message.
+
+### ryu.ofproto.ofproto_v1_0
+This module exports OpenFlow 1.0 definitions.
+
+### ryu.ofproto.ofproto_v1_0_parser
+This module exports OpenFlow 1.0 wire protocol decoder and encoder.
+
+### ryu.controller.controller.Datapath
+A class to describe an OpenFlow switch.
+#### set_xid
+#### send_msg
+#### send_packet_out
+#### send_flow_mod
+#### send_flow_del
+#### send_delete_all_flows
+#### send_barrier
+#### send_nxt_set_flow_format
+#### is_reserved_port
