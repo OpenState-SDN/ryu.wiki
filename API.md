@@ -1,5 +1,22 @@
 # Ryu application APIs
 
+## Programming model
+
+Each Ryu application has a receive queue for events.
+The queue is FIFO and preserves the order of events.
+Each Ryu application has a thread for event processing.
+The thread keep draining the receive queue by dequeueing an event
+and calling appropritate event handler for the event type.
+Because the event handler is called in the context of
+the event processing thread, it should be careful for blocking.
+I.e. while an event handler is blocked, no events for the Ryu
+application will be processed.
+While synchronous requests uses the same machinary as ordinary
+events, its replies uses a dedicated queue to avoid deadlock.
+(Because, unlike erlang, our queue doesn't have selective receive.)
+It's assumed that the number of in-flight synchrouns request from
+a Ryu application is at most 1.
+
 ## ryu.base.app_manager.RyuApp
 This is a base class for Ryu applications.
 A Ryu application is a python module which defines a subclass of
@@ -41,7 +58,9 @@ A list of supported OpenFlow versions.
                     ofproto_v1_2.OFP_VERSION]
 ```
 
-A RyuApp object provides the following attributes.
+### instance attributes
+
+A RyuApp instance provides the following attributes.
 
 #### \_\_init\_\_(self, *args, *kwargs)
 \_\_init\_\_ should call RyuApp.__init__ with the same arguments.
@@ -51,20 +70,23 @@ Cf. send_event
 It's set to __class__.__name__ by RyuApp.__init__.
 It's discouraged to override this value.
 #### send_request(self, req)
-Send a synchronous request.
+Make a synchronous request.
+Set req.sync to True, send it to a Ryu application specified by req.dst,
+and block until receiving a reply.
+Returns the received reply.
 The argument should be an instance of EventRequestBase.
 #### send_reply(self, rep)
-Send a reply for a synchronous request.
+Send a reply for a synchronous request sent by send_request.
 The argument should be an instance of EventReplyBase.
 #### send_event(self, name, ev)
 Send the specified event to the RyuApp instance specified by name.
 name is a name of the RyuApp subclass.  (in the sense of __class__.__name__)
 #### send_event_to_observers(self, ev)
-Send the specified event to all obervers of this RyuApp.
+Send the specified event to all observers of this RyuApp.
 
 ## ryu.controller.handler.set_ev_cls(ev_cls, dispatchers=None)
-A decorator to declare an event handler.
-Decorated method will be an event handler.
+A decorator for Ryu application to declare an event handler.
+Decorated method will become an event handler.
 ev_cls is an event class whose instances this RyuApp wants to receive.
 dispatchers argument specifies one of the following negotiation phases
 (or a list of them) for which events should be generated for this handler.
