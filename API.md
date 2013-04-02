@@ -90,7 +90,7 @@ switch from which we receive this OpenFlow message.
 Ryu automatically decodes OpenFlow messages received from switches before
 passing them to Ryu applications.
 The msg object has some more additional members corresponding to the
-OpenFlow message.
+original OpenFlow message.
 For example, OFPPacketIn has the following attributes.
 * msg.buffer_id
 * msg.total_len
@@ -106,34 +106,39 @@ This module exports OpenFlow 1.0 definitions.
 ### ryu.ofproto.ofproto_v1_0_parser
 This module exports OpenFlow 1.0 wire protocol decoder and encoder.
 
-### ryu.controller.controller.Datapath
-A class to describe an OpenFlow switch.
+## ryu.controller.controller.Datapath
+A class to describe an OpenFlow switch connected to this controller.
 An instance has the following attributes.
-#### ofproto
+### ofproto
 A module which exports OpenFlow definitions, mainly constants,
 for the negotiated OpenFlow version.
 For example, ryu.ofproto.ofproto_v1_0 for OpenFlow 1.0.
-#### ofproto_parser
+### ofproto_parser
 A module which exports OpenFlow message encoder and decoder
 for the negotiated OpenFlow version.
 For example, ryu.ofproto.ofproto_v1_0_parser for OpenFlow 1.0.
-#### set_xid(self, msg)
+#### OFPxxxx(datapath, ....)
+A callable to prepare an OpenFlow message for the given switch.
+It can be sent with Datapath.send_msg later.
+xxxx is a name of the message.  For example OFPFlowMod for flow-mod message.
+Arguemnts depend on the message.
+### set_xid(self, msg)
 Generate an OpenFlow XID and put it in msg.xid.
-#### send_msg(self, msg)
+### send_msg(self, msg)
 Queue an OpenFlow message to send to the corresponding switch.
 If msg.xid is None, set_xid is automatically called on the message
 before queueing.
-#### send_packet_out
+### send_packet_out
 deprecated
-#### send_flow_mod
+### send_flow_mod
 deprecated
-#### send_flow_del
+### send_flow_del
 deprecated
-#### send_delete_all_flows
+### send_delete_all_flows
 deprecated
-#### send_barrier
+### send_barrier
 Queue an OpenFlow barrier message to send to the switch.
-#### send_nxt_set_flow_format
+### send_nxt_set_flow_format
 deprecated
-#### is_reserved_port
+### is_reserved_port
 deprecated
