@@ -87,14 +87,18 @@ An object which describes the corresponding OpenFlow message.
 A ryu.controller.controller.Datapath instance which describes an OpenFlow
 switch from which we receive this OpenFlow message.
 
-depending on the corresponding OpenFlow message,
-the msg object has some more additional members.
+Ryu automatically decodes OpenFlow messages received from switches before
+passing them to Ryu applications.
+The msg object has some more additional members corresponding to the
+OpenFlow message.
 For example, OFPPacketIn has the following attributes.
-#### msg.buffer_id
-#### msg.total_len
-#### msg.in_port
-#### msg.in_reason
-#### msg.data
+* msg.buffer_id
+* msg.total_len
+* msg.in_port
+* msg.in_reason
+* msg.data
+
+### building OpenFlow messages
 
 ### ryu.ofproto.ofproto_v1_0
 This module exports OpenFlow 1.0 definitions.
@@ -104,16 +108,32 @@ This module exports OpenFlow 1.0 wire protocol decoder and encoder.
 
 ### ryu.controller.controller.Datapath
 A class to describe an OpenFlow switch.
+An instance has the following attributes.
+#### ofproto
+A module which exports OpenFlow definitions, mainly constants,
+for the negotiated OpenFlow version.
+For example, ryu.ofproto.ofproto_v1_0 for OpenFlow 1.0.
+#### ofproto_parser
+A module which exports OpenFlow message encoder and decoder
+for the negotiated OpenFlow version.
+For example, ryu.ofproto.ofproto_v1_0_parser for OpenFlow 1.0.
 #### set_xid(self, msg)
 Generate an OpenFlow XID and put it in msg.xid.
 #### send_msg(self, msg)
-Queue a message to send to the corresponding switch.
+Queue an OpenFlow message to send to the corresponding switch.
 If msg.xid is None, set_xid is automatically called on the message
 before queueing.
 #### send_packet_out
+deprecated
 #### send_flow_mod
+deprecated
 #### send_flow_del
+deprecated
 #### send_delete_all_flows
+deprecated
 #### send_barrier
+Queue an OpenFlow barrier message to send to the switch.
 #### send_nxt_set_flow_format
+deprecated
 #### is_reserved_port
+deprecated
