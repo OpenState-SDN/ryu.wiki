@@ -1,6 +1,6 @@
 # Ryu application APIs
 
-### ryu.base.app_manager.RyuApp
+## ryu.base.app_manager.RyuApp
 This is a base class for Ryu applications.
 A Ryu application is a python module which defines a subclass of
 app_manager.RyuApp.
@@ -9,10 +9,10 @@ If two or more such classes are defined in a module, the first one
 Ryu application is singleton: only single instance of a given Ryu
 application is supported.
 
-#### class attributes
+### class attributes
 A RyuApp subclass can have class attributes with the following special
 names, which are recognized by app_manager.
-##### _CONTEXTS
+#### _CONTEXTS
 A dictionary to list contexts used by this Ryu application.
 Its key is a name of context and its value is an ordinary class
 which implements the context.  The class is instantiated by app_manager
@@ -29,12 +29,12 @@ the instance via its __init__'s kwargs as the following.
         self.network = kwargs['network']
 ```
 
-##### _EVENTS
+#### _EVENTS
 A list of event classes which this RyuApp subclass would generate.
 This should be specified if and only if event classes are defined in
 a different python module from the RyuApp subclass is.
 
-##### OFP_VERSIONS
+#### OFP_VERSIONS
 A list of supported OpenFlow versions.
 ```python
     OFP_VERSIONS = [ofproto_v1_0.OFP_VERSION,
@@ -62,7 +62,7 @@ name is a name of the RyuApp subclass.  (in the sense of __class__.__name__)
 #### send_event_to_observers(self, ev)
 Send the specified event to all obervers of this RyuApp.
 
-### ryu.controller.handler.set_ev_cls(ev_cls, dispatchers=None)
+## ryu.controller.handler.set_ev_cls(ev_cls, dispatchers=None)
 A decorator to declare an event handler.
 Decorated method will be an event handler.
 ev_cls is an event class whose instances this RyuApp wants to receive.
@@ -76,11 +76,16 @@ dispatchers argument specifies one of the following negotiation phases
 	Switch-features message received and sent set-config message
 
 ## Event classes
+Event classes describes Ryu event generated in the system.
 By convention, event class names are prefixed by "Event".
+Events are generateed either by the core part of Ryu or Ryu applications.
+A Ryu application can register its interest for a specific type of
+event by providing a handler method decorated by
+ryu.controller.handler.set_ev_cls decorator.
 
 ### OpenFlow event classes
 ryu.controller.ofp_event module exports event classes which describes
-OpenFlow messages.
+receptions of OpenFlow messages from connected switches.
 By convention, they are named as EventOFPxxxx where xxxx is the name of
 the corresponding OpenFlow message.
 For example, EventOFPPacketIn for packet-in message.
