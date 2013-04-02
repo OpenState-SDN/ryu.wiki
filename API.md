@@ -2,6 +2,11 @@
 
 ## Programming model
 
+Each Ryu application is single-threaded.
+
+Ryu applications send asynchronous messages called events
+each other.
+
 Each Ryu application has a receive queue for events.
 The queue is FIFO and preserves the order of events.
 Each Ryu application has a thread for event processing.
@@ -12,9 +17,10 @@ the event processing thread, it should be careful for blocking.
 I.e. while an event handler is blocked, no events for the Ryu
 application will be processed.
 While synchronous requests uses the same machinary as ordinary
-events, its replies uses a dedicated queue to avoid deadlock.
+events, their replies use another queue dedicated to replies
+to avoid deadlock.
 (Because, unlike erlang, our queue doesn't have selective receive.)
-It's assumed that the number of in-flight synchrouns request from
+It's assumed that the number of in-flight synchronous requests from
 a Ryu application is at most 1.
 
 ## ryu.base.app_manager.RyuApp
