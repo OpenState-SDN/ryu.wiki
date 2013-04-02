@@ -65,11 +65,14 @@ Send the specified event to all obervers of this RyuApp.
 A decorator to declare an event handler.
 Decorated method will be an event handler.
 ev_cls is an event class whose instances this RyuApp wants to receive.
-dispatchers argument specifies one of the following dispatcher-states
-(or a list of them) for which this handler should be called.
-#### ryu.controller.handler.HANDSHAKE_DISPATCHER
-#### ryu.controller.handler.CONFIG_DISPATCHER
-#### ryu.controller.handler.MAIN_DISPATCHER
+dispatchers argument specifies one of the following negotiation phases
+(or a list of them) for which events should be generated for this handler.
+* ryu.controller.handler.HANDSHAKE_DISPATCHER
+	Sending and waiting for hello message
+* ryu.controller.handler.CONFIG_DISPATCHER
+	Version negotiated and sent features-request message
+* ryu.controller.handler.MAIN_DISPATCHER
+	Switch-features message received and sent set-config message
 
 ## Event classes
 By convention, event class names are prefixed by "Event".
@@ -99,26 +102,18 @@ For example, OFPPacketIn has the following attributes.
 * msg.in_reason
 * msg.data
 
-### building OpenFlow messages
-
-### ryu.ofproto.ofproto_v1_0
-This module exports OpenFlow 1.0 definitions.
-
-### ryu.ofproto.ofproto_v1_0_parser
-This module exports OpenFlow 1.0 wire protocol decoder and encoder.
-
 ## ryu.controller.controller.Datapath
 A class to describe an OpenFlow switch connected to this controller.
 An instance has the following attributes.
 ### ofproto
-A module which exports OpenFlow definitions, mainly constants,
-for the negotiated OpenFlow version.
+A module which exports OpenFlow definitions, mainly constants appeared in
+the specification, for the negotiated OpenFlow version.
 For example, ryu.ofproto.ofproto_v1_0 for OpenFlow 1.0.
 ### ofproto_parser
-A module which exports OpenFlow message encoder and decoder
+A module which exports OpenFlow wire message encoder and decoder
 for the negotiated OpenFlow version.
 For example, ryu.ofproto.ofproto_v1_0_parser for OpenFlow 1.0.
-#### OFPxxxx(datapath, ....)
+### ofproto_parser.OFPxxxx(datapath, ....)
 A callable to prepare an OpenFlow message for the given switch.
 It can be sent with Datapath.send_msg later.
 xxxx is a name of the message.  For example OFPFlowMod for flow-mod message.
