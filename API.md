@@ -41,14 +41,15 @@ A list of supported OpenFlow versions.
                     ofproto_v1_2.OFP_VERSION]
 ```
 
-##### __name__
-The name of the class is used for message routing among Ryu applications.
-Cf. send_event
-
 A RyuApp object provides the following attributes.
 
-#### __init__(self, *args, *kwargs)
-__init__ should RyuApp.__init__ with the same arguments.
+#### \_\_init\_\_(self, *args, *kwargs)
+\_\_init\_\_ should call RyuApp.__init__ with the same arguments.
+#### name
+The name of the class used for message routing among Ryu applications.
+Cf. send_event
+It's set to __class__.__name__ by RyuApp.__init__.
+It's discouraged to override this value.
 #### send_request(self, req)
 Send a synchronous request.
 The argument should be an instance of EventRequestBase.
