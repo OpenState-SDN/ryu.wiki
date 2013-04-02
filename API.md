@@ -33,12 +33,30 @@ A list of supported OpenFlow versions.
                     ofproto_v1_2.OFP_VERSION]
 ```
 
+### ryu.base.app_manager.RyuApp
+
+#### __init__
+#### send_request
+Send a synchronous request.
+The argument should be an instance of EventRequestBase.
+#### send_reply
+Send a reply for a synchronous request.
+The argument should be an instance of EventReplyBase.
+#### send_event
+Send the specified event to the specified RyuApp.
+#### send_event_to_observers
+Send the specified event to all obervers of this RyuApp.
+
+#### ryu.controller.handler.set_ev_cls
+
 ## ryu.controller.handler
 
 ### ryu.controller.handler.set_ev_cls
 A decorator for RyuApp to define a event callback method.
 
-### ryu.controller.handler.MAIN_DISPATCHER
+#### ryu.controller.handler.HANDSHAKE_DISPATCHER
+#### ryu.controller.handler.CONFIG_DISPATCHER
+#### ryu.controller.handler.MAIN_DISPATCHER
 
 ## ryu.controller.ofp_event
 ### OpenFlow Event classes
