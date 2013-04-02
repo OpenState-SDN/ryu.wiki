@@ -1,15 +1,11 @@
 # Components of Ryu
 
 ## Executables
-bin
-
-### ryu-manager
+### bin/ryu-manager
 The main executable.
 
 ## Base components
-ryu/base
-
-### app_manager.py
+### ryu/base/app_manager.py
 The central management of Ryu applications.
 * Load Ryu applications.
 * Provide 'contexts' to Ryu applications.
