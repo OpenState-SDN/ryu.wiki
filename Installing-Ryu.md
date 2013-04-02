@@ -8,6 +8,8 @@
 
 ## Requirements
 
+Ryu requires the following software to run.
+
   * python 2.6+
   * python-gevent
   * python-routes
@@ -23,7 +25,7 @@ The following command clones the latest code.
     git clone git://github.com/osrg/ryu.git
     cd ryu
 
-### Installing from the source
+### Install from the source
 
     python ./setup.py install
 
