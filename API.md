@@ -241,6 +241,10 @@ ryu.controller.ofp_event.EventOFPStateChange.
 <th>Attribute</th><th>Description</th>
 </tr>
 <tr>
+<td>dp</td>
+<td>An ryu.controller.controller.Datapath instance of the switch</td>
+</tr>
+<tr>
 <td>enter</td>
 <td>True when the switch connected to our controller.
 False for disconnect.</td>
@@ -255,6 +259,10 @@ An instance has at least the following attributes.
 <table>
 <tr>
 <th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>dp</td>
+<td>An ryu.controller.controller.Datapath instance of the switch</td>
 </tr>
 <tr>
 <td>port</td>
@@ -272,6 +280,10 @@ An instance has at least the following attributes.
 <th>Attribute</th><th>Description</th>
 </tr>
 <tr>
+<td>dp</td>
+<td>An ryu.controller.controller.Datapath instance of the switch</td>
+</tr>
+<tr>
 <td>port</td>
 <td>port number</td>
 </tr>
@@ -285,6 +297,10 @@ An instance has at least the following attributes.
 <table>
 <tr>
 <th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>dp</td>
+<td>An ryu.controller.controller.Datapath instance of the switch</td>
 </tr>
 <tr>
 <td>port</td>
