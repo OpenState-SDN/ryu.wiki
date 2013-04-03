@@ -110,7 +110,7 @@ dispatchers argument specifies one of the following negotiation phases
 (or a list of them) for which events should be generated for this handler.
 <table>
 <tr>
-<th>class</th><th>description</th>
+<th>Class to specify a phase</th><th>Description</th>
 </tr>
 <tr>
 <td>ryu.controller.handler.HANDSHAKE_DISPATCHER</td>
