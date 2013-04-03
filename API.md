@@ -4,26 +4,28 @@
 
 ### Threads, events, and event queues
 
-Each Ryu application is single-threaded.
-
 Ryu applications send asynchronous messages called events
 each other.
 Besides that, there are some Ryu-internal event sources which
 are not Ryu applications.
+While an event can currently contain arbitrary python objects,
+it's discouraged to pass complex objects (eg. unpickleable objects)
+between Ryu applications.
 
 Each Ryu application has a receive queue for events.
 The queue is FIFO and preserves the order of events.
 Each Ryu application has a thread for event processing.
 The thread keep draining the receive queue by dequeueing an event
-and calling appropritate event handler for the event type.
+and calling the appropritate event handler for the event type.
 Because the event handler is called in the context of
 the event processing thread, it should be careful for blocking.
-I.e. while an event handler is blocked, no events for the Ryu
-application will be processed.
+I.e. while an event handler is blocked, no further events for
+the Ryu application will be processed.
+
 While synchronous requests uses the same machinary as ordinary
-events, their replies use another queue dedicated to replies
+events, their replies are put on another queue dedicated to replies
 to avoid deadlock.
-(Because, unlike erlang, our queue doesn't have selective receive.)
+(Because, unlike erlang, our queue doesn't support selective receive.)
 It's assumed that the number of in-flight synchronous requests from
 a Ryu application is at most 1.
 
@@ -47,19 +49,20 @@ A Ryu application can register itself to listen for specific events
 using ryu.controller.handler.set_ev_cls decorator.
 
 ## Generate events
-A Ryu application can raise events using RyuApp.send_event or
-RyuApp.send_event_to_observers method.
+A Ryu application can raise events by calling appropriate
+ryu.base.app_manager.RyuApp's methods like send_event or
+send_event_to_observers.
 
 ## Event classes
-Event classes describes Ryu event generated in the system.
+An event class describes a Ryu event generated in the system.
 By convention, event class names are prefixed by "Event".
-Events are generateed either by the core part of Ryu or Ryu applications.
+Events are generated either by the core part of Ryu or Ryu applications.
 A Ryu application can register its interest for a specific type of
-event by providing a handler method decorated by
+event by providing a handler method using
 ryu.controller.handler.set_ev_cls decorator.
 
 ### OpenFlow event classes
-ryu.controller.ofp_event module exports event classes which describes
+ryu.controller.ofp_event module exports event classes which describe
 receptions of OpenFlow messages from connected switches.
 By convention, they are named as EventOFPxxxx where xxxx is the name of
 the corresponding OpenFlow message.
@@ -72,7 +75,7 @@ OpenFlow event classes have at least the following attributes.
 An object which describes the corresponding OpenFlow message.
 #### msg.datapath
 A ryu.controller.controller.Datapath instance which describes an OpenFlow
-switch from which we receive this OpenFlow message.
+switch from which we received this OpenFlow message.
 
 The msg object has some more additional members whose values are extracted
 from the original OpenFlow message.
