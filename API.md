@@ -185,6 +185,9 @@ is used to check the interest.
 ## ryu.controller.controller.Datapath
 A class to describe an OpenFlow switch connected to this controller.
 An instance has the following attributes.
+### id
+64-bit OpenFlow Datapath ID.
+Only available for ryu.controller.handler.MAIN_DISPATCHER phase.
 ### ofproto
 A module which exports OpenFlow definitions, mainly constants appeared in
 the specification, for the negotiated OpenFlow version.
