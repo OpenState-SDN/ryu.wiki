@@ -2,7 +2,7 @@
 
 ## Ryu application programming model
 
-### Threads and event queues
+### Threads, events, and event queues
 
 Each Ryu application is single-threaded.
 
