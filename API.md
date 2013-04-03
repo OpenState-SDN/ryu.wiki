@@ -1,11 +1,15 @@
 # Ryu application APIs
 
-## Programming model
+## Ryu application programming model
+
+### Threads and event queues
 
 Each Ryu application is single-threaded.
 
 Ryu applications send asynchronous messages called events
 each other.
+Besides that, there are some Ryu-internal event sources which
+are not Ryu applications.
 
 Each Ryu application has a receive queue for events.
 The queue is FIFO and preserves the order of events.
@@ -23,8 +27,14 @@ to avoid deadlock.
 It's assumed that the number of in-flight synchronous requests from
 a Ryu application is at most 1.
 
+While threads and queues is currently implemented with gevent/greenlet,
+a direct use of them in a Ryu application is strongly discouraged.
+
+### Contexts
+Contexts are ordinary python objects shared among Ryu applications.
+
 ## ryu.base.app_manager.RyuApp
-This is a base class for Ryu applications.
+This is the base class for Ryu applications.
 A Ryu application is a python module which defines a subclass of
 app_manager.RyuApp.
 If two or more such classes are defined in a module, the first one
@@ -36,7 +46,7 @@ application is supported.
 A RyuApp subclass can have class attributes with the following special
 names, which are recognized by app_manager.
 #### _CONTEXTS
-A dictionary to list contexts used by this Ryu application.
+A dictionary to specify contexts which this Ryu application wants to use.
 Its key is a name of context and its value is an ordinary class
 which implements the context.  The class is instantiated by app_manager
 and the instance is shared among RyuApp subclasses which has _CONTEXTS
@@ -117,7 +127,7 @@ receptions of OpenFlow messages from connected switches.
 By convention, they are named as EventOFPxxxx where xxxx is the name of
 the corresponding OpenFlow message.
 For example, EventOFPPacketIn for packet-in message.
-the OpenFlow controller part of Ryu automatically decodes OpenFlow messages
+The OpenFlow controller part of Ryu automatically decodes OpenFlow messages
 received from switches and send these events to Ryu applications which
 expressed an interest using set_ev_cls.
 OpenFlow event classes have at least the following attributes.
@@ -135,6 +145,14 @@ For example, OFPPacketIn has the following attributes.
 * msg.in_port
 * msg.in_reason
 * msg.data
+
+### Event classes for synchronous requests
+
+#### ryu.controller.event.EventRequestBase
+A base class for synchronous request for RyuApp.send_request.
+
+#### ryu.controller.event.EventReplyBase
+A base class for synchronous request reply for RyuApp.send_reply.
 
 ## ryu.controller.controller.Datapath
 A class to describe an OpenFlow switch connected to this controller.
