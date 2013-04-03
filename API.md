@@ -218,14 +218,14 @@ deprecated
 deprecated
 
 ## ryu.controller.event.EventBase
-The base of event classes.
+The base of all event classes.
 A Ryu application can define its own event type by creating a subclass.
 
 ## ryu.controller.event.EventRequestBase
-A base class for synchronous request for RyuApp.send_request.
+The base class for synchronous request for RyuApp.send_request.
 
 ## ryu.controller.event.EventReplyBase
-A base class for synchronous request reply for RyuApp.send_reply.
+The base class for synchronous request reply for RyuApp.send_reply.
 
 ## ryu.controller.ofp_event.EventOFPStateChange
 An event class for negotiation phase change notification.
