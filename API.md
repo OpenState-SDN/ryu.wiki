@@ -32,6 +32,7 @@ a direct use of them in a Ryu application is strongly discouraged.
 
 ### Contexts
 Contexts are ordinary python objects shared among Ryu applications.
+The use of contexts are discouraged for new code.
 
 ## ryu.base.app_manager.RyuApp
 This is the base class for Ryu applications.
@@ -68,7 +69,8 @@ This should be specified if and only if event classes are defined in
 a different python module from the RyuApp subclass is.
 
 #### OFP_VERSIONS
-A list of supported OpenFlow versions.
+A list of supported OpenFlow versions for this RyuApp.
+For example:
 ```python
     OFP_VERSIONS = [ofproto_v1_0.OFP_VERSION,
                     ofproto_v1_2.OFP_VERSION]
@@ -82,7 +84,7 @@ A RyuApp instance provides the following attributes.
 \_\_init\_\_ should call RyuApp.__init__ with the same arguments.
 #### name
 The name of the class used for message routing among Ryu applications.
-Cf. send_event
+(Cf. send_event)
 It's set to __class__.__name__ by RyuApp.__init__.
 It's discouraged to override this value.
 #### send_request(self, req)
@@ -106,12 +108,23 @@ Decorated method will become an event handler.
 ev_cls is an event class whose instances this RyuApp wants to receive.
 dispatchers argument specifies one of the following negotiation phases
 (or a list of them) for which events should be generated for this handler.
-* ryu.controller.handler.HANDSHAKE_DISPATCHER
-	Sending and waiting for hello message
-* ryu.controller.handler.CONFIG_DISPATCHER
-	Version negotiated and sent features-request message
-* ryu.controller.handler.MAIN_DISPATCHER
-	Switch-features message received and sent set-config message
+<table>
+<tr>
+<th>class</th><th>description</th>
+</tr>
+<tr>
+<td>ryu.controller.handler.HANDSHAKE_DISPATCHER</td>
+<td>Sending and waiting for hello message</td>
+</tr>
+<tr>
+<td>ryu.controller.handler.CONFIG_DISPATCHER</td>
+<td>Version negotiated and sent features-request message</td>
+</tr>
+<tr>
+<td>ryu.controller.handler.MAIN_DISPATCHER</td>
+<td>Switch-features message received and sent set-config message</td>
+</tr>
+</table>
 
 ## Event classes
 Event classes describes Ryu event generated in the system.
