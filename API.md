@@ -43,8 +43,12 @@ Ryu application is singleton: only single instance of a given Ryu
 application is supported.
 
 ## Observe events
-A Ryu application can register itself to listen for events using
-ryu.controller.handler.set_ev_cls.
+A Ryu application can register itself to listen for specific events
+using ryu.controller.handler.set_ev_cls decorator.
+
+## Generate events
+A Ryu application can raise events using RyuApp.send_event or
+RyuApp.send_event_to_observers method.
 
 ## Event classes
 Event classes describes Ryu event generated in the system.
