@@ -169,6 +169,8 @@ Decorated method will become an event handler.
 ev_cls is an event class whose instances this RyuApp wants to receive.
 dispatchers argument specifies one of the following negotiation phases
 (or a list of them) for which events should be generated for this handler.
+Note that, in case an event changes the phase, the phase before the change
+is used to check the interest.
 <table>
 <tr>
 <th>Negotiation phase</th><th>Description</th>
