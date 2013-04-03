@@ -34,97 +34,17 @@ a direct use of them in a Ryu application is strongly discouraged.
 Contexts are ordinary python objects shared among Ryu applications.
 The use of contexts are discouraged for new code.
 
-## ryu.base.app_manager.RyuApp
-This is the base class for Ryu applications.
+## Create a Ryu application
 A Ryu application is a python module which defines a subclass of
-app_manager.RyuApp.
+ryu.base.app_manager.RyuApp.
 If two or more such classes are defined in a module, the first one
 (by name order) will be picked by app_manager.
 Ryu application is singleton: only single instance of a given Ryu
 application is supported.
 
-### class attributes
-A RyuApp subclass can have class attributes with the following special
-names, which are recognized by app_manager.
-#### _CONTEXTS
-A dictionary to specify contexts which this Ryu application wants to use.
-Its key is a name of context and its value is an ordinary class
-which implements the context.  The class is instantiated by app_manager
-and the instance is shared among RyuApp subclasses which has _CONTEXTS
-member with the same key.  A RyuApp subclass can obtain a reference to
-the instance via its __init__'s kwargs as the following.
-```python
-    _CONTEXTS = {
-        'network': network.Network,
-        'dpset': dpset.DPSet,
-    }
-
-    def __init__(self, *args, *kwargs):
-        self.network = kwargs['network']
-```
-
-#### _EVENTS
-A list of event classes which this RyuApp subclass would generate.
-This should be specified if and only if event classes are defined in
-a different python module from the RyuApp subclass is.
-
-#### OFP_VERSIONS
-A list of supported OpenFlow versions for this RyuApp.
-For example:
-```python
-    OFP_VERSIONS = [ofproto_v1_0.OFP_VERSION,
-                    ofproto_v1_2.OFP_VERSION]
-```
-
-### instance attributes
-
-A RyuApp instance provides the following attributes.
-
-#### \_\_init\_\_(self, *args, *kwargs)
-\_\_init\_\_ should call RyuApp.__init__ with the same arguments.
-#### name
-The name of the class used for message routing among Ryu applications.
-(Cf. send_event)
-It's set to __class__.__name__ by RyuApp.__init__.
-It's discouraged to override this value.
-#### send_request(self, req)
-Make a synchronous request.
-Set req.sync to True, send it to a Ryu application specified by req.dst,
-and block until receiving a reply.
-Returns the received reply.
-The argument should be an instance of EventRequestBase.
-#### send_reply(self, rep)
-Send a reply for a synchronous request sent by send_request.
-The argument should be an instance of EventReplyBase.
-#### send_event(self, name, ev)
-Send the specified event to the RyuApp instance specified by name.
-name is a name of the RyuApp subclass.  (in the sense of __class__.__name__)
-#### send_event_to_observers(self, ev)
-Send the specified event to all observers of this RyuApp.
-
-## ryu.controller.handler.set_ev_cls(ev_cls, dispatchers=None)
-A decorator for Ryu application to declare an event handler.
-Decorated method will become an event handler.
-ev_cls is an event class whose instances this RyuApp wants to receive.
-dispatchers argument specifies one of the following negotiation phases
-(or a list of them) for which events should be generated for this handler.
-<table>
-<tr>
-<th>Class to specify a phase</th><th>Description</th>
-</tr>
-<tr>
-<td>ryu.controller.handler.HANDSHAKE_DISPATCHER</td>
-<td>Sending and waiting for hello message</td>
-</tr>
-<tr>
-<td>ryu.controller.handler.CONFIG_DISPATCHER</td>
-<td>Version negotiated and sent features-request message</td>
-</tr>
-<tr>
-<td>ryu.controller.handler.MAIN_DISPATCHER</td>
-<td>Switch-features message received and sent set-config message</td>
-</tr>
-</table>
+## Observe events
+A Ryu application can register itself to listen for events using
+ryu.controller.handler.set_ev_cls.
 
 ## Event classes
 Event classes describes Ryu event generated in the system.
@@ -166,6 +86,100 @@ A base class for synchronous request for RyuApp.send_request.
 
 #### ryu.controller.event.EventReplyBase
 A base class for synchronous request reply for RyuApp.send_reply.
+
+
+
+
+
+## ryu.base.app_manager.RyuApp
+
+The base class for Ryu applications.
+
+### class attributes
+A RyuApp subclass can have class attributes with the following special
+names, which are recognized by app_manager.
+#### _CONTEXTS
+A dictionary to specify contexts which this Ryu application wants to use.
+Its key is a name of context and its value is an ordinary class
+which implements the context.  The class is instantiated by app_manager
+and the instance is shared among RyuApp subclasses which has _CONTEXTS
+member with the same key.  A RyuApp subclass can obtain a reference to
+the instance via its __init__'s kwargs as the following.
+```python
+    _CONTEXTS = {
+        'network': network.Network,
+        'dpset': dpset.DPSet,
+    }
+
+    def __init__(self, *args, *kwargs):
+        self.network = kwargs['network']
+```
+
+#### _EVENTS
+A list of event classes which this RyuApp subclass would generate.
+This should be specified if and only if event classes are defined in
+a different python module from the RyuApp subclass is.
+
+#### OFP_VERSIONS
+A list of supported OpenFlow versions for this RyuApp.
+For example:
+```python
+    OFP_VERSIONS = [ofproto_v1_0.OFP_VERSION,
+                    ofproto_v1_2.OFP_VERSION]
+```
+
+### instance attributes
+
+A RyuApp instance provides the following attributes.
+
+#### \_\_init\_\_(self, *args, *kwargs)
+RyuApp subclasses are instantiated after ryu-manager loaded
+all requested Ryu application modules.
+\_\_init\_\_ should call RyuApp.__init__ with the same arguments.
+It's illegal to send any events in \_\_init\_\_.
+#### name
+The name of the class used for message routing among Ryu applications.
+(Cf. send_event)
+It's set to __class__.__name__ by RyuApp.__init__.
+It's discouraged to override this value.
+#### send_request(self, req)
+Make a synchronous request.
+Set req.sync to True, send it to a Ryu application specified by req.dst,
+and block until receiving a reply.
+Returns the received reply.
+The argument should be an instance of EventRequestBase.
+#### send_reply(self, rep)
+Send a reply for a synchronous request sent by send_request.
+The argument should be an instance of EventReplyBase.
+#### send_event(self, name, ev)
+Send the specified event to the RyuApp instance specified by name.
+name is a name of the RyuApp subclass.  (in the sense of __class__.__name__)
+#### send_event_to_observers(self, ev)
+Send the specified event to all observers of this RyuApp.
+
+## ryu.controller.handler.set_ev_cls(ev_cls, dispatchers=None)
+A decorator for Ryu application to declare an event handler.
+Decorated method will become an event handler.
+ev_cls is an event class whose instances this RyuApp wants to receive.
+dispatchers argument specifies one of the following negotiation phases
+(or a list of them) for which events should be generated for this handler.
+<table>
+<tr>
+<th>Negotiation phase</th><th>Description</th>
+</tr>
+<tr>
+<td>ryu.controller.handler.HANDSHAKE_DISPATCHER</td>
+<td>Sending and waiting for hello message</td>
+</tr>
+<tr>
+<td>ryu.controller.handler.CONFIG_DISPATCHER</td>
+<td>Version negotiated and sent features-request message</td>
+</tr>
+<tr>
+<td>ryu.controller.handler.MAIN_DISPATCHER</td>
+<td>Switch-features message received and sent set-config message</td>
+</tr>
+</table>
 
 ## ryu.controller.controller.Datapath
 A class to describe an OpenFlow switch connected to this controller.
