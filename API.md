@@ -232,3 +232,62 @@ An event class for negotiation phase change notification.
 An instance of this class is sent to observer after changing
 the negotiation phase.
 
+## ryu.controller.dpset.EventDP
+An event class to notify connect/disconnect of a switch.
+For OpenFlow switches, one can get the same notification by observing
+ryu.controller.ofp_event.EventOFPStateChange.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>enter</td>
+<td>True when the switch connected to our controller.
+False for disconnect.</td>
+</tr>
+</table>
+## ryu.controller.dpset.EventPortAdd
+An event class for switch port status notification.
+This event is generated when a new port is added to a switch.
+For OpenFlow switches, one can get the same notification by observing
+ryu.controller.ofp_event.EventOFPPortStatus.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>port</td>
+<td>port number</td>
+</tr>
+</table>
+## ryu.controller.dpset.EventPortDelete
+An event class for switch port status notification.
+This event is generated when a new port is removed from a switch.
+For OpenFlow switches, one can get the same notification by observing
+ryu.controller.ofp_event.EventOFPPortStatus.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>port</td>
+<td>port number</td>
+</tr>
+</table>
+## ryu.controller.dpset.EventPortModify
+An event class for switch port status notification.
+This event is generated when some attribute of a port is changed.
+For OpenFlow switches, one can get the same notification by observing
+ryu.controller.ofp_event.EventOFPPortStatus.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>port</td>
+<td>port number</td>
+</tr>
+</table>
