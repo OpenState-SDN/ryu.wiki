@@ -125,6 +125,8 @@ For example:
     OFP_VERSIONS = [ofproto_v1_0.OFP_VERSION,
                     ofproto_v1_2.OFP_VERSION]
 ```
+If multiple Ryu applications are loaded in the system,
+the intersection of their OFP_VERSIONS is used.
 
 ### instance attributes
 
