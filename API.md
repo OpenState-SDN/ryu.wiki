@@ -231,18 +231,28 @@ A base class for synchronous request reply for RyuApp.send_reply.
 An event class for negotiation phase change notification.
 An instance of this class is sent to observer after changing
 the negotiation phase.
-
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>A ryu.controller.controller.Datapath instance of the switch</td>
+</tr>
+</table>
 ## ryu.controller.dpset.EventDP
 An event class to notify connect/disconnect of a switch.
 For OpenFlow switches, one can get the same notification by observing
 ryu.controller.ofp_event.EventOFPStateChange.
+An instance has at least the following attributes.
 <table>
 <tr>
 <th>Attribute</th><th>Description</th>
 </tr>
 <tr>
 <td>dp</td>
-<td>An ryu.controller.controller.Datapath instance of the switch</td>
+<td>A ryu.controller.controller.Datapath instance of the switch</td>
 </tr>
 <tr>
 <td>enter</td>
@@ -262,7 +272,7 @@ An instance has at least the following attributes.
 </tr>
 <tr>
 <td>dp</td>
-<td>An ryu.controller.controller.Datapath instance of the switch</td>
+<td>A ryu.controller.controller.Datapath instance of the switch</td>
 </tr>
 <tr>
 <td>port</td>
@@ -281,7 +291,7 @@ An instance has at least the following attributes.
 </tr>
 <tr>
 <td>dp</td>
-<td>An ryu.controller.controller.Datapath instance of the switch</td>
+<td>A ryu.controller.controller.Datapath instance of the switch</td>
 </tr>
 <tr>
 <td>port</td>
@@ -300,7 +310,7 @@ An instance has at least the following attributes.
 </tr>
 <tr>
 <td>dp</td>
-<td>An ryu.controller.controller.Datapath instance of the switch</td>
+<td>A ryu.controller.controller.Datapath instance of the switch</td>
 </tr>
 <tr>
 <td>port</td>
