@@ -227,3 +227,8 @@ A base class for synchronous request for RyuApp.send_request.
 ## ryu.controller.event.EventReplyBase
 A base class for synchronous request reply for RyuApp.send_reply.
 
+## ryu.controller.ofp_event.EventOFPStateChange
+An event class for negotiation phase change notification.
+An instance of this class is sent to observer after changing
+the negotiation phase.
+
