@@ -159,7 +159,6 @@ Send a reply for a synchronous request sent by send_request.
 The argument should be an instance of EventReplyBase.
 #### send_event(self, name, ev)
 Send the specified event to the RyuApp instance specified by name.
-name is a name of the RyuApp subclass.  (in the sense of __class__.__name__)
 #### send_event_to_observers(self, ev)
 Send the specified event to all observers of this RyuApp.
 
