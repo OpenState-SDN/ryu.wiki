@@ -111,8 +111,7 @@ member with the same key.  A RyuApp subclass can obtain a reference to
 the instance via its \_\_init\_\_'s kwargs as the following.
 ```python
     _CONTEXTS = {
-        'network': network.Network,
-        'dpset': dpset.DPSet,
+        'network': network.Network
     }
 
     def __init__(self, *args, *kwargs):
