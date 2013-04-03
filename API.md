@@ -106,9 +106,9 @@ names, which are recognized by app_manager.
 A dictionary to specify contexts which this Ryu application wants to use.
 Its key is a name of context and its value is an ordinary class
 which implements the context.  The class is instantiated by app_manager
-and the instance is shared among RyuApp subclasses which has _CONTEXTS
+and the instance is shared among RyuApp subclasses which has \_CONTEXTS
 member with the same key.  A RyuApp subclass can obtain a reference to
-the instance via its __init__'s kwargs as the following.
+the instance via its \_\_init\_\_'s kwargs as the following.
 ```python
     _CONTEXTS = {
         'network': network.Network,
