@@ -64,12 +64,12 @@ ryu.controller.handler.set_ev_cls decorator.
 ### OpenFlow event classes
 ryu.controller.ofp_event module exports event classes which describe
 receptions of OpenFlow messages from connected switches.
-By convention, they are named as EventOFPxxxx where xxxx is the name of
-the corresponding OpenFlow message.
+By convention, they are named as ryu.controller.ofp_event.EventOFPxxxx
+where xxxx is the name of the corresponding OpenFlow message.
 For example, EventOFPPacketIn for packet-in message.
 The OpenFlow controller part of Ryu automatically decodes OpenFlow messages
 received from switches and send these events to Ryu applications which
-expressed an interest using set_ev_cls.
+expressed an interest using ryu.controller.handler.set_ev_cls.
 OpenFlow event classes have at least the following attributes.
 #### msg
 An object which describes the corresponding OpenFlow message.
