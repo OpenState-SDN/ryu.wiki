@@ -1,6 +1,6 @@
 # OpenFlow in Ryu
 
-**Work in progress**
+***Work in progress***
 
 The communication processing and a handling of the foundational OpenFlow protocol, e.g. hello, echo, is implemented in Ryu framework. A user Ryu application can implement a handling of necessary OpenFlow event.
 
@@ -14,7 +14,7 @@ class EventOFPMsgBase(event.EventBase):
 ```
 
 Each event class is created dynamically from the corresponding OpenFlow message class. The `msg` attribute of the event class holds the message class instance which created it.  
-The name of event class is the name of corresponding message class that prefixed 'Event'. For example, the event class for `OFPPacketIn` message is `EventOFPPacketIn`.
+The name of event class is 'Event' + corresponding message class name. For example, the event class for `OFPPacketIn` message is `EventOFPPacketIn`.
 
 Each OpenFlow message class is a subclass of `ryu.ofproto.ofproto_parser.MsgBase` class. The MsgBase class is defined as follows, so every OpenFlow message class have those attributes.
 
@@ -35,7 +35,7 @@ class MsgBase(object):
 </tr>
 <tr>
 <td>datapath</td>
-<td>A ryu.controller.controller.Datapath instance of the OpenFlow switch which sent the message which Ryu received</td>
+<td>A ryu.controller.controller.Datapath instance associated with the OpenFlow switch</td>
 </tr>
 <tr>
 <td>version</td>
@@ -55,18 +55,23 @@ class MsgBase(object):
 </tr>
 <tr>
 <td>buf</td>
-<td></td>
+<td>Raw data</td>
 </tr>
 </table>
 
+
 ## Symmetric Message
+
+Symmetric messages are sent from both of the switch and the controller.
+Ryu application can handle them as an event, and also send them to the switch.
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPHello
 
 This message is exchanged between the switch and controller upon connection
 startup.
 
-OFPHello has no special attribute.
+This class has no special attribute.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPErrorMsg
@@ -79,17 +84,89 @@ The switch notifies controller of problems by this message.
 </tr>
 <tr>
 <td>type</td>
-<td></td>
+<td>High level type of error</td>
 </tr>
 <tr>
 <td>code</td>
-<td></td>
+<td>Details depending on the type</td>
 </tr>
 <tr>
 <td>data</td>
-<td></td>
+<td>Variable length data depending on the type and code</td>
 </tr>
 </table>
+
+
+Types and codes is defined in `ryu.ofproto.ofproto_v1_0`. 
+
+<table>
+<tr>
+<th>Type</th><th>Code</th>
+</tr>
+<tr>
+<td>OFPET_HELLO_FAILED</td>
+<td>
+OFPHFC_INCOMPATIBLE <br>
+OFPHFC_EPERM
+</td>
+</tr>
+<tr>
+<td>OFPET_BAD_REQUEST</td>
+<td>
+OFPBRC_BAD_VERSION <br>
+OFPBRC_BAD_TYPE <br>
+OFPBRC_BAD_STAT <br>
+OFPBRC_BAD_VENDOR <br>
+OFPBRC_BAD_SUBTYPE <br>
+OFPBRC_EPERM <br>
+OFPBRC_BAD_LEN <br>
+OFPBRC_BUFFER_EMPTY <br>
+OFPBRC_BUFFER_UNKNOWN
+</td>
+</tr>
+<tr>
+<td>OFPET_BAD_ACTION</td>
+<td>
+OFPBAC_BAD_TYPE <br>
+OFPBAC_BAD_LEN <br>
+OFPBAC_BAD_VENDOR <br>
+OFPBAC_BAD_VENDOR_TYPE <br>
+OFPBAC_BAD_OUT_PORT <br>
+OFPBAC_BAD_ARGUMENT <br>
+OFPBAC_EPERM <br>
+OFPBAC_TOO_MANY <br>
+OFPBAC_BAD_QUEUE
+</td>
+</tr>
+<tr>
+<td>OFPET_FLOW_MOD_FAILED</td>
+<td>
+OFPFMFC_ALL_TABLES_FULL <br>
+OFPFMFC_OVERLAP <br>
+OFPFMFC_EPERM <br>
+OFPFMFC_BAD_EMERG_TIMEOUT <br>
+OFPFMFC_BAD_COMMAND <br>
+OFPFMFC_UNSUPPORTED
+</td>
+</tr>
+<tr>
+<td>OFPET_PORT_MOD_FAILED</td>
+<td>
+OFPPMFC_BAD_PORT <br>
+OFPPMFC_BAD_HW_ADDR
+</td>
+</tr>
+<tr>
+<td>OFPET_QUEUE_OP_FAILED</td>
+<td>
+OFPQOFC_BAD_PORT <br>
+OFPQOFC_BAD_QUEUE <br>
+OFPQOFC_EPERM
+</td>
+</tr>
+</table>
+
+For more details, see section of 5.4.4 of the OpenFlow spec.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPEchoRequest
@@ -102,7 +179,7 @@ This message is sent to request an echo reply.
 </tr>
 <tr>
 <td>data</td>
-<td></td>
+<td>An arbitrary length data</td>
 </tr>
 </table>
 
@@ -117,13 +194,15 @@ When an echo request is received, you must return an echo reply.
 </tr>
 <tr>
 <td>data</td>
-<td></td>
+<td>The unmodified data of an echo request message</td>
 </tr>
 </table>
 
 
 
-## Asymmetric Message
+## Asymmetric Messages
+
+Those messages are sent from the switch, and Ryu application can handle them as an event.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPSwitchFeatures
@@ -136,29 +215,55 @@ A features reply that specifies the capabilities supported by the switch.
 </tr>
 <tr>
 <td>datapath_id</td>
-<td></td>
+<td>Datapath unique ID (64bit integer)</td>
 </tr>
 <tr>
 <td>n_buffers</td>
-<td></td>
+<td>Max packets buffered at once</td>
 </tr>
 <tr>
 <td>n_tables</td>
-<td></td>
+<td>Number of tables supported by datapath</td>
 </tr>
 <tr>
 <td>capabilities</td>
-<td></td>
+<td>
+Bitmap of supported features. <br>
+OFPC_FLOW_STATS <br>
+OFPC_TABLE_STATS <br>
+OFPC_PORT_STATS <br>
+OFPC_STP <br>
+OFPC_RESERVED <br>
+OFPC_IP_REASM <br>
+OFPC_QUEUE_STATS <br>
+OFPC_ARP_MATCH_IP
+</td>
 </tr>
 <tr>
 <td>actions</td>
-<td></td>
+<td>
+Bitmap of supported actions uses the following values as the number of bits to shift left. <br>
+OFPAT_OUTPUT <br>
+OFPAT_SET_VLAN_VID <br>
+OFPAT_SET_VLAN_PCP <br>
+OFPAT_STRIP_VLAN <br>
+OFPAT_SET_DL_SRC <br>
+OFPAT_SET_DL_DST <br>
+OFPAT_SET_NW_SRC <br>
+OFPAT_SET_NW_DST <br>
+OFPAT_SET_NW_TOS <br>
+OFPAT_SET_TP_SRC <br>
+OFPAT_SET_TP_DST <br>
+OFPAT_ENQUEUE
+</td>
 </tr>
 <tr>
 <td>ports</td>
-<td></td>
+<td>An array of <code>OFPPhyPort</code> to describe all the physical ports</td>
 </tr>
 </table>
+
+For more details, see section of 5.3.1 of the OpenFlow spec.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatus
@@ -171,11 +276,16 @@ The switch notifies controller of change of physical ports.
 </tr>
 <tr>
 <td>reason</td>
-<td></td>
+<td>
+One of the following values. <br>
+OFPPR_ADD <br>
+OFPPR_DELETE <br>
+OFPPR_MODIFY
+</td>
 </tr>
 <tr>
 <td>desc</td>
-<td></td>
+<td>An instance of <code>OFPPhyPort</code></td>
 </tr>
 </table>
 
@@ -190,23 +300,27 @@ The switch sends the packet that received to the controller by this message.
 </tr>
 <tr>
 <td>buffer_id</td>
-<td></td>
+<td>ID assigned by datapath</td>
 </tr>
 <tr>
 <td>total_len</td>
-<td></td>
+<td>Full length of frame</td>
 </tr>
 <tr>
 <td>in_port</td>
-<td></td>
+<td>Port on which frame was received</td>
 </tr>
 <tr>
 <td>reason</td>
-<td></td>
+<td>
+Reason packet is being sent. <br>
+OFPR_NO_MATCH <br>
+OFPR_ACTION
+</td>
 </tr>
 <tr>
 <td>data</td>
-<td></td>
+<td>Ethernet frame</td>
 </tr>
 </table>
 
@@ -221,11 +335,18 @@ The switch responds to a configuration request with this message.
 </tr>
 <tr>
 <td>flags</td>
-<td></td>
+<td>
+One of the following configuration flags. <br>
+OFPC_FRAG_NORMAL <br>
+OFPC_FRAG_DROP <br>
+OFPC_FRAG_REASM <br>
+OFPC_FRAG_NX_MATCH <br>
+OFPC_FRAG_MASK
+</td>
 </tr>
 <tr>
 <td>miss_send_len</td>
-<td></td>
+<td>Max bytes of new flow that datapath should send to the controller</td>
 </tr>
 </table>
 
@@ -234,7 +355,7 @@ The switch responds to a configuration request with this message.
 
 The switch responds to a barrier request with this message with the xid of the request, when a processing of all previously received messages was finished.
 
-OFPBarrierReply has no special attribute.
+This class has no special attribute.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFlowRemoved
@@ -247,39 +368,44 @@ When flows time out, the switch notifies controller with this message.
 </tr>
 <tr>
 <td>match</td>
-<td></td>
+<td>Description of fields</td>
 </tr>
 <tr>
 <td>cookie</td>
-<td></td>
+<td>Opaque controller-issued identifier</td>
 </tr>
 <tr>
 <td>priority</td>
-<td></td>
+<td>Priority level of flow entry</td>
 </tr>
 <tr>
 <td>reason</td>
-<td></td>
+<td>
+One of the following values. <br>
+OFPRR_IDLE_TIMEOUT <br>
+OFPRR_HARD_TIMEOUT <br>
+OFPRR_DELETE
+</td>
 </tr>
 <tr>
 <td>duration_sec</td>
-<td></td>
+<td>Time flow was alive in seconds</td>
 </tr>
 <tr>
 <td>duration_nsec</td>
-<td></td>
+<td>Time flow was alive in nanoseconds beyond duration_sec</td>
 </tr>
 <tr>
 <td>idle_timeout</td>
-<td></td>
+<td>Idle timeout from original flow mod</td>
 </tr>
 <tr>
 <td>packet_count</td>
-<td></td>
+<td>Number of packets that was associated with the flow</td>
 </tr>
 <tr>
 <td>byte_count</td>
-<td></td>
+<td>Number of bytes that was associated with the flow</td>
 </tr>
 </table>
 
@@ -294,11 +420,11 @@ The switch responds to a queue configuration request with this message.
 </tr>
 <tr>
 <td>port</td>
-<td></td>
+<td>Port to be queried</td>
 </tr>
 <tr>
 <td>queues</td>
-<td></td>
+<td>An array of <code>OFPPacketQueue</code></td>
 </tr>
 </table>
 
@@ -313,60 +439,130 @@ This is a base class of stats reply messages below.
 </tr>
 <tr>
 <td>type</td>
-<td></td>
+<td>
+One of the following values. <br>
+OFPST_DESC <br>
+OFPST_FLOW <br>
+OFPST_AGGREGATE <br>
+OFPST_TABLE <br>
+OFPST_PORT <br>
+OFPST_QUEUE <br>
+OFPST_VENDOR
+</td>
 </tr>
 <tr>
 <td>flags</td>
-<td></td>
+<td>The only value defined is <code>OFPSF_REPLY_MORE</code></td>
 </tr>
 <tr>
 <td>body</td>
-<td></td>
+<td>An array of stats data depending on the type</td>
 </tr>
 </table>
 
 
-* ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsReply
-* ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsReply
-* ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsReply
-* ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsReply
-* ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsReply
-* ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsReply
+* ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsReply  
+Description of the OpenFlow switch.  
+The body is <code>OFPDescStats</code>
+* ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsReply  
+Individual flow statistics.  
+The body is <code>OFPFlowStats</code>
+* ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsReply  
+Aggregate flow statistics.  
+The body is <code>OFPAggregateStats</code>
+* ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsReply  
+Flow table statistics.  
+The body is <code>OFPTableStats</code>
+* ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsReply  
+Physical port statistics.  
+The body is <code>OFPPortStats</code>
+* ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsReply  
+Queue statistics for a port.  
+The body is <code>OFPQueueStats</code>
 
 
 
 ## Controller-to-Switch Message
+
+Ryu application can send those messages to the switch.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFeaturesRequest
 
 The controller sends this message to the switch upon session establishment.
 
-OFPFeatureRequest has no special attribute.
+```python
+class OFPFeaturesRequest(MsgBase):
+    def __init__(self, datapath):
+        super(OFPFeaturesRequest, self).__init__(datapath)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+</table>
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPGetConfigRequest
 
 The controller sends this message to query configuration parameters in the switch.
 
-OFPGetConfigRequest has no special attribute.
+```python
+class OFPGetConfigRequest(MsgBase):
+    def __init__(self, datapath):
+        super(OFPGetConfigRequest, self).__init__(datapath)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+</table>
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPSetConfig
 
 The controller sends this message to set configuration parameters in the switch.
 
+```python
+class OFPSetConfig(MsgBase):
+    def __init__(self, datapath, flags=None, miss_send_len=None):
+        super(OFPSetConfig, self).__init__(datapath)
+        self.flags = flags
+        self.miss_send_len = miss_send_len
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 <tr>
 <td>flags</td>
-<td></td>
+<td>
+One of the following configuration flags. <br>
+OFPC_FRAG_NORMAL <br>
+OFPC_FRAG_DROP <br>
+OFPC_FRAG_REASM <br>
+OFPC_FRAG_NX_MATCH <br>
+OFPC_FRAG_MASK
+</td>
 </tr>
 <tr>
 <td>miss_send_len</td>
-<td></td>
+<td>Max bytes of new flow that datapath should send to the controller</td>
 </tr>
 </table>
 
@@ -375,29 +571,41 @@ The controller sends this message to set configuration parameters in the switch.
 
 The controller uses this message to send a packet out through the switch.
 
+```python
+class OFPPacketOut(MsgBase):
+    def __init__(self, datapath, buffer_id=None, in_port=None, actions=None,
+                 data=None):
+        super(OFPPacketOut, self).__init__(datapath)
+        self.buffer_id = buffer_id
+        self.in_port = in_port
+        self.actions_len = None
+        self.actions = actions
+        self.data = data
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 <tr>
 <td>buffer_id</td>
-<td></td>
+<td>ID assigned by datapath (0xffffffff if none)</td>
 </tr>
 <tr>
 <td>in_port</td>
-<td></td>
-</tr>
-<tr>
-<td>actions_len</td>
-<td></td>
+<td>Packet's input port (<code>OFPP_NONE</code> if none)</td>
 </tr>
 <tr>
 <td>actions</td>
-<td></td>
+<td>An array of OpenFlow action class which is a subclass of <code>OFPAction</code></td>
 </tr>
 <tr>
 <td>data</td>
-<td></td>
+<td>Packet data</td>
 </tr>
 </table>
 
@@ -406,45 +614,87 @@ The controller uses this message to send a packet out through the switch.
 
 The controller sends this message to modify the flow table.
 
+```python
+class OFPFlowMod(MsgBase):
+    def __init__(self, datapath, match, cookie, command,
+                 idle_timeout=0, hard_timeout=0,
+                 priority=ofproto_v1_0.OFP_DEFAULT_PRIORITY,
+                 buffer_id=0xffffffff, out_port=ofproto_v1_0.OFPP_NONE,
+                 flags=0, actions=None):
+        if actions is None:
+            actions = []
+        super(OFPFlowMod, self).__init__(datapath)
+        self.match = match
+        self.cookie = cookie
+        self.command = command
+        self.idle_timeout = idle_timeout
+        self.hard_timeout = hard_timeout
+        self.priority = priority
+        self.buffer_id = buffer_id
+        self.out_port = out_port
+        self.flags = flags
+        self.actions = actions
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 <tr>
 <td>match</td>
-<td></td>
+<td>Instance of <code>OFPMatch</code></td>
 </tr>
 <tr>
 <td>cookie</td>
-<td></td>
+<td>Opaque controller-issued identifier</td>
+</tr>
+<tr>
+<td>command</td>
+<td>
+One of the following values. <br>
+OFPFC_ADD <br>
+OFPFC_MODIFY <br>
+OFPFC_MODIFY_STRICT <br>
+OFPFC_DELETE <br>
+OFPFC_DELETE_STRICT
+</td>
 </tr>
 <tr>
 <td>idle_timeout</td>
-<td></td>
+<td>Idle time before discarding (seconds)</td>
 </tr>
 <tr>
 <td>hard_timeout</td>
-<td></td>
+<td>Max time before discarding (seconds)</td>
 </tr>
 <tr>
 <td>priority</td>
-<td></td>
+<td>Priority level of flow entry</td>
 </tr>
 <tr>
 <td>buffer_id</td>
-<td></td>
+<td>Buffered packet to apply to (or 0xffffffff)</td>
 </tr>
 <tr>
 <td>out_port</td>
-<td></td>
+<td>For OFPFC_DELETE* commands, require matching entries to include this as an output port</td>
 </tr>
 <tr>
 <td>flags</td>
-<td></td>
+<td>
+One of the following values. <br>
+OFPFF_SEND_FLOW_REM <br>
+OFPFF_CHECK_OVERLAP <br>
+OFPFF_EMERG
+</td>
 </tr>
 <tr>
 <td>actions</td>
-<td></td>
+<td>An array of OpenFlow action class which is a subclass of <code>OFPAction</code></td>
 </tr>
 </table>
 
@@ -453,29 +703,69 @@ The controller sends this message to modify the flow table.
 
 The controller sends this message to modify the behavior of the physical port.
 
+```python
+class OFPPortMod(MsgBase):
+    def __init__(self, datapath, port_no, hw_addr, config, mask, advertise):
+        super(OFPPortMod, self).__init__(datapath)
+        self.port_no = port_no
+        self.hw_addr = hw_addr
+        self.config = config
+        self.mask = mask
+        self.advertise = advertise
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 <tr>
 <td>port_no</td>
-<td></td>
+<td>Port number to modify</td>
 </tr>
 <tr>
 <td>hw_addr</td>
-<td></td>
+<td>The hardware address that must be the same as hw_addr of <code>OFPPhyPort</code> of <code>OFPSwitchFeatures</code></td>
 </tr>
 <tr>
 <td>config</td>
-<td></td>
+<td>
+Bitmap of configuration flags. <br>
+OFPPC_PORT_DOWN <br>
+OFPPC_NO_STP <br>
+OFPPC_NO_RECV <br>
+OFPPC_NO_RECV_STP <br>
+OFPPC_NO_FLOOD <br>
+OFPPC_NO_FWD <br>
+OFPPC_NO_PACKET_IN
+</td>
 </tr>
 <tr>
 <td>mask</td>
-<td></td>
+<td>
+Bitmap of configuration flags above to be changed
+</td>
 </tr>
 <tr>
 <td>advertise</td>
-<td></td>
+<td>
+Bitmap of the following flags. <br>
+OFPPF_10MB_HD <br>
+OFPPF_10MB_FD <br>
+OFPPF_100MB_HD <br>
+OFPPF_100MB_FD <br>
+OFPPF_1GB_HD <br>
+OFPPF_1GB_FD <br>
+OFPPF_10GB_FD <br>
+OFPPF_COPPER <br>
+OFPPF_FIBER <br>
+OFPPF_AUTONEG <br>
+OFPPF_PAUSE <br>
+OFPPF_PAUSE_ASYM
+</td>
 </tr>
 </table>
 
@@ -484,12 +774,380 @@ The controller sends this message to modify the behavior of the physical port.
 
 The controller sends this message to request a berrier reply.
 
-OFPBarrierRequest has no special attribute.
+```python
+class OFPBarrierRequest(MsgBase):
+    def __init__(self, datapath):
+        super(OFPBarrierRequest, self).__init__(datapath)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+</table>
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPQueueGetConfigRequest
 
 The controller uses this message to query the switch for configured queues on a port.
+
+```python
+class OFPQueueGetConfigRequest(MsgBase):
+    def __init__(self, datapath, port):
+        super(OFPQueueGetConfigRequest, self).__init__(datapath)
+        self.port = port
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>port</td>
+<td>Port to be queried</td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPStatsRequest
+
+This is a base class of stats request messages below.
+
+```python
+class OFPStatsRequest(MsgBase):
+    def __init__(self, datapath, flags):
+        assert flags == 0       # none yet defined
+        
+        super(OFPStatsRequest, self).__init__(datapath)
+        self.type = self.__class__.cls_stats_type
+        self.flags = flags
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>flags</td>
+<td>Must be zero</td>
+</tr>
+</table>
+
+* ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsRequest  
+Description of the OpenFlow switch.
+* ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsRequest  
+Flow table statistics.
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequestBase
+
+This is a base class of flow stats request messages below.
+
+```python
+class OFPFlowStatsRequestBase(OFPStatsRequest):
+    def __init__(self, datapath, flags, match, table_id, out_port):
+        super(OFPFlowStatsRequestBase, self).__init__(datapath, flags)
+        self.match = match
+        self.table_id = table_id
+        self.out_port = out_port
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>flags</td>
+<td>Must be zero</td>
+</tr>
+<tr>
+<td>match</td>
+<td>Instance of <code>OFPMatch</code></td>
+</tr>
+<tr>
+<td>table_id</td>
+<td>ID of table to read</td>
+</tr>
+<tr>
+<td>out_port</td>
+<td>Require matching entries to include this as an output port</td>
+</tr>
+</table>
+
+* ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequest  
+Individual flow statistics.
+* ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsRequest  
+Aggregate flow statistics.
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsRequest
+
+This message is used to query information about physical port.
+
+```python
+class OFPPortStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags, port_no):
+        super(OFPPortStatsRequest, self).__init__(datapath, flags)
+        self.port_no = port_no
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>flags</td>
+<td>Must be zero</td>
+</tr>
+<tr>
+<td>port_no</td>
+<td>Port number to read</td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsRequest
+
+This message is used to query queue statistics of one or more ports.
+
+```python
+class OFPQueueStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags, port_no, queue_id):
+        super(OFPQueueStatsRequest, self).__init__(datapath, flags)
+        self.port_no = port_no
+        self.queue_id = queue_id
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>flags</td>
+<td>Must be zero</td>
+</tr>
+<tr>
+<td>port_no</td>
+<td>Port number to read</td>
+</tr>
+<tr>
+<td>queue_id</td>
+<td>ID of queue to read</td>
+</tr>
+</table>
+
+
+
+## OpenFlow Match
+
+OpenFlow Match structure is defined in `ryu.ofproto.ofproto_v1_0_parser.OFPMatch`.
+
+```python
+class OFPMatch(collections.namedtuple('OFPMatchBase', (
+        'wildcards', 'in_port', 'dl_src', 'dl_dst', 'dl_vlan',
+        'dl_vlan_pcp', 'dl_type', 'nw_tos', 'nw_proto',
+        'nw_src', 'nw_dst', 'tp_src', 'tp_dst'))):
+```
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>wildcards</td>
+<td></td>
+</tr>
+<tr>
+<td>in_port</td>
+<td></td>
+</tr>
+<tr>
+<td>dl_src</td>
+<td></td>
+</tr>
+<tr>
+<td>dl_dst</td>
+<td></td>
+</tr>
+<tr>
+<td>dl_vlan</td>
+<td></td>
+</tr>
+<tr>
+<td>dl_vlan_pcp</td>
+<td></td>
+</tr>
+<tr>
+<td>dl_type</td>
+<td></td>
+</tr>
+<tr>
+<td>nw_tos</td>
+<td></td>
+</tr>
+<tr>
+<td>nw_proto</td>
+<td></td>
+</tr>
+<tr>
+<td>nw_src</td>
+<td></td>
+</tr>
+<tr>
+<td>nw_dst</td>
+<td></td>
+</tr>
+<tr>
+<td>tp_src</td>
+<td></td>
+</tr>
+<tr>
+<td>tp_dst</td>
+<td></td>
+</tr>
+</table>
+
+
+The wildcards can be set the combination of following flags which is defined in `ryu.ofproto.ofproto_v1_0`.
+
+<table>
+<tr>
+<th>definition</th><th>description</th>
+</tr>
+<tr>
+<td>OFPFW_IN_PORT</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_DL_VLAN</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_DL_SRC</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_DL_DST</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_DL_TYPE</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_PROTO</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_TP_SRC</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_TP_DST</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_SRC_SHIFT</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_SRC_BITS</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_SRC_MASK</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_SRC_ALL</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_SHIFT</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_BITS</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_MASK</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_ALL</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_DL_VLAN_PCP</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_NW_TOS</td>
+<td></td>
+</tr>
+<tr>
+<td>OFPFW_ALL</td>
+<td></td>
+</tr>
+</table>
+
+
+
+## OpenFlow Action
+
+OpenFlow actions is defined in `ryu.ofproto.ofproto_v1_0_parser`.  
+Each OpenFlow action class inherits `OFPActionHeader`.
+
+```python
+class OFPActionHeader(object):
+    def __init__(self, type_, len_):
+        self.type = type_
+        self.len = len_
+```
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>type</td>
+<td></td>
+</tr>
+<tr>
+<td>len</td>
+<td></td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionOutput
+
+This action indicates output a packet to the switch port.
 
 <table>
 <tr>
@@ -499,106 +1157,165 @@ The controller uses this message to query the switch for configured queues on a 
 <td>port</td>
 <td></td>
 </tr>
+<tr>
+<td>max_len</td>
+<td></td>
+</tr>
 </table>
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPStatsRequest
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionVlanVid
 
-This is a base class of stats request messages below.
+This action indicates sets the 802.1q VLAN ID.
 
 <table>
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
 <tr>
-<td>type</td>
-<td></td>
-</tr>
-<tr>
-<td>flags</td>
+<td>vlan_vid</td>
 <td></td>
 </tr>
 </table>
 
-* ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsRequest
-* ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsRequest
 
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionVlanPcp
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequestBase
-
-This is a base class of flow stats request messages below.
+This action indicates sets the 802.1q priority.
 
 <table>
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
 <tr>
-<td>type</td>
-<td></td>
-</tr>
-<tr>
-<td>flags</td>
-<td></td>
-</tr>
-<tr>
-<td>match</td>
-<td></td>
-</tr>
-<tr>
-<td>table_id</td>
-<td></td>
-</tr>
-<tr>
-<td>out_port</td>
+<td>vlan_pcp</td>
 <td></td>
 </tr>
 </table>
 
-* ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequest
-* ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsRequest
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionStripVlan
+
+This action indicates strips the 802.1q header.
+
+This class has no special attribute.
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsRequest
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetDlSrc
 
-This message is used to query information about physical ports.
+This action indicates sets the Ethernet source address.
 
 <table>
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
 <tr>
-<td>type</td>
-<td></td>
-</tr>
-<tr>
-<td>flags</td>
-<td></td>
-</tr>
-<tr>
-<td>port_no</td>
+<td>dl_addr</td>
 <td></td>
 </tr>
 </table>
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsRequest
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetDlDst
 
-This message is used to query queue statistics of one or more ports.
+This action indicates sets the Ethernet destination address.
 
 <table>
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
 <tr>
-<td>type</td>
+<td>dl_addr</td>
 <td></td>
 </tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetNwSrc
+
+This action indicates sets the IPv4 source address.
+
+<table>
 <tr>
-<td>flags</td>
-<td></td>
+<th>attribute</th><th>description</th>
 </tr>
 <tr>
-<td>port_no</td>
+<td>nw_addr</td>
+<td></td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetNwDst
+
+This action indicates sets the IPv4 destination address.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>nw_addr</td>
+<td></td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetNwTos
+
+This action indicates sets the IPv4 ToS field.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>tos</td>
+<td></td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetTpSrc
+
+This action indicates sets the TCP/UDP source port.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>tp</td>
+<td></td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetTpDst
+
+This action indicates sets the TCP/UDP destination port.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>tp</td>
+<td></td>
+</tr>
+</table>
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPActionEnqueue
+
+This action indicates outputs a packet to the queue.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>port</td>
 <td></td>
 </tr>
 <tr>
@@ -606,180 +1323,6 @@ This message is used to query queue statistics of one or more ports.
 <td></td>
 </tr>
 </table>
-
-
-
-
-
-
-
-## OpenFlow Match
-
-
-```python
-class OFPMatch(collections.namedtuple('OFPMatchBase', (
-        'wildcards', 'in_port', 'dl_src', 'dl_dst', 'dl_vlan',
-        'dl_vlan_pcp', 'dl_type', 'nw_tos', 'nw_proto',
-        'nw_src', 'nw_dst', 'tp_src', 'tp_dst'))):
-```
-
-
-
-## OpenFlow Action
-
-
-```python
-class OFPActionHeader(object):
-    def __init__(self, type_, len_):
-        self.type = type_
-        self.len = len_
-
-class OFPAction(OFPActionHeader):
-    def __init__(self):
-        cls = self.__class__
-        super(OFPAction, self).__init__(cls.cls_action_type,
-                                        cls.cls_action_len)
-
-class OFPActionDlAddr(OFPAction):
-    def __init__(self, dl_addr):
-        super(OFPActionDlAddr, self).__init__()
-        self.dl_addr = dl_addr
-
-class OFPActionNwAddr(OFPAction):
-    def __init__(self, nw_addr):
-        super(OFPActionNwAddr, self).__init__()
-        self.nw_addr = nw_addr
-
-class OFPActionTpPort(OFPAction):
-    def __init__(self, tp):
-        super(OFPActionTpPort, self).__init__()
-        self.tp = tp
-```
-
-
-### Forward
-
-
-```python
-class OFPActionOutput(OFPAction):
-    def __init__(self, port, max_len=0):
-        super(OFPActionOutput, self).__init__()
-        self.port = port
-        self.max_len = max_len
-```
-
-
-### Set VLAN ID
-
-
-```python
-class OFPActionVlanVid(OFPAction):
-    def __init__(self, vlan_vid):
-        super(OFPActionVlanVid, self).__init__()
-        self.vlan_vid = vlan_vid
-```
-
-
-### Set VLAN priority
-
-
-```python
-class OFPActionVlanPcp(OFPAction):
-    def __init__(self, vlan_pcp):
-        super(OFPActionVlanPcp, self).__init__()
-        self.vlan_pcp = vlan_pcp
-```
-
-
-### Strip VLAN header
-
-
-```python
-class OFPActionStripVlan(OFPAction):
-    def __init__(self):
-        super(OFPActionStripVlan, self).__init__()
-```
-
-
-### Modify Ethernet source MAC address
-
-
-```python
-class OFPActionSetDlSrc(OFPActionDlAddr):
-    def __init__(self, dl_addr):
-        super(OFPActionSetDlSrc, self).__init__(dl_addr)
-```
-
-
-### Modify Ethernet destination MAC address
-
-
-```python
-class OFPActionSetDlDst(OFPActionDlAddr):
-    def __init__(self, dl_addr):
-        super(OFPActionSetDlDst, self).__init__(dl_addr)
-```
-
-
-### Modify IPv4 source address
-
-
-```python
-class OFPActionSetNwSrc(OFPActionNwAddr):
-    def __init__(self, nw_addr):
-        super(OFPActionSetNwSrc, self).__init__(nw_addr)
-```
-
-
-### Modify IPv4 destination address
-
-
-```python
-class OFPActionSetNwDst(OFPActionNwAddr):
-    def __init__(self, nw_addr):
-        super(OFPActionSetNwDst, self).__init__(nw_addr)
-```
-
-
-### Modify IPv4 ToS bits
-
-
-```python
-class OFPActionSetNwTos(OFPAction):
-    def __init__(self, tos):
-        super(OFPActionSetNwTos, self).__init__()
-        self.tos = tos
-```
-
-
-### Modify transport source port
-
-
-```python
-class OFPActionSetTpSrc(OFPActionTpPort):
-    def __init__(self, tp):
-        super(OFPActionSetTpSrc, self).__init__(tp)
-```
-
-### Modify transport destination port
-
-
-```python
-class OFPActionSetTpDst(OFPActionTpPort):
-    def __init__(self, tp):
-        super(OFPActionSetTpDst, self).__init__(tp)
-```
-
-### Enqueue
-
-
-```python
-class OFPActionEnqueue(OFPAction):
-    def __init__(self, port, queue_id):
-        super(OFPActionEnqueue, self).__init__()
-        self.port = port
-        self.queue_id = queue_id
-```
 
 
 
