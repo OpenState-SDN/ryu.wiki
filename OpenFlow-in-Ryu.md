@@ -1426,7 +1426,7 @@ class OFPActionEnqueue(OFPAction):
 
 ## Nicira Extensions
 
-Ryu supports Nicira Extensions implemented in Open vSwitch.
+Ryu supports Nicira Extensions of Open vSwitch, too.
 
 
 ### Symmetric Messages
