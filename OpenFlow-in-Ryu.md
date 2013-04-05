@@ -2,9 +2,14 @@
 
 ***Work in progress***
 
-The communication processing and a handling of the foundational OpenFlow protocol, e.g. hello, echo, is implemented in Ryu framework. A user Ryu application can implement a handling of necessary OpenFlow event.
+The communication processing and a handling of the foundational OpenFlow
+protocol, e.g. hello, echo, is implemented in Ryu framework. A user Ryu
+application can implement a handling of necessary OpenFlow event.
 
-An event handler is called with an event object as an argument. The event object is representation of the OpenFlow message which Ryu received from OpenFlow switch. The object is a subclass of `ryu.controller.ofp_event.EventOFPMsgBase` class.
+An event handler is called with an event object as an argument. The event
+object is representation of the OpenFlow message which Ryu received from
+OpenFlow switch. The object is a subclass of
+`ryu.controller.ofp_event.EventOFPMsgBase` class.
 
 ```python
 class EventOFPMsgBase(event.EventBase):
@@ -13,10 +18,19 @@ class EventOFPMsgBase(event.EventBase):
         self.msg = msg
 ```
 
-Each event class is created dynamically from the corresponding OpenFlow message class. The `msg` attribute of the event class holds the message class instance which created it.  
-The name of event class is 'Event' + corresponding message class name. For example, the event class for `OFPPacketIn` message is `EventOFPPacketIn`.
+Each event class is created dynamically from the corresponding OpenFlow
+message class. Because of that, you cannot find the code of an event class
+explicitly.
 
-Each OpenFlow message class is a subclass of `ryu.ofproto.ofproto_parser.MsgBase` class. The MsgBase class is defined as follows, so every OpenFlow message class have those attributes.
+The name of event class is 'Event' + corresponding message class name.
+For example, the event class for `OFPPacketIn` message is `EventOFPPacketIn`.
+
+The `msg` attribute of the event class holds the message class instance
+which created it.  
+
+Each OpenFlow message class is a subclass of
+`ryu.ofproto.ofproto_parser.MsgBase` class. The MsgBase class is defined as
+follows, so every OpenFlow message class have those attributes.
 
 ```python
 class MsgBase(object):
@@ -60,7 +74,7 @@ class MsgBase(object):
 </table>
 
 
-## Symmetric Message
+## Symmetric Messages
 
 Symmetric messages are sent from both of the switch and the controller.
 Ryu application can handle them as an event, and also send them to the switch.
@@ -202,7 +216,8 @@ When an echo request is received, you must return an echo reply.
 
 ## Asymmetric Messages
 
-Those messages are sent from the switch, and Ryu application can handle them as an event.
+Those messages are sent from the switch, and Ryu application can handle
+them as an event.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPSwitchFeatures
@@ -242,7 +257,8 @@ OFPC_ARP_MATCH_IP
 <tr>
 <td>actions</td>
 <td>
-Bitmap of supported actions uses the following values as the number of bits to shift left. <br>
+Bitmap of supported actions uses the following values as the number of bits
+to shift left. <br>
 OFPAT_OUTPUT <br>
 OFPAT_SET_VLAN_VID <br>
 OFPAT_SET_VLAN_PCP <br>
@@ -353,7 +369,9 @@ OFPC_FRAG_MASK
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPBarrierReply
 
-The switch responds to a barrier request with this message with the xid of the request, when a processing of all previously received messages was finished.
+The switch responds to a barrier request with this message with the xid of
+the request, when a processing of all previously received messages was
+finished.
 
 This class has no special attribute.
 
@@ -482,7 +500,7 @@ The body is <code>OFPQueueStats</code>
 
 
 
-## Controller-to-Switch Message
+## Controller-to-Switch Messages
 
 Ryu application can send those messages to the switch.
 
@@ -510,7 +528,8 @@ class OFPFeaturesRequest(MsgBase):
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPGetConfigRequest
 
-The controller sends this message to query configuration parameters in the switch.
+The controller sends this message to query configuration parameters in
+the switch.
 
 ```python
 class OFPGetConfigRequest(MsgBase):
@@ -531,7 +550,8 @@ class OFPGetConfigRequest(MsgBase):
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPSetConfig
 
-The controller sends this message to set configuration parameters in the switch.
+The controller sends this message to set configuration parameters in
+the switch.
 
 ```python
 class OFPSetConfig(MsgBase):
@@ -681,7 +701,8 @@ OFPFC_DELETE_STRICT
 </tr>
 <tr>
 <td>out_port</td>
-<td>For OFPFC_DELETE* commands, require matching entries to include this as an output port</td>
+<td>For OFPFC_DELETE* commands, require matching entries to include this
+as an output port</td>
 </tr>
 <tr>
 <td>flags</td>
@@ -694,7 +715,8 @@ OFPFF_EMERG
 </tr>
 <tr>
 <td>actions</td>
-<td>An array of OpenFlow action class which is a subclass of <code>OFPAction</code></td>
+<td>An array of OpenFlow action class which is a subclass of
+<code>OFPAction</code></td>
 </tr>
 </table>
 
@@ -728,7 +750,8 @@ class OFPPortMod(MsgBase):
 </tr>
 <tr>
 <td>hw_addr</td>
-<td>The hardware address that must be the same as hw_addr of <code>OFPPhyPort</code> of <code>OFPSwitchFeatures</code></td>
+<td>The hardware address that must be the same as hw_addr of
+<code>OFPPhyPort</code> of <code>OFPSwitchFeatures</code></td>
 </tr>
 <tr>
 <td>config</td>
@@ -793,7 +816,8 @@ class OFPBarrierRequest(MsgBase):
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPQueueGetConfigRequest
 
-The controller uses this message to query the switch for configured queues on a port.
+The controller uses this message to query the switch for configured queues
+on a port.
 
 ```python
 class OFPQueueGetConfigRequest(MsgBase):
@@ -962,9 +986,10 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 
 
 
-## OpenFlow Match
+## OpenFlow Matchs
 
-OpenFlow Match structure is defined in `ryu.ofproto.ofproto_v1_0_parser.OFPMatch`.
+OpenFlow Match structure is defined in
+`ryu.ofproto.ofproto_v1_0_parser.OFPMatch`.
 
 ```python
 class OFPMatch(collections.namedtuple('OFPMatchBase', (
@@ -979,60 +1004,61 @@ class OFPMatch(collections.namedtuple('OFPMatchBase', (
 </tr>
 <tr>
 <td>wildcards</td>
-<td></td>
+<td>Bitmap of wildcard flags</td>
 </tr>
 <tr>
 <td>in_port</td>
-<td></td>
+<td>Input switch port</td>
 </tr>
 <tr>
 <td>dl_src</td>
-<td></td>
+<td>Ethernet source address</td>
 </tr>
 <tr>
 <td>dl_dst</td>
-<td></td>
+<td>Ethernet destination address</td>
 </tr>
 <tr>
 <td>dl_vlan</td>
-<td></td>
+<td>Input VLAN ID</td>
 </tr>
 <tr>
 <td>dl_vlan_pcp</td>
-<td></td>
+<td>Input VLAN priority</td>
 </tr>
 <tr>
 <td>dl_type</td>
-<td></td>
+<td>Ethernet frame type</td>
 </tr>
 <tr>
 <td>nw_tos</td>
-<td></td>
+<td>IP ToS (DSCP field, 6 bits)</td>
 </tr>
 <tr>
 <td>nw_proto</td>
-<td></td>
+<td>IP protocol or lower 8 bits of ARP opcode</td>
 </tr>
 <tr>
 <td>nw_src</td>
-<td></td>
+<td>IP source address</td>
 </tr>
 <tr>
 <td>nw_dst</td>
-<td></td>
+<td>IP destination address</td>
 </tr>
 <tr>
 <td>tp_src</td>
-<td></td>
+<td>TCP/UDP source port</td>
 </tr>
 <tr>
 <td>tp_dst</td>
-<td></td>
+<td>TCP/UDP destination port</td>
 </tr>
 </table>
 
 
-The wildcards can be set the combination of following flags which is defined in `ryu.ofproto.ofproto_v1_0`.
+The wildcards can be set the combination of the following flags which
+is defined in `ryu.ofproto.ofproto_v1_0`.
 
 <table>
 <tr>
@@ -1040,126 +1066,129 @@ The wildcards can be set the combination of following flags which is defined in 
 </tr>
 <tr>
 <td>OFPFW_IN_PORT</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_DL_VLAN</td>
-<td></td>
+<td>Switch input port</td>
 </tr>
 <tr>
 <td>OFPFW_DL_SRC</td>
-<td></td>
+<td>Ethernet source address</td>
 </tr>
 <tr>
 <td>OFPFW_DL_DST</td>
-<td></td>
+<td>Ethernet destination address</td>
 </tr>
 <tr>
-<td>OFPFW_DL_TYPE</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_PROTO</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_TP_SRC</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_TP_DST</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_SHIFT</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_BITS</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_MASK</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_ALL</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_SHIFT</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_BITS</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_MASK</td>
-<td></td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_ALL</td>
-<td></td>
+<td>OFPFW_DL_VLAN</td>
+<td>VLAN ID</td>
 </tr>
 <tr>
 <td>OFPFW_DL_VLAN_PCP</td>
-<td></td>
+<td>VLAN priority</td>
+</tr>
+<tr>
+<td>OFPFW_DL_TYPE</td>
+<td>Ethernet frame type</td>
 </tr>
 <tr>
 <td>OFPFW_NW_TOS</td>
-<td></td>
+<td>IP ToS (DSCP field, 6 bits)</td>
+</tr>
+<tr>
+<td>OFPFW_NW_PROTO</td>
+<td>IP protocol</td>
+</tr>
+<tr>
+<td>OFPFW_TP_SRC</td>
+<td>TCP/UDP source port</td>
+</tr>
+<tr>
+<td>OFPFW_TP_DST</td>
+<td>TCP/UDP destination port</td>
 </tr>
 <tr>
 <td>OFPFW_ALL</td>
-<td></td>
+<td>Wildcard all fields</td>
 </tr>
 </table>
 
 
-
-## OpenFlow Action
-
-OpenFlow actions is defined in `ryu.ofproto.ofproto_v1_0_parser`.  
-Each OpenFlow action class inherits `OFPActionHeader`.
-
-```python
-class OFPActionHeader(object):
-    def __init__(self, type_, len_):
-        self.type = type_
-        self.len = len_
-```
+In addition, the following definitions are used to set the source and
+destination netmasks.
 
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>definition</th><th>description</th>
 </tr>
 <tr>
-<td>type</td>
-<td></td>
+<tr>
+<td>OFPFW_NW_SRC_SHIFT</td>
+<td>Shift count to the field of an IP source address wildcard bit count</td>
 </tr>
 <tr>
-<td>len</td>
-<td></td>
+<td>OFPFW_NW_SRC_BITS</td>
+<td>Bit length of an IP source address</td>
+</tr>
+<tr>
+<td>OFPFW_NW_SRC_MASK</td>
+<td>Mask of the field of an IP source address wildcard bit count</td>
+</tr>
+<tr>
+<td>OFPFW_NW_SRC_ALL</td>
+<td>Wildcard the entire field of the IP source address</td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_SHIFT</td>
+<td>Shift count to the field of an IP destination address wildcard bit
+count</td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_BITS</td>
+<td>Bit length of an IP destination address</td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_MASK</td>
+<td>Mask of the field of an IP destination address wildcard bit count</td>
+</tr>
+<tr>
+<td>OFPFW_NW_DST_ALL</td>
+<td>Wildcard the entire field of the IP destination address</td>
 </tr>
 </table>
 
+The wildcard for IP addresses is interpreted similar of the CIDR suffix.
+However it is the opposite of the usual convention of the CIDR.  
+If a wildcard is set to "24", it means "255.0.0.0".
+
+
+
+## OpenFlow Actions
+
+OpenFlow actions is defined in `ryu.ofproto.ofproto_v1_0_parser`.  
+
+For more details than the following, see section of 5.2.4 of the OpenFlow spec.
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPActionOutput
 
 This action indicates output a packet to the switch port.
 
+```python
+class OFPActionOutput(OFPAction):
+    def __init__(self, port, max_len=0):
+        super(OFPActionOutput, self).__init__()
+        self.port = port
+        self.max_len = max_len
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>port</td>
-<td></td>
+<td>Output port</td>
 </tr>
 <tr>
 <td>max_len</td>
-<td></td>
+<td>Max length to send to controller</td>
 </tr>
 </table>
 
@@ -1168,13 +1197,20 @@ This action indicates output a packet to the switch port.
 
 This action indicates sets the 802.1q VLAN ID.
 
+```python
+class OFPActionVlanVid(OFPAction):
+    def __init__(self, vlan_vid):
+        super(OFPActionVlanVid, self).__init__()
+        self.vlan_vid = vlan_vid
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>vlan_vid</td>
-<td></td>
+<td>VLAN ID</td>
 </tr>
 </table>
 
@@ -1183,13 +1219,20 @@ This action indicates sets the 802.1q VLAN ID.
 
 This action indicates sets the 802.1q priority.
 
+```python
+class OFPActionVlanPcp(OFPAction):
+    def __init__(self, vlan_pcp):
+        super(OFPActionVlanPcp, self).__init__()
+        self.vlan_pcp = vlan_pcp
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>vlan_pcp</td>
-<td></td>
+<td>VLAN priority</td>
 </tr>
 </table>
 
@@ -1198,20 +1241,30 @@ This action indicates sets the 802.1q priority.
 
 This action indicates strips the 802.1q header.
 
-This class has no special attribute.
+```python
+class OFPActionStripVlan(OFPAction):
+    def __init__(self):
+        super(OFPActionStripVlan, self).__init__()
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetDlSrc
 
 This action indicates sets the Ethernet source address.
 
+```python
+class OFPActionSetDlSrc(OFPActionDlAddr):
+    def __init__(self, dl_addr):
+        super(OFPActionSetDlSrc, self).__init__(dl_addr)
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>dl_addr</td>
-<td></td>
+<td>Ethernet source address</td>
 </tr>
 </table>
 
@@ -1220,13 +1273,19 @@ This action indicates sets the Ethernet source address.
 
 This action indicates sets the Ethernet destination address.
 
+```python
+class OFPActionSetDlDst(OFPActionDlAddr):
+    def __init__(self, dl_addr):
+        super(OFPActionSetDlDst, self).__init__(dl_addr)
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>dl_addr</td>
-<td></td>
+<td>Ethernet destination address</td>
 </tr>
 </table>
 
@@ -1235,13 +1294,19 @@ This action indicates sets the Ethernet destination address.
 
 This action indicates sets the IPv4 source address.
 
+```python
+class OFPActionSetNwSrc(OFPActionNwAddr):
+    def __init__(self, nw_addr):
+        super(OFPActionSetNwSrc, self).__init__(nw_addr)
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>nw_addr</td>
-<td></td>
+<td>IPv4 source address</td>
 </tr>
 </table>
 
@@ -1250,13 +1315,19 @@ This action indicates sets the IPv4 source address.
 
 This action indicates sets the IPv4 destination address.
 
+```python
+class OFPActionSetNwDst(OFPActionNwAddr):
+    def __init__(self, nw_addr):
+        super(OFPActionSetNwDst, self).__init__(nw_addr)
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>nw_addr</td>
-<td></td>
+<td>IPv4 destination address</td>
 </tr>
 </table>
 
@@ -1265,13 +1336,20 @@ This action indicates sets the IPv4 destination address.
 
 This action indicates sets the IPv4 ToS field.
 
+```python
+class OFPActionSetNwTos(OFPAction):
+    def __init__(self, tos):
+        super(OFPActionSetNwTos, self).__init__()
+        self.tos = tos
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>tos</td>
-<td></td>
+<td>IP ToS (DSCP field, 6 bits)</td>
 </tr>
 </table>
 
@@ -1280,13 +1358,19 @@ This action indicates sets the IPv4 ToS field.
 
 This action indicates sets the TCP/UDP source port.
 
+```python
+class OFPActionSetTpSrc(OFPActionTpPort):
+    def __init__(self, tp):
+        super(OFPActionSetTpSrc, self).__init__(tp)
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>tp</td>
-<td></td>
+<td>TCP/UDP source port</td>
 </tr>
 </table>
 
@@ -1295,13 +1379,19 @@ This action indicates sets the TCP/UDP source port.
 
 This action indicates sets the TCP/UDP destination port.
 
+```python
+class OFPActionSetTpDst(OFPActionTpPort):
+    def __init__(self, tp):
+        super(OFPActionSetTpDst, self).__init__(tp)
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>tp</td>
-<td></td>
+<td>TCP/UDP destination port</td>
 </tr>
 </table>
 
@@ -1310,17 +1400,25 @@ This action indicates sets the TCP/UDP destination port.
 
 This action indicates outputs a packet to the queue.
 
+```python
+class OFPActionEnqueue(OFPAction):
+    def __init__(self, port, queue_id):
+        super(OFPActionEnqueue, self).__init__()
+        self.port = port
+        self.queue_id = queue_id
+```
+
 <table>
 <tr>
-<th>attribute</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
 <td>port</td>
-<td></td>
+<td>Port that queue belongs</td>
 </tr>
 <tr>
 <td>queue_id</td>
-<td></td>
+<td>Where to enqueue the packets</td>
 </tr>
 </table>
 
@@ -1328,19 +1426,12 @@ This action indicates outputs a packet to the queue.
 
 ## Nicira Extensions
 
+Ryu supports Nicira Extensions implemented in Open vSwitch.
+
+
+### Symmetric Messages
+
 ```python
-class OFPVendor(MsgBase):
-    def __init__(self, datapath):
-        super(OFPVendor, self).__init__(datapath)
-        self.data = None
-        self.vendor = None
-
-class NiciraHeader(OFPVendor):
-    def __init__(self, datapath, subtype):
-        super(NiciraHeader, self).__init__(datapath)
-        self.vendor = ofproto_v1_0.NX_VENDOR_ID
-        self.subtype = subtype
-
 class NXTSetFlowFormat(NiciraHeader):
     def __init__(self, datapath, flow_format):
         super(NXTSetFlowFormat, self).__init__(
@@ -1448,30 +1539,21 @@ class NXTSetControllerId(NiciraHeader):
         super(NXTSetControllerId, self).__init__(
             datapath, ofproto_v1_0.NXT_SET_CONTROLLER_ID)
         self.controller_id = controller_id
+```
 
-class OFPVendorStatsReply(OFPStatsReply):
-    def __init__(self, datapath):
-        super(OFPVendorStatsReply, self).__init__(datapath)
 
-class NXStatsReply(OFPStatsReply):
-    _NX_STATS_TYPES = {}
+### Asymmetric Messages
 
+```python
 class NXFlowStatsReply(NXStatsReply):
     def __init__(self, datapath):
         super(NXFlowStatsReply, self).__init__(datapath)
+```
 
-class OFPVendorStatsRequest(OFPStatsRequest):
-    def __init__(self, datapath, flags, vendor, specific_data=None):
-        super(OFPVendorStatsRequest, self).__init__(datapath, flags)
-        self.vendor = vendor
-        self.specific_data = specific_data
 
-class NXStatsRequest(OFPVendorStatsRequest):
-    def __init__(self, datapath, flags, subtype):
-        super(NXStatsRequest, self).__init__(datapath, flags,
-                                             ofproto_v1_0.NX_VENDOR_ID)
-        self.subtype = subtype
+### Controller-to-Switch Messages
 
+```python
 class NXFlowStatsRequest(NXStatsRequest):
     def __init__(self, datapath, flags, out_port, match_len,
                  table_id):
@@ -1480,29 +1562,12 @@ class NXFlowStatsRequest(NXStatsRequest):
         self.out_port = out_port
         self.match_len = match_len
         self.table_id = table_id
-
-class OFPActionVendor(OFPAction):
-    def __init__(self, vendor):
-        super(OFPActionVendor, self).__init__()
-        self.vendor = vendor
+```
 
 
-class NXActionHeader(object):
-    def __init__(self, subtype_, len_):
-        self.type = ofproto_v1_0.OFPAT_VENDOR
-        self.len = len_
-        self.vendor = ofproto_v1_0.NX_VENDOR_ID
-        self.subtype = subtype_
+### Actions
 
-class NXActionResubmitBase(NXActionHeader):
-    def __init__(self, subtype, in_port, table):
-        assert subtype in (ofproto_v1_0.NXAST_RESUBMIT,
-                           ofproto_v1_0.NXAST_RESUBMIT_TABLE)
-        super(NXActionResubmitBase, self).__init__(
-            subtype, ofproto_v1_0.NX_ACTION_RESUBMIT_SIZE)
-        self.in_port = in_port
-        self.table = table
-
+```python
 class NXActionResubmit(NXActionResubmitBase):
     def __init__(self, in_port=ofproto_v1_0.OFPP_IN_PORT):
         super(NXActionResubmit, self).__init__(
@@ -1584,23 +1649,6 @@ class NXActionNote(NXActionHeader):
         _len = len(note) + 10
         super(NXActionNote, self).__init__(
             ofproto_v1_0.NXAST_NOTE, _len)
-
-
-class NXActionBundleBase(NXActionHeader):
-    def __init__(self, subtype, algorithm, fields, basis, slave_type, n_slaves,
-                 ofs_nbits, dst, slaves):
-        _len = ofproto_v1_0.NX_ACTION_BUNDLE_SIZE + len(slaves) * 2
-        _len += (_len % 8)
-        super(NXActionBundleBase, self).__init__(subtype, _len)
-
-        self.algorithm = algorithm
-        self.fields = fields
-        self.basis = basis
-        self.slave_type = slave_type
-        self.n_slaves = n_slaves
-        self.ofs_nbits = ofs_nbits
-        self.dst = dst
-        self.slaves = slaves
 
 class NXActionBundle(NXActionBundleBase):
     def __init__(self, algorithm, fields, basis, slave_type, n_slaves,
