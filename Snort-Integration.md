@@ -20,7 +20,7 @@ HostB, installing a flow that mirrors packets to snort.
 ### Ryu
 Ryu that supports snort alert packet parser can be downloaded from:
 
-    git clone git://github.com/ohmk/ryu.git snort-devel
+    git clone git://github.com/ohmk/ryu.git -b snort-devel
 
 If you are not familiar with installing Ryu, please refer to the
 following page.
