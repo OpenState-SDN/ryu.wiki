@@ -74,6 +74,33 @@ class MsgBase(object):
 </table>
 
 
+The following example is handling EventOFPPacketIn and sending OFPPacketOut.
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+    def packet_in_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_FLOOD)]
+        out = ofp_parser.OFPPacketOut(
+            datapath=dp, buffer_id=msg.buffer_id, in_port=msg.in_port,
+            actions=actions)
+        dp.send_msg(out)
+```
+
+
+
 ## Symmetric Messages
 
 Symmetric messages are sent from both of the switch and the controller.
@@ -83,9 +110,32 @@ Ryu application can handle them as an event, and also send them to the switch.
 ### ryu.ofproto.ofproto_v1_0_parser.OFPHello
 
 This message is exchanged between the switch and controller upon connection
-startup.
+startup.  
+OFPHello message is handled by Ryu framework, so Ryu application usually does not need to process it.
 
 This class has no special attribute.
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import HANDSHAKE_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPHello, HANDSHAKE_DISPATCHER)
+    def hello_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+        
+        self.logger.debug('OFPHello received: OF version=0x%02x', msg.version)
+        features = ofp_parser.OFPFeaturesRequest(dp)
+        dp.send_msg(features)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPErrorMsg
@@ -182,10 +232,35 @@ OFPQOFC_EPERM
 
 For more details, see section of 5.4.4 of the OpenFlow spec.
 
+Example:
+```python
+from ryu import utils
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import HANDSHAKE_DISPATCHER
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPErrorMsg,
+                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
+    def error_msg_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPErrorMsg received: type=0x%02x code=0x%02x '
+                          'message=%s',
+                          msg.type, msg.code, utils.hex_array(msg.data))
+```
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPEchoRequest
 
-This message is sent to request an echo reply.
+This message is sent to request an echo reply.  
+OFPEchoRequest message is handled by Ryu framework, so Ryu application usually does not need to process it.
 
 <table>
 <tr>
@@ -196,6 +271,35 @@ This message is sent to request an echo reply.
 <td>An arbitrary length data</td>
 </tr>
 </table>
+
+Example:
+```python
+from ryu import utils
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import HANDSHAKE_DISPATCHER
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPEchoRequest,
+                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
+    def error_msg_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        self.logger.debug('OFPEchoRequest received: data=%s',
+                          utils.hex_array(msg.data))
+        reply = ofp_parser.OFPEchoReply(dp)
+        reply.xid = msg.xid
+        reply.data = msg.data
+        dp.send_msg(reply)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPEchoReply
@@ -280,6 +384,37 @@ OFPAT_ENQUEUE
 </table>
 
 For more details, see section of 5.3.1 of the OpenFlow spec.
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+
+        self.logger.debug('OFPSwitchFeatures received: '
+                          'datapath_id = %016x '
+                          'n_buffers = %d '
+                          'n_tables = %d '
+                          'capabilities = %x '
+                          'actions = %x '
+                          'ports = %s',
+                          msg.datapath_id,
+                          msg.n_buffers,
+                          msg.n_tables,
+                          msg.capabilities,
+                          msg.actions,
+                          msg.ports)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatus
