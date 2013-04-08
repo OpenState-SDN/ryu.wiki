@@ -250,7 +250,7 @@ class MySwitch(app_manager.RyuApp):
                 [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
     def error_msg_handler(self, ev):
         msg = ev.msg
-
+        
         self.logger.debug('OFPErrorMsg received: type=0x%02x code=0x%02x '
                           'message=%s',
                           msg.type, msg.code, utils.hex_array(msg.data))
@@ -288,11 +288,11 @@ class MySwitch(app_manager.RyuApp):
 
     @set_ev_cls(ofp_event.EventOFPEchoRequest,
                 [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
-    def error_msg_handler(self, ev):
+    def echo_request_handler(self, ev):
         msg = ev.msg
         dp = msg.datapath
         ofp_parser = dp.ofproto_parser
-
+        
         self.logger.debug('OFPEchoRequest received: data=%s',
                           utils.hex_array(msg.data))
         reply = ofp_parser.OFPEchoReply(dp)
@@ -400,7 +400,7 @@ class MySwitch(app_manager.RyuApp):
     def switch_features_handler(self, ev):
         msg = ev.msg
         dp = msg.datapath
-
+        
         self.logger.debug('OFPSwitchFeatures received: '
                           'datapath_id = %016x '
                           'n_buffers = %d '
@@ -440,6 +440,37 @@ OFPPR_MODIFY
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPPortStatus, MAIN_DISPATCHER)
+    def port_status_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        if msg.reason == ofp.OFPPR_ADD:
+            self.logger.debug('OFPPortStatus received: '
+                              'port add: %s', msg.desc)
+        elif msg.reason == ofp.OFPPR_DELETE:
+            self.logger.debug('OFPPortStatus received: '
+                              'port delete: %s', msg.desc)
+        elif msg.reason == ofp.OFPPR_MODIFY:
+            self.logger.debug('OFPPortStatus received: '
+                              'port modify: %s', msg.desc)
+        else:
+            self.logger.debug('OFPPortStatus received: '
+                              'unknown reason: %s', msg.desc)
+```
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPPacketIn
 
@@ -475,6 +506,44 @@ OFPR_ACTION
 </tr>
 </table>
 
+Example:
+```pythonfrom ryu import utils
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+    def packet_in_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser= dp.ofproto_parser
+
+        log = 'buffer_id=%x len=%d in_port=%d ' % (msg.buffer_id,
+                                                   msg.total_len,
+                                                   msg.in_port)
+        if msg.reason == ofp.OFPR_NO_MATCH:
+            log += 'reason=NO MATCH '
+        elif msg.reason == ofp.OFPR_ACTION:
+            log += 'reason=ACTION '
+        else:
+            log += 'reason=unknown '
+
+        self.logger.debug('OFPPacketIn received: %s %s',
+                          log, utils.hex_array(msg.data))
+
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_FLOOD)]
+        out = ofp_parser.OFPPacketOut(
+            datapath=dp, buffer_id=msg.buffer_id, in_port=msg.in_port,
+            actions=actions)
+        dp.send_msg(out)
+```
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPGetConfigReply
 
@@ -501,6 +570,50 @@ OFPC_FRAG_MASK
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser= dp.ofproto_parser
+
+        get_config = ofp_parser.OFPGetConfigRequest(dp)
+        dp.send_msg(get_config)
+
+    @set_ev_cls(ofp_event.EventOFPGetConfigReply, MAIN_DISPATCHER)
+    def get_config_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser= dp.ofproto_parser
+
+        if msg.flags == ofp.OFPC_FRAG_NORMAL:
+            log = 'NORMAL'
+        elif msg.flags == ofp.OFPC_FRAG_DROP:
+            log = 'DROP'
+        elif msg.flags == ofp.OFPC_FRAG_REASM:
+            log = 'REASM'
+        elif msg.flags == ofp.OFPC_FRAG_NX_MATCH:
+            log = 'NX MATCH'
+        elif msg.flags == ofp.OFPC_FRAG_MASK:
+            log = 'MASK'
+        else:
+            log = 'unknown'
+        self.logger.debug('OFPGetConfigReply received: '
+                          'flags=%s miss_send_len=%d', log, msg.miss_send_len)
+```
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPBarrierReply
 
@@ -510,6 +623,34 @@ finished.
 
 This class has no special attribute.
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser= dp.ofproto_parser
+
+        req = ofp_parser.OFPBarrierRequest(dp)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPBarrierReply, MAIN_DISPATCHER)
+    def barrier_reply_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPBarrierReply received: OF version=0x%02x',
+                          msg.version)
+```
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFlowRemoved
 
