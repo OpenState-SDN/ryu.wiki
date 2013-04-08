@@ -216,8 +216,8 @@ When an echo request is received, you must return an echo reply.
 
 ## Asymmetric Messages
 
-Those messages are sent from the switch, and Ryu application can handle
-them as an event.
+These messages are sent from the switch, and Ryu application can handle
+these as an event.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPSwitchFeatures
@@ -502,7 +502,7 @@ The body is <code>OFPQueueStats</code>
 
 ## Controller-to-Switch Messages
 
-Ryu application can send those messages to the switch.
+Ryu application can send these messages to the switch.
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFeaturesRequest
