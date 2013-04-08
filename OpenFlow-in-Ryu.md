@@ -405,8 +405,8 @@ class MySwitch(app_manager.RyuApp):
                           'datapath_id = %016x '
                           'n_buffers = %d '
                           'n_tables = %d '
-                          'capabilities = %x '
-                          'actions = %x '
+                          'capabilities = %08x '
+                          'actions = %08x '
                           'ports = %s',
                           msg.datapath_id,
                           msg.n_buffers,
