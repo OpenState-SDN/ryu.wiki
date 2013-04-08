@@ -45,7 +45,7 @@ The config example is below:
 
 Configure NIC as a promiscuous mode.
 
-    $ sudo ifconfig eth1 prosmic
+    $ sudo ifconfig eth1 promisc
 
 
 ### OVS
