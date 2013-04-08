@@ -44,6 +44,7 @@ The config example is below:
     output alert_unixsock
 
 Configure NIC as a promiscuous mode.
+
     $ sudo ifconfig eth1 prosmic
 
 
