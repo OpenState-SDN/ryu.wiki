@@ -81,6 +81,7 @@ from ryu.controller import ofp_event
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
 
+
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super(MySwitch, self).__init__(*args, **kwargs)
@@ -121,6 +122,7 @@ from ryu.base import app_manager
 from ryu.controller import ofp_event
 from ryu.controller.handler import HANDSHAKE_DISPATCHER
 from ryu.controller.handler import set_ev_cls
+
 
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
@@ -242,6 +244,7 @@ from ryu.controller.handler import CONFIG_DISPATCHER
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
 
+
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super(MySwitch, self).__init__(*args, **kwargs)
@@ -282,6 +285,7 @@ from ryu.controller.handler import CONFIG_DISPATCHER
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
 
+
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super(MySwitch, self).__init__(*args, **kwargs)
@@ -316,6 +320,39 @@ When an echo request is received, you must return an echo reply.
 </tr>
 </table>
 
+Example:
+```python
+from ryu import utils
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import HANDSHAKE_DISPATCHER
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPEchoRequest(dp)
+        req.data = '1234567890'
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPEchoReply,
+                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
+    def echo_reply_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPEchoReply received: data=%s',
+                          utils.hex_array(msg.data))
+```
 
 
 ## Asymmetric Messages
@@ -392,6 +429,7 @@ from ryu.controller import ofp_event
 from ryu.controller.handler import CONFIG_DISPATCHER
 from ryu.controller.handler import set_ev_cls
 
+
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super(MySwitch, self).__init__(*args, **kwargs)
@@ -400,7 +438,12 @@ class MySwitch(app_manager.RyuApp):
     def switch_features_handler(self, ev):
         msg = ev.msg
         dp = msg.datapath
-        
+
+        ports = []
+        for _port_no, port in msg.ports.items():
+            ports.append('no=%s name=%s' % (port.port_no,
+                                            port.name.rstrip("\\0")))
+
         self.logger.debug('OFPSwitchFeatures received: '
                           'datapath_id = %016x '
                           'n_buffers = %d '
@@ -413,7 +456,7 @@ class MySwitch(app_manager.RyuApp):
                           msg.n_tables,
                           msg.capabilities,
                           msg.actions,
-                          msg.ports)
+                          ports)
 ```
 
 
@@ -446,6 +489,7 @@ from ryu.base import app_manager
 from ryu.controller import ofp_event
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
+
 
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
@@ -507,11 +551,13 @@ OFPR_ACTION
 </table>
 
 Example:
-```pythonfrom ryu import utils
+```python
+from ryu import utils
 from ryu.base import app_manager
 from ryu.controller import ofp_event
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
+
 
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
@@ -522,20 +568,20 @@ class MySwitch(app_manager.RyuApp):
         msg = ev.msg
         dp = msg.datapath
         ofp = dp.ofproto
-        ofp_parser= dp.ofproto_parser
+        ofp_parser = dp.ofproto_parser
 
-        log = 'buffer_id=%x len=%d in_port=%d ' % (msg.buffer_id,
-                                                   msg.total_len,
-                                                   msg.in_port)
         if msg.reason == ofp.OFPR_NO_MATCH:
-            log += 'reason=NO MATCH '
+            reason = 'NO MATCH'
         elif msg.reason == ofp.OFPR_ACTION:
-            log += 'reason=ACTION '
+            reason = 'ACTION'
         else:
-            log += 'reason=unknown '
+            reason = 'unknown'
 
-        self.logger.debug('OFPPacketIn received: %s %s',
-                          log, utils.hex_array(msg.data))
+        self.logger.debug('OFPPacketIn received: '
+                          'buffer_id=%x len=%d in_port=%d reason=%s '
+                          'data=%s',
+                          msg.buffer_id, msg.total_len, msg.in_port, reason,
+                          utils.hex_array(msg.data))
 
         actions = [ofp_parser.OFPActionOutput(ofp.OFPP_FLOOD)]
         out = ofp_parser.OFPPacketOut(
@@ -578,6 +624,7 @@ from ryu.controller.handler import CONFIG_DISPATCHER
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
 
+
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super(MySwitch, self).__init__(*args, **kwargs)
@@ -600,19 +647,20 @@ class MySwitch(app_manager.RyuApp):
         ofp_parser= dp.ofproto_parser
 
         if msg.flags == ofp.OFPC_FRAG_NORMAL:
-            log = 'NORMAL'
+            flags = 'NORMAL'
         elif msg.flags == ofp.OFPC_FRAG_DROP:
-            log = 'DROP'
+            flags = 'DROP'
         elif msg.flags == ofp.OFPC_FRAG_REASM:
-            log = 'REASM'
+            flags = 'REASM'
         elif msg.flags == ofp.OFPC_FRAG_NX_MATCH:
-            log = 'NX MATCH'
+            flags = 'NX MATCH'
         elif msg.flags == ofp.OFPC_FRAG_MASK:
-            log = 'MASK'
+            flags = 'MASK'
         else:
-            log = 'unknown'
+            flags = 'unknown'
         self.logger.debug('OFPGetConfigReply received: '
-                          'flags=%s miss_send_len=%d', log, msg.miss_send_len)
+                          'flags=%s miss_send_len=%d',
+                          flags, msg.miss_send_len)
 ```
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPBarrierReply
@@ -631,6 +679,7 @@ from ryu.controller.handler import CONFIG_DISPATCHER
 from ryu.controller.handler import MAIN_DISPATCHER
 from ryu.controller.handler import set_ev_cls
 
+
 class MySwitch(app_manager.RyuApp):
     def __init__(self, *args, **kwargs):
         super(MySwitch, self).__init__(*args, **kwargs)
@@ -639,7 +688,7 @@ class MySwitch(app_manager.RyuApp):
     def switch_features_handler(self, ev):
         msg = ev.msg
         dp = msg.datapath
-        ofp_parser= dp.ofproto_parser
+        ofp_parser = dp.ofproto_parser
 
         req = ofp_parser.OFPBarrierRequest(dp)
         dp.send_msg(req)
@@ -703,6 +752,59 @@ OFPRR_DELETE
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        match = ofp_parser.OFPMatch(
+            ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_FLOOD)]
+        timeout = 10
+        flow_mod = ofp_parser.OFPFlowMod(
+            datapath=dp, match=match, cookie=0, command=ofp.OFPFC_ADD,
+            idle_timeout=timeout, flags=ofp.OFPFF_SEND_FLOW_REM,
+            actions=actions)
+        dp.send_msg(flow_mod)
+
+    @set_ev_cls(ofp_event.EventOFPFlowRemoved, MAIN_DISPATCHER)
+    def flow_removed_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        if msg.reason == ofp.OFPRR_IDLE_TIMEOUT:
+            reason = 'IDLE TIMEOUT'
+        elif msg.reason == ofp.OFPRR_HARD_TIMEOUT:
+            reason = 'HARD TIMEOUT'
+        elif msg.reason == ofp.OFPRR_DELETE:
+            reason = 'DELETE'
+        else:
+            reason = 'unknown'
+        self.logger.debug('OFPFlowRemoved received: '
+                          'match=%s cookie=%d priority=%d reason=%s '
+                          'duration_sec=%d duration_nsec=%d '
+                          'idle_timeout=%d packet_count=%d byte_count=%d',
+                          msg.match, msg.cookie, msg.priority, reason,
+                          msg.duration_sec, msg.duration_nsec,
+                          msg.idle_timeout, msg.packet_count, msg.byte_count)
+```
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPQueueGetConfigReply
 
@@ -714,7 +816,7 @@ The switch responds to a queue configuration request with this message.
 </tr>
 <tr>
 <td>port</td>
-<td>Port to be queried</td>
+<td>Port which was queried</td>
 </tr>
 <tr>
 <td>queues</td>
@@ -722,58 +824,392 @@ The switch responds to a queue configuration request with this message.
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPStatsReply
 
-This is a base class of stats reply messages below.
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPQueueGetConfigRequest(
+            dp, msg.ports.values()[0].port_no)    
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPQueueGetConfigReply, MAIN_DISPATCHER)
+    def queue_get_config_reply_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPQueueGetConfigReply received: '
+                          'port=%s queues=%s',
+                          msg.port, msg.queues)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsReply
+
+Description of the OpenFlow switch.  
 
 <table>
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
 <tr>
-<td>type</td>
-<td>
-One of the following values. <br>
-OFPST_DESC <br>
-OFPST_FLOW <br>
-OFPST_AGGREGATE <br>
-OFPST_TABLE <br>
-OFPST_PORT <br>
-OFPST_QUEUE <br>
-OFPST_VENDOR
-</td>
-</tr>
-<tr>
-<td>flags</td>
-<td>The only value defined is <code>OFPSF_REPLY_MORE</code></td>
-</tr>
-<tr>
 <td>body</td>
-<td>An array of stats data depending on the type</td>
+<td>Instance of <code>OFPDescStats</code></td>
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
 
-* ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsReply  
-Description of the OpenFlow switch.  
-The body is <code>OFPDescStats</code>
-* ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsReply  
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPDescStatsRequest(dp, 0)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPDescStatsReply, MAIN_DISPATCHER)
+    def desc_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        self.logger.debug('OFPDescStatsReply received: '
+                          'mfr_desc=%s hw_desc=%s sw_desc=%s '
+                          'serial_num=%s dp_desc=%s',
+                          body.mfr_desc, body.hw_desc, body.sw_desc,
+                          body.serial_num, body.dp_desc)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsReply
+
 Individual flow statistics.  
-The body is <code>OFPFlowStats</code>
-* ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsReply  
-Aggregate flow statistics.  
-The body is <code>OFPAggregateStats</code>
-* ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsReply  
-Flow table statistics.  
-The body is <code>OFPTableStats</code>
-* ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsReply  
-Physical port statistics.  
-The body is <code>OFPPortStats</code>
-* ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsReply  
-Queue statistics for a port.  
-The body is <code>OFPQueueStats</code>
 
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPFlowStats</code></td>
+</tr>
+</table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        match = ofp_parser.OFPMatch(
+            ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL)]
+        timeout = 10
+        flow_mod = ofp_parser.OFPFlowMod(
+            datapath=dp, match=match, cookie=0, command=ofp.OFPFC_ADD,
+            idle_timeout=timeout, flags=ofp.OFPFF_SEND_FLOW_REM,
+            actions=actions)
+        dp.send_msg(flow_mod)
+
+        req = ofp_parser.OFPFlowStatsRequest(
+            dp, 0,
+            ofp_parser.OFPMatch(
+                ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            0xff, ofp.OFPP_NONE)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPFlowStatsReply, MAIN_DISPATCHER)
+    def flow_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        flow_stats = []
+        for stat in body:
+            flow_stats.append(
+                'length=%d table_id=%d match=%s '
+                'duration_sec=%d duration_nsec=%d '
+                'priority=%d idle_timeout=%d hard_timeout=%d '
+                'cookie=%d packet_count=%d byte_count=%d '
+                'actions=%s' % (
+                    stat.length, stat.table_id, stat.match,
+                    stat.duration_sec, stat.duration_nsec,
+                    stat.priority, stat.idle_timeout, stat.hard_timeout,
+                    stat.cookie, stat.packet_count, stat.byte_count,
+                    stat.actions))
+        self.logger.debug('OFPFlowStatsReply received: body=%s', flow_stats)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsReply
+
+Aggregate flow statistics.  
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPAggregateStats</code></td>
+</tr>
+</table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        match = ofp_parser.OFPMatch(
+            ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL)]
+        timeout = 10
+        flow_mod = ofp_parser.OFPFlowMod(
+            datapath=dp, match=match, cookie=0, command=ofp.OFPFC_ADD,
+            idle_timeout=timeout, flags=ofp.OFPFF_SEND_FLOW_REM,
+            actions=actions)
+        dp.send_msg(flow_mod)
+        
+        req = ofp_parser.OFPAggregateStatsRequest(
+            dp, 0,
+            ofp_parser.OFPMatch(
+                ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            0xff, ofp.OFPP_NONE)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPAggregateStatsReply, MAIN_DISPATCHER)
+    def aggregate_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+        
+        aggregate_stats = []
+        for stat in body:
+            aggregate_stats.append(
+                'packet_count=%d byte_count=%d flow_count=%d' %
+                (stat.packet_count, stat.byte_count, stat.flow_count))
+        self.logger.debug('OFPAggregateStatsReply received: body=%s',
+                          aggregate_stats)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsReply
+
+Flow table statistics.  
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPTableStats</code></td>
+</tr>
+</table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPTableStatsRequest(dp, 0)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPTableStatsReply, MAIN_DISPATCHER)
+    def table_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        stats = []
+        for stat in body:
+            stats.append(
+                'table_id=%d name=%s wildcards=0x%08x max_entries=%d '
+                'active_count=%d lookup_count=%d matched_count=%d' %
+                (stat.table_id, stat.name.rstrip("\\0"), stat.wildcards,
+                 stat.max_entries, stat.active_count, stat.lookup_count,
+                 stat.matched_count))
+        self.logger.debug('OFPTableStatsReply received: body=%s', stats)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsReply
+
+Physical port statistics.  
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPPortStats</code></td>
+</tr>
+</table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPPortStatsRequest(dp, 0, ofp.OFPP_NONE)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPPortStatsReply, MAIN_DISPATCHER)
+    def port_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        stats = []
+        for stat in body:
+            stats.append(
+                'port_no=%d rx_packets=%d tx_packets=%d '
+                'rx_bytes=%d tx_bytes=%d rx_dropped=%d tx_dropped=%d '
+                'rx_errors=%d tx_errors=%d '
+                'rx_frame_err=%d rx_over_err=%d rx_crc_err=%d collisions=%d' %
+                (stat.port_no, stat.rx_packets, stat.tx_packets,
+                 stat.rx_bytes, stat.tx_bytes,
+                 stat.rx_dropped, stat.tx_dropped,
+                 stat.rx_errors, stat.tx_errors,
+                 stat.rx_frame_err, stat.rx_over_err, stat.rx_crc_err,
+                 stat.collisions))
+        self.logger.debug('OFPPortStatsReply received: body=%s', stats)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsReply
+
+Queue statistics for a port.  
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPQueueStats</code></td>
+</tr>
+</table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPQueueStatsRequest(dp, 0, ofp.OFPP_ALL,
+                                              ofp.OFPQ_ALL)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPQueueStatsReply, MAIN_DISPATCHER)
+    def queue_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        stats = []
+        for stat in body:
+            stats.append(
+                'port_no=%d queue_id=%d '
+                'tx_bytes=%d tx_packets=%d tx_errors=%d' %
+                (stat.port_no, stat.queue_id, stat.tx_packets,
+                 stat.tx_bytes, stat.tx_packets, stat.tx_errors))
+        self.logger.debug('OFPQueueStatsReply received: body=%s', stats)
+```
 
 
 ## Controller-to-Switch Messages
@@ -783,7 +1219,8 @@ Ryu application can send these messages to the switch.
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFeaturesRequest
 
-The controller sends this message to the switch upon session establishment.
+The controller sends this message to the switch upon session establishment.  
+OFPFeatureRequest message is handled by Ryu framework, so Ryu application usually does not need to process it.
 
 ```python
 class OFPFeaturesRequest(MsgBase):
@@ -800,6 +1237,35 @@ class OFPFeaturesRequest(MsgBase):
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 </table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPFeaturesRequest(dp)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, MAIN_DISPATCHER)
+    def confirm_switch_features_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPSwitchFeatures received')
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPGetConfigRequest
@@ -822,6 +1288,30 @@ class OFPGetConfigRequest(MsgBase):
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 </table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser= dp.ofproto_parser
+
+        get_config = ofp_parser.OFPGetConfigRequest(dp)
+        dp.send_msg(get_config)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPSetConfig
@@ -861,6 +1351,30 @@ OFPC_FRAG_MASK
 <td>Max bytes of new flow that datapath should send to the controller</td>
 </tr>
 </table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPSetConfig(dp, ofp.OFPC_FRAG_NORMAL, 256)
+        dp.send_msg(req)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPPacketOut
@@ -904,6 +1418,32 @@ class OFPPacketOut(MsgBase):
 <td>Packet data</td>
 </tr>
 </table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+    def packet_in_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_FLOOD)]
+        out = ofp_parser.OFPPacketOut(
+            datapath=dp, buffer_id=msg.buffer_id, in_port=msg.in_port,
+            actions=actions)
+        dp.send_msg(out)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFlowMod
@@ -996,6 +1536,35 @@ OFPFF_EMERG
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        match = ofp_parser.OFPMatch(
+            ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL)]
+        flow_mod = ofp_parser.OFPFlowMod(
+            datapath=dp, match=match, cookie=0, command=ofp.OFPFC_ADD,
+            flags=ofp.OFPFF_SEND_FLOW_REM, actions=actions)
+        dp.send_msg(flow_mod)
+```
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPPortMod
 
@@ -1068,6 +1637,40 @@ OFPPF_PAUSE_ASYM
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        port = msg.ports.values()[0]
+        self.logger.debug('SwitchFeatures: %s', port)
+        req = ofp_parser.OFPPortMod(
+            dp, port.port_no, port.hw_addr,
+            ofp.OFPPC_NO_STP,
+            (ofp.OFPPC_PORT_DOWN | ofp.OFPPC_NO_STP | ofp.OFPPC_NO_RECV |
+             ofp.OFPPC_NO_RECV_STP | ofp.OFPPC_NO_FLOOD | ofp.OFPPC_NO_FWD |
+             ofp.OFPPC_NO_PACKET_IN),
+            (ofp.OFPPF_10MB_FD | ofp.OFPPF_100MB_HD | ofp.OFPPF_1GB_HD |
+             ofp.OFPPF_COPPER | ofp.OFPPF_AUTONEG | ofp.OFPPF_PAUSE |
+             ofp.OFPPF_PAUSE_ASYM))
+        dp.send_msg(req)
+```
+
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPBarrierRequest
 
@@ -1089,6 +1692,38 @@ class OFPBarrierRequest(MsgBase):
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPBarrierRequest(dp)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPBarrierReply, MAIN_DISPATCHER)
+    def barrier_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        self.logger.debug('OFPBarrierReply received')
+```
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPQueueGetConfigRequest
 
@@ -1116,19 +1751,47 @@ class OFPQueueGetConfigRequest(MsgBase):
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPStatsRequest
 
-This is a base class of stats request messages below.
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPQueueGetConfigRequest(
+            dp, msg.ports.values()[0].port_no)    
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPQueueGetConfigReply, MAIN_DISPATCHER)
+    def queue_get_config_reply_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPQueueGetConfigReply received: '
+                          'port=%s queues=%s',
+                          msg.port, msg.queues)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsRequest
+
+Description of the OpenFlow switch.
 
 ```python
-class OFPStatsRequest(MsgBase):
+class OFPDescStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, flags):
-        assert flags == 0       # none yet defined
-        
-        super(OFPStatsRequest, self).__init__(datapath)
-        self.type = self.__class__.cls_stats_type
-        self.flags = flags
+        super(OFPDescStatsRequest, self).__init__(datapath, flags)
 ```
 
 <table>
@@ -1145,23 +1808,88 @@ class OFPStatsRequest(MsgBase):
 </tr>
 </table>
 
-* ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsRequest  
-Description of the OpenFlow switch.
-* ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsRequest  
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPDescStatsRequest(dp, 0)
+        dp.send_msg(req)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsRequest
+
 Flow table statistics.
 
+```python
+class OFPTableStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags):
+        super(OFPTableStatsRequest, self).__init__(datapath, flags)
+```
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequestBase
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>flags</td>
+<td>Must be zero</td>
+</tr>
+</table>
 
-This is a base class of flow stats request messages below.
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPTableStatsRequest(dp, 0)
+        dp.send_msg(req)
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequest
+
+Individual flow statistics.
 
 ```python
-class OFPFlowStatsRequestBase(OFPStatsRequest):
+class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, match, table_id, out_port):
-        super(OFPFlowStatsRequestBase, self).__init__(datapath, flags)
-        self.match = match
-        self.table_id = table_id
-        self.out_port = out_port
+        super(OFPFlowStatsRequest, self).__init__(
+            datapath, flags, match, table_id, out_port)
 ```
 
 <table>
@@ -1190,10 +1918,151 @@ class OFPFlowStatsRequestBase(OFPStatsRequest):
 </tr>
 </table>
 
-* ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequest  
-Individual flow statistics.
-* ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsRequest  
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        match = ofp_parser.OFPMatch(
+            ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL)]
+        timeout = 10
+        flow_mod = ofp_parser.OFPFlowMod(
+            datapath=dp, match=match, cookie=0, command=ofp.OFPFC_ADD,
+            idle_timeout=timeout, flags=ofp.OFPFF_SEND_FLOW_REM,
+            actions=actions)
+        dp.send_msg(flow_mod)
+
+        req = ofp_parser.OFPFlowStatsRequest(
+            dp, 0,
+            ofp_parser.OFPMatch(
+                ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            0xff, ofp.OFPP_NONE)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPFlowStatsReply, MAIN_DISPATCHER)
+    def flow_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        flow_stats = []
+        for stat in body:
+            flow_stats.append(
+                'length=%d table_id=%d match=%s '
+                'duration_sec=%d duration_nsec=%d '
+                'priority=%d idle_timeout=%d hard_timeout=%d '
+                'cookie=%d packet_count=%d byte_count=%d '
+                'actions=%s' % (
+                    stat.length, stat.table_id, stat.match,
+                    stat.duration_sec, stat.duration_nsec,
+                    stat.priority, stat.idle_timeout, stat.hard_timeout,
+                    stat.cookie, stat.packet_count, stat.byte_count,
+                    stat.actions))
+        self.logger.debug('OFPFlowStatsReply received: body=%s', flow_stats)
+```
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsRequest
+
 Aggregate flow statistics.
+
+```python
+class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
+    def __init__(self, datapath, flags, match, table_id, out_port):
+        super(OFPAggregateStatsRequest, self).__init__(
+            datapath, flags, match, table_id, out_port)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+<tr>
+<td>flags</td>
+<td>Must be zero</td>
+</tr>
+<tr>
+<td>match</td>
+<td>Instance of <code>OFPMatch</code></td>
+</tr>
+<tr>
+<td>table_id</td>
+<td>ID of table to read</td>
+</tr>
+<tr>
+<td>out_port</td>
+<td>Require matching entries to include this as an output port</td>
+</tr>
+</table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        match = ofp_parser.OFPMatch(
+            ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL)]
+        timeout = 10
+        flow_mod = ofp_parser.OFPFlowMod(
+            datapath=dp, match=match, cookie=0, command=ofp.OFPFC_ADD,
+            idle_timeout=timeout, flags=ofp.OFPFF_SEND_FLOW_REM,
+            actions=actions)
+        dp.send_msg(flow_mod)
+        
+        req = ofp_parser.OFPAggregateStatsRequest(
+            dp, 0,
+            ofp_parser.OFPMatch(
+                ofp.OFPFW_ALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            0xff, ofp.OFPP_NONE)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPAggregateStatsReply, MAIN_DISPATCHER)
+    def aggregate_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+        
+        aggregate_stats = []
+        for stat in body:
+            aggregate_stats.append(
+                'packet_count=%d byte_count=%d flow_count=%d' %
+                (stat.packet_count, stat.byte_count, stat.flow_count))
+        self.logger.debug('OFPAggregateStatsReply received: body=%s',
+                          aggregate_stats)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsRequest
@@ -1224,6 +2093,50 @@ class OFPPortStatsRequest(OFPStatsRequest):
 <td>Port number to read</td>
 </tr>
 </table>
+
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPPortStatsRequest(dp, 0, ofp.OFPP_NONE)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPPortStatsReply, MAIN_DISPATCHER)
+    def port_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        stats = []
+        for stat in body:
+            stats.append(
+                'port_no=%d rx_packets=%d tx_packets=%d '
+                'rx_bytes=%d tx_bytes=%d rx_dropped=%d tx_dropped=%d '
+                'rx_errors=%d tx_errors=%d '
+                'rx_frame_err=%d rx_over_err=%d rx_crc_err=%d collisions=%d' %
+                (stat.port_no, stat.rx_packets, stat.tx_packets,
+                 stat.rx_bytes, stat.tx_bytes,
+                 stat.rx_dropped, stat.tx_dropped,
+                 stat.rx_errors, stat.tx_errors,
+                 stat.rx_frame_err, stat.rx_over_err, stat.rx_crc_err,
+                 stat.collisions))
+        self.logger.debug('OFPPortStatsReply received: body=%s', stats)
+```
 
 
 ### ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsRequest
@@ -1260,6 +2173,44 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
+Example:
+```python
+from ryu.base import app_manager
+from ryu.controller import ofp_event
+from ryu.controller.handler import CONFIG_DISPATCHER
+from ryu.controller.handler import MAIN_DISPATCHER
+from ryu.controller.handler import set_ev_cls
+
+
+class MySwitch(app_manager.RyuApp):
+    def __init__(self, *args, **kwargs):
+        super(MySwitch, self).__init__(*args, **kwargs)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def switch_features_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+        ofp_parser = dp.ofproto_parser
+
+        req = ofp_parser.OFPQueueStatsRequest(dp, 0, ofp.OFPP_ALL,
+                                              ofp.OFPQ_ALL)
+        dp.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPQueueStatsReply, MAIN_DISPATCHER)
+    def queue_stats_reply_handler(self, ev):
+        msg = ev.msg
+        body = msg.body
+
+        stats = []
+        for stat in body:
+            stats.append(
+                'port_no=%d queue_id=%d '
+                'tx_bytes=%d tx_packets=%d tx_errors=%d' %
+                (stat.port_no, stat.queue_id, stat.tx_packets,
+                 stat.tx_bytes, stat.tx_packets, stat.tx_errors))
+        self.logger.debug('OFPQueueStatsReply received: body=%s', stats)
+```
 
 
 ## OpenFlow Matchs
