@@ -1706,6 +1706,20 @@ The wildcard for IP addresses is interpreted similar of the CIDR suffix.
 However it is the opposite of the usual convention of the CIDR.  
 If a wildcard is set to "24", it means "255.0.0.0".
 
+Example:
+```python
+# Ethernet broadcast frame
+dst = ryu.lib.mac.haddr_to_bin('ff:ff:ff:ff:ff:ff')
+wildcards = ofp.OFPFW_ALL
+wildcards &= ~(ofp.OFPFW_DL_DST)
+match = ofp_parser.OFPMatch(wildcards, 0, 0, dst, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+# From port1 and source MAC address is '00:00:00:00:00:01'
+src = ryu.lib.mac.haddr_to_bin('00:00:00:00:00:01')
+wildcards = ofp.OFPFW_ALL
+wildcards &= ~(ofp.OFPFW_IN_PORT | ofp.OFPFW_DL_SRC)
+match = ofp_parser.OFPMatch(wildcards, 1, src, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+```
 
 
 ## OpenFlow Actions
