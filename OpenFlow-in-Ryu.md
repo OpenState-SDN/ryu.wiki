@@ -1,5 +1,7 @@
 # OpenFlow in Ryu
 
+***Work in progress***
+
 The communication processing and a handling of the foundational OpenFlow
 protocol, e.g. hello, echo, is implemented in Ryu framework. A user Ryu
 application can implement a handling of necessary OpenFlow event.
@@ -106,7 +108,9 @@ Symmetric messages are sent from both of the switch and the controller.
 Ryu application can handle them as an event, and also send them to the switch.
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPHello
+### OFPHello
+
+**[OF1.0 OF1.2 OF1.3]**
 
 This message is exchanged between the switch and controller upon connection
 startup.  
@@ -118,11 +122,13 @@ Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPHello, HANDSHAKE_DISPATCHER)
     def hello_handler(self, ev):
-        self.logger.debug('OFPHello received')
+        self.logger.debug('OFPHello received: OF version=0x%02x', msg.version)
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPEchoRequest
+### OFPEchoRequest
+
+**[OF1.0 OF1.2 OF1.3]**
 
 This message is sent to request an echo reply.  
 OFPEchoRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
@@ -149,7 +155,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPEchoReply
+### OFPEchoReply
+
+**[OF1.0 OF1.2 OF1.3]**
 
 When an echo request is received, you must return an echo reply.
 
@@ -175,7 +183,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPErrorMsg
+### OFPErrorMsg
+
+**[OF1.0 OF1.2 OF1.3]**
 
 The switch notifies controller of problems by this message.
 
@@ -198,7 +208,7 @@ The switch notifies controller of problems by this message.
 </table>
 
 
-Types and codes are defined in `ryu.ofproto.ofproto_v1_0`. 
+Types and codes are defined in `ryu.ofproto.ofproto_v1_0`, `ryu.ofproto.ofproto_v1_2`, `ryu.ofproto.ofproto_v1_3`. 
 
 <table>
 <tr>
@@ -216,13 +226,21 @@ OFPHFC_EPERM
 <td>
 OFPBRC_BAD_VERSION <br>
 OFPBRC_BAD_TYPE <br>
-OFPBRC_BAD_STAT <br>
-OFPBRC_BAD_VENDOR <br>
-OFPBRC_BAD_SUBTYPE <br>
+OFPBRC_BAD_STAT [OF1.0 OF1.2] <br>
+OFPBRC_BAD_MULTIPART [OF1.3] <br>
+OFPBRC_BAD_EXPERIMENTER [OF1.2 OF1.3] <br>
+OFPBRC_BAD_VENDOR [OF1.0] <br>
+OFPBRC_BAD_SUBTYPE [OF1.0] <br>
+OFPBRC_BAD_EXT_TYPE [OF1.2 OF1.3] <br>
 OFPBRC_EPERM <br>
 OFPBRC_BAD_LEN <br>
 OFPBRC_BUFFER_EMPTY <br>
-OFPBRC_BUFFER_UNKNOWN
+OFPBRC_BUFFER_UNKNOWN <br>
+OFPBRC_BAD_TABLE_ID [OF1.2 OF1.3] <br>
+OFPBRC_IS_SLAVE [OF1.2 OF1.3] <br>
+OFPBRC_BAD_PORT [OF1.2 OF1.3] <br>
+OFPBRC_BAD_PACKET [OF1.2 OF1.3] <br>
+OFPBRC_MULTIPART_BUFFER_OVERFLOW [OF1.3]
 </td>
 </tr>
 <tr>
@@ -230,31 +248,107 @@ OFPBRC_BUFFER_UNKNOWN
 <td>
 OFPBAC_BAD_TYPE <br>
 OFPBAC_BAD_LEN <br>
-OFPBAC_BAD_VENDOR <br>
-OFPBAC_BAD_VENDOR_TYPE <br>
+OFPBAC_BAD_VENDOR [OF1.0] <br>
+OFPBAC_BAD_VENDOR_TYPE [OF1.0] <br>
+OFPBAC_BAD_EXPERIMENTER [OF1.2 OF1.3] <br>
+OFPBAC_BAD_EXP_TYPE [OF1.2 OF1.3] <br>
 OFPBAC_BAD_OUT_PORT <br>
 OFPBAC_BAD_ARGUMENT <br>
 OFPBAC_EPERM <br>
 OFPBAC_TOO_MANY <br>
-OFPBAC_BAD_QUEUE
+OFPBAC_BAD_QUEUE <br>
+OFPBAC_BAD_OUT_GROUP [OF1.2 OF1.3] <br>
+OFPBAC_MATCH_INCONSISTENT [OF1.2 OF1.3] <br>
+OFPBAC_UNSUPPORTED_ORDER [OF1.2 OF1.3] <br>
+OFPBAC_BAD_TAG [OF1.2 OF1.3] <br>
+OFPBAC_BAD_SET_TYPE [OF1.2 OF1.3] <br>
+OFPBAC_BAD_SET_LEN [OF1.2 OF1.3] <br>
+OFPBAC_BAD_SET_ARGUMENT [OF1.2 OF1.3] <br>
+</td>
+</tr>
+<tr>
+<td>OFPET_BAD_INSTRUCTION [OF1.2 OF1.3]</td>
+<td>
+OFPBIC_UNKNOWN_INST <br>
+OFPBIC_UNSUP_INST <br>
+OFPBIC_BAD_TABLE_ID <br>
+OFPBIC_UNSUP_METADATA <br>
+OFPBIC_UNSUP_METADATA_MASK <br>
+OFPBIC_BAD_EXPERIMENTER <br>
+OFPBIC_BAD_EXP_TYPE <br>
+OFPBIC_BAD_LEN <br>
+OFPBIC_EPERM
+</td>
+</tr>
+<tr>
+<td>OFPET_BAD_MATCH [OF1.2 OF1.3]</td>
+<td>
+OFPBMC_BAD_TYPE <br>
+OFPBMC_BAD_LEN <br>
+OFPBMC_BAD_TAG <br>
+OFPBMC_BAD_DL_ADDR_MASK <br>
+OFPBMC_BAD_NW_ADDR_MASK <br>
+OFPBMC_BAD_WILDCARDS <br>
+OFPBMC_BAD_FIELD <br>
+OFPBMC_BAD_VALUE <br>
+OFPBMC_BAD_MASK <br>
+OFPBMC_BAD_PREREQ <br>
+OFPBMC_DUP_FIELD <br>
+OFPBMC_EPERM
 </td>
 </tr>
 <tr>
 <td>OFPET_FLOW_MOD_FAILED</td>
 <td>
-OFPFMFC_ALL_TABLES_FULL <br>
+OFPFMFC_UNKNOWN [OF1.2 OF1.3] <br>
+OFPFMFC_ALL_TABLES_FULL [OF1.0] <br>
+OFPFMFC_TABLE_FULL [OF1.2 OF1.3] <br>
+OFPFMFC_BAD_TABLE_ID [OF1.2 OF1.3] <br>
 OFPFMFC_OVERLAP <br>
 OFPFMFC_EPERM <br>
-OFPFMFC_BAD_EMERG_TIMEOUT <br>
+OFPFMFC_BAD_EMERG_TIMEOUT [OF1.0] <br>
+OFPFMFC_BAD_TIMEOUT [OF1.2 OF1.3] <br>
 OFPFMFC_BAD_COMMAND <br>
-OFPFMFC_UNSUPPORTED
+OFPFMFC_UNSUPPORTED [OF1.0] <br>
+OFPFMFC_BAD_FLAGS [OF1.2 OF1.3]
+</td>
+</tr>
+<tr>
+<td>OFPET_GROUP_MOD_FAILED [OF1.2 OF1.3]</td>
+<td>
+OFPGMFC_GROUP_EXISTS <br>
+OFPGMFC_INVALID_GROUP <br>
+OFPGMFC_WEIGHT_UNSUPPORTED <br>
+OFPGMFC_OUT_OF_GROUPS <br>
+OFPGMFC_OUT_OF_BUCKETS <br>
+OFPGMFC_CHAINING_UNSUPPORTED <br>
+OFPGMFC_WATCH_UNSUPPORTED <br>
+OFPGMFC_LOOP <br>
+OFPGMFC_UNKNOWN_GROUP <br>
+OFPGMFC_CHAINED_GROUP <br>
+OFPGMFC_BAD_TYPE <br>
+OFPGMFC_BAD_COMMAND <br>
+OFPGMFC_BAD_BUCKET <br>
+OFPGMFC_BAD_WATCH <br>
+OFPGMFC_EPERM
 </td>
 </tr>
 <tr>
 <td>OFPET_PORT_MOD_FAILED</td>
 <td>
 OFPPMFC_BAD_PORT <br>
-OFPPMFC_BAD_HW_ADDR
+OFPPMFC_BAD_HW_ADDR <br>
+OFPPMFC_BAD_CONFIG [OF1.2 OF1.3] <br>
+OFPPMFC_BAD_ADVERTISE [OF1.2 OF1.3] <br>
+OFPPMFC_EPERM [OF1.2 OF1.3]
+</td>
+</tr>
+<tr>
+<td>OFPET_TABLE_MOD_FAILED [OF1.2 OF1.3]</td>
+<td>
+OFPTMFC_BAD_TABLE <br>
+OFPTMFC_BAD_CONFIG <br>
+OFPTMFC_EPERM
 </td>
 </tr>
 <tr>
@@ -265,9 +359,57 @@ OFPQOFC_BAD_QUEUE <br>
 OFPQOFC_EPERM
 </td>
 </tr>
+<tr>
+<td>OFPET_SWITCH_CONFIG_FAILED [OF1.2 OF1.3]</td>
+<td>
+OFPSCFC_BAD_FLAGS <br>
+OFPSCFC_BAD_LEN <br>
+OFPQCFC_EPERM
+</td>
+</tr>
+<tr>
+<td>OFPET_ROLE_REQUEST_FAILED [OF1.2 OF1.3]</td>
+<td>
+OFPRRFC_STALE <br>
+OFPRRFC_UNSUP <br>
+OFPRRFC_BAD_ROLE
+</td>
+</tr>
+<tr>
+<td>OFPET_METER_MOD_FAILED [OF1.3]</td>
+<td>
+OFPMMFC_UNKNOWN <br>
+OFPMMFC_METER_EXISTS <br>
+OFPMMFC_INVALID_METER <br>
+OFPMMFC_UNKNOWN_METER <br>
+OFPMMFC_BAD_COMMAND <br>
+OFPMMFC_BAD_FLAGS <br>
+OFPMMFC_BAD_RATE <br>
+OFPMMFC_BAD_BURST <br>
+OFPMMFC_BAD_BAND <br>
+OFPMMFC_BAD_BAND_VALUE <br>
+OFPMMFC_OUT_OF_METERS <br>
+OFPMMFC_OUT_OF_BANDS
+</td>
+</tr>
+<tr>
+<td>OFPET_TABLE_FEATURES_FAILED [OF1.3]</td>
+<td>
+OFPTFFC_BAD_TABLE <br>
+OFPTFFC_BAD_METADATA <br>
+OFPTFFC_BAD_TYPE <br>
+OFPTFFC_BAD_LEN <br>
+OFPTFFC_BAD_ARGUMENT <br>
+OFPTFFC_EPERM
+</td>
+</tr>
+<tr>
+<td>OFPET_EXPERIMENTER [OF1.2 OF1.3]</td>
+<td>N/A</td>
+</tr>
 </table>
 
-For more details, see section of 5.4.4 of the OpenFlow spec.
+For more details, see section of 5.4.4 (OF1.0), A.4.4 (OF1.2, OF1.3) of the OpenFlow spec.
 
 Example:
 ```python
