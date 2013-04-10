@@ -124,6 +124,59 @@ Example:
 ```
 
 
+### ryu.ofproto.ofproto_v1_0_parser.OFPEchoRequest
+
+This message is sent to request an echo reply.  
+OFPEchoRequest message is handled by Ryu framework, so Ryu application usually does not need to process it.
+
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>data</td>
+<td>An arbitrary length data</td>
+</tr>
+</table>
+
+Example:
+```python
+    @set_ev_cls(ofp_event.EventOFPEchoRequest,
+                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
+    def echo_request_handler(self, ev):
+        msg = ev.msg
+        
+        self.logger.debug('OFPEchoRequest received: data=%s',
+                          utils.hex_array(msg.data))
+```
+
+
+### ryu.ofproto.ofproto_v1_0_parser.OFPEchoReply
+
+When an echo request is received, you must return an echo reply.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>data</td>
+<td>The unmodified data of an echo request message</td>
+</tr>
+</table>
+
+Example:
+```python
+    @set_ev_cls(ofp_event.EventOFPEchoReply,
+                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
+    def echo_reply_handler(self, ev):
+        msg = ev.msg
+
+        self.logger.debug('OFPEchoReply received: data=%s',
+                          utils.hex_array(msg.data))
+```
+
+
 ### ryu.ofproto.ofproto_v1_0_parser.OFPErrorMsg
 
 The switch notifies controller of problems by this message.
@@ -228,59 +281,6 @@ Example:
         self.logger.debug('OFPErrorMsg received: type=0x%02x code=0x%02x '
                           'message=%s',
                           msg.type, msg.code, utils.hex_array(msg.data))
-```
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPEchoRequest
-
-This message is sent to request an echo reply.  
-OFPEchoRequest message is handled by Ryu framework, so Ryu application usually does not need to process it.
-
-<table>
-<tr>
-<th>Attribute</th><th>Description</th>
-</tr>
-<tr>
-<td>data</td>
-<td>An arbitrary length data</td>
-</tr>
-</table>
-
-Example:
-```python
-    @set_ev_cls(ofp_event.EventOFPEchoRequest,
-                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
-    def echo_request_handler(self, ev):
-        msg = ev.msg
-        
-        self.logger.debug('OFPEchoRequest received: data=%s',
-                          utils.hex_array(msg.data))
-```
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPEchoReply
-
-When an echo request is received, you must return an echo reply.
-
-<table>
-<tr>
-<th>attribute</th><th>description</th>
-</tr>
-<tr>
-<td>data</td>
-<td>The unmodified data of an echo request message</td>
-</tr>
-</table>
-
-Example:
-```python
-    @set_ev_cls(ofp_event.EventOFPEchoReply,
-                [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
-    def echo_reply_handler(self, ev):
-        msg = ev.msg
-
-        self.logger.debug('OFPEchoReply received: data=%s',
-                          utils.hex_array(msg.data))
 ```
 
 
@@ -1991,14 +1991,81 @@ class OFPActionEnqueue(OFPAction):
 Ryu supports Nicira Extensions of Open vSwitch, too.
 
 
-### Symmetric Messages
+### Asymmetric Messages
 
 ```python
+class NXTPacketIn(NiciraHeader):
+    def __init__(self, datapath, buffer_id, total_len, reason, table_id,
+                 cookie, match_len, match, frame):
+        super(NXTPacketIn, self).__init__(
+            datapath, ofproto_v1_0.NXT_PACKET_IN)
+        self.buffer_id = buffer_id
+        self.total_len = total_len
+        self.reason = reason
+        self.table_id = table_id
+        self.cookie = cookie
+        self.match_len = match_len
+        self.match = match
+        self.frame = frame
+
+class NXTFlowRemoved(NiciraHeader):
+    def __init__(self, datapath, cookie, priority, reason,
+                 duration_sec, duration_nsec, idle_timeout, match_len,
+                 packet_count, byte_count, match):
+        super(NXTFlowRemoved, self).__init__(
+            datapath, ofproto_v1_0.NXT_FLOW_REMOVED)
+        self.cookie = cookie
+        self.priority = priority
+        self.reason = reason
+        self.duration_sec = duration_sec
+        self.duration_nsec = duration_nsec
+        self.idle_timeout = idle_timeout
+        self.match_len = match_len
+        self.packet_count = packet_count
+        self.byte_count = byte_count
+        self.match = match
+
+class NXFlowStatsReply(NXStatsReply):
+    def __init__(self, datapath):
+        super(NXFlowStatsReply, self).__init__(datapath)
+
+class NXTRoleReply(NiciraHeader):
+    def __init__(self, datapath, role):
+        super(NXTRoleReply, self).__init__(
+            datapath, ofproto_v1_0.NXT_ROLE_REPLY)
+        self.role = role
+```
+
+
+### Controller-to-Switch Messages
+
+```python
+
+class NXTSetAsyncConfig(NiciraHeader):
+    def __init__(self, datapath, packet_in_mask, port_status_mask,
+                 flow_removed_mask):
+        super(NXTSetAsyncConfig, self).__init__(
+            datapath, ofproto_v1_0.NXT_SET_ASYNC_CONFIG)
+        self.packet_in_mask = packet_in_mask
+        self.port_status_mask = port_status_mask
+        self.flow_removed_mask = flow_removed_mask
+
+class NXTSetPacketInFormat(NiciraHeader):
+    def __init__(self, datapath, packet_in_format):
+        super(NXTSetPacketInFormat, self).__init__(
+            datapath, ofproto_v1_0.NXT_SET_PACKET_IN_FORMAT)
+        self.format = packet_in_format
+
 class NXTSetFlowFormat(NiciraHeader):
     def __init__(self, datapath, flow_format):
         super(NXTSetFlowFormat, self).__init__(
             datapath, ofproto_v1_0.NXT_SET_FLOW_FORMAT)
         self.format = flow_format
+
+class NXTFlowAge(NiciraHeader):
+    def __init__(self, datapath):
+        super(NXTFlowAge, self).__init__(
+            datapath, ofproto_v1_0.NXT_FLOW_AGE)
 
 class NXTFlowMod(NiciraHeader):
     def __init__(self, datapath, cookie, command,
@@ -2027,95 +2094,12 @@ class NXTFlowMod(NiciraHeader):
         self.rule = rule
         self.actions = actions
 
-class NXTRoleRequest(NiciraHeader):
-    def __init__(self, datapath, role):
-        super(NXTRoleRequest, self).__init__(
-            datapath, ofproto_v1_0.NXT_ROLE_REQUEST)
-        self.role = role
-
-class NXTRoleReply(NiciraHeader):
-    def __init__(self, datapath, role):
-        super(NXTRoleReply, self).__init__(
-            datapath, ofproto_v1_0.NXT_ROLE_REPLY)
-        self.role = role
-
 class NXTFlowModTableId(NiciraHeader):
     def __init__(self, datapath, set_):
         super(NXTFlowModTableId, self).__init__(
             datapath, ofproto_v1_0.NXT_FLOW_MOD_TABLE_ID)
         self.set = set_
 
-class NXTFlowRemoved(NiciraHeader):
-    def __init__(self, datapath, cookie, priority, reason,
-                 duration_sec, duration_nsec, idle_timeout, match_len,
-                 packet_count, byte_count, match):
-        super(NXTFlowRemoved, self).__init__(
-            datapath, ofproto_v1_0.NXT_FLOW_REMOVED)
-        self.cookie = cookie
-        self.priority = priority
-        self.reason = reason
-        self.duration_sec = duration_sec
-        self.duration_nsec = duration_nsec
-        self.idle_timeout = idle_timeout
-        self.match_len = match_len
-        self.packet_count = packet_count
-        self.byte_count = byte_count
-        self.match = match
-
-class NXTSetPacketInFormat(NiciraHeader):
-    def __init__(self, datapath, packet_in_format):
-        super(NXTSetPacketInFormat, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_PACKET_IN_FORMAT)
-        self.format = packet_in_format
-
-class NXTPacketIn(NiciraHeader):
-    def __init__(self, datapath, buffer_id, total_len, reason, table_id,
-                 cookie, match_len, match, frame):
-        super(NXTPacketIn, self).__init__(
-            datapath, ofproto_v1_0.NXT_PACKET_IN)
-        self.buffer_id = buffer_id
-        self.total_len = total_len
-        self.reason = reason
-        self.table_id = table_id
-        self.cookie = cookie
-        self.match_len = match_len
-        self.match = match
-        self.frame = frame
-
-class NXTFlowAge(NiciraHeader):
-    def __init__(self, datapath):
-        super(NXTFlowAge, self).__init__(
-            datapath, ofproto_v1_0.NXT_FLOW_AGE)
-
-class NXTSetAsyncConfig(NiciraHeader):
-    def __init__(self, datapath, packet_in_mask, port_status_mask,
-                 flow_removed_mask):
-        super(NXTSetAsyncConfig, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_ASYNC_CONFIG)
-        self.packet_in_mask = packet_in_mask
-        self.port_status_mask = port_status_mask
-        self.flow_removed_mask = flow_removed_mask
-
-class NXTSetControllerId(NiciraHeader):
-    def __init__(self, datapath, controller_id):
-        super(NXTSetControllerId, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_CONTROLLER_ID)
-        self.controller_id = controller_id
-```
-
-
-### Asymmetric Messages
-
-```python
-class NXFlowStatsReply(NXStatsReply):
-    def __init__(self, datapath):
-        super(NXFlowStatsReply, self).__init__(datapath)
-```
-
-
-### Controller-to-Switch Messages
-
-```python
 class NXFlowStatsRequest(NXStatsRequest):
     def __init__(self, datapath, flags, out_port, match_len,
                  table_id):
@@ -2124,6 +2108,18 @@ class NXFlowStatsRequest(NXStatsRequest):
         self.out_port = out_port
         self.match_len = match_len
         self.table_id = table_id
+
+class NXTRoleRequest(NiciraHeader):
+    def __init__(self, datapath, role):
+        super(NXTRoleRequest, self).__init__(
+            datapath, ofproto_v1_0.NXT_ROLE_REQUEST)
+        self.role = role
+
+class NXTSetControllerId(NiciraHeader):
+    def __init__(self, datapath, controller_id):
+        super(NXTSetControllerId, self).__init__(
+            datapath, ofproto_v1_0.NXT_SET_CONTROLLER_ID)
+        self.controller_id = controller_id
 ```
 
 
