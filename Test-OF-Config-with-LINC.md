@@ -154,9 +154,11 @@ Then run LINC:
 
 ## Run Ryu test_of_config app
 Run test_of_config app:
+
     # ryu-manager --verbose ryu.tests.integrated.test_of_config
 	
 If you don't install ryu and working in the git repo directly:
+
     # PYTHONPATH=. ./bin/ryu-manager --verbose ryu/tests/integrated/test_of_config.py
 	
 Here is the sample output
