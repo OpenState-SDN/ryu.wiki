@@ -110,7 +110,7 @@ Ryu application can handle them as an event, and also send them to the switch.
 
 This message is exchanged between the switch and controller upon connection
 startup.  
-OFPHello message is handled by Ryu framework, so Ryu application usually does not need to process it.
+OFPHello message is handled by Ryu framework, so Ryu application does not need to process it typically.
 
 This class has no special attribute.
 
@@ -125,7 +125,7 @@ Example:
 ### ryu.ofproto.ofproto_v1_0_parser.OFPEchoRequest
 
 This message is sent to request an echo reply.  
-OFPEchoRequest message is handled by Ryu framework, so Ryu application usually does not need to process it.
+OFPEchoRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
 
 <table>
 <tr>
@@ -198,7 +198,7 @@ The switch notifies controller of problems by this message.
 </table>
 
 
-Types and codes is defined in `ryu.ofproto.ofproto_v1_0`. 
+Types and codes are defined in `ryu.ofproto.ofproto_v1_0`. 
 
 <table>
 <tr>
@@ -496,6 +496,8 @@ OFPC_FRAG_MASK
 </tr>
 </table>
 
+For more details, see section of 5.3.2 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPGetConfigReply, MAIN_DISPATCHER)
@@ -587,6 +589,8 @@ OFPRR_DELETE
 </tr>
 </table>
 
+For more details, see section of 5.4.2 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPFlowRemoved, MAIN_DISPATCHER)
@@ -631,6 +635,8 @@ The switch responds to a queue configuration request with this message.
 </tr>
 </table>
 
+For more details, see section of 5.2.2 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPQueueGetConfigReply, MAIN_DISPATCHER)
@@ -655,6 +661,8 @@ Description of the OpenFlow switch.
 <td>Instance of <code>OFPDescStats</code></td>
 </tr>
 </table>
+
+For more details, see section of 5.3.5 of the OpenFlow spec.
 
 Example:
 ```python
@@ -684,6 +692,8 @@ Individual flow statistics.
 <td>Instance of <code>OFPFlowStats</code></td>
 </tr>
 </table>
+
+For more details, see section of 5.3.5 of the OpenFlow spec.
 
 Example:
 ```python
@@ -722,6 +732,8 @@ Aggregate flow statistics.
 </tr>
 </table>
 
+For more details, see section of 5.3.5 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPAggregateStatsReply, MAIN_DISPATCHER)
@@ -750,6 +762,8 @@ Flow table statistics.
 <td>Instance of <code>OFPTableStats</code></td>
 </tr>
 </table>
+
+For more details, see section of 5.3.5 of the OpenFlow spec.
 
 Example:
 ```python
@@ -782,6 +796,8 @@ Physical port statistics.
 <td>Instance of <code>OFPPortStats</code></td>
 </tr>
 </table>
+
+For more details, see section of 5.3.5 of the OpenFlow spec.
 
 Example:
 ```python
@@ -821,6 +837,8 @@ Queue statistics for a port.
 </tr>
 </table>
 
+For more details, see section of 5.3.5 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPQueueStatsReply, MAIN_DISPATCHER)
@@ -846,7 +864,7 @@ Ryu application can send these messages to the switch.
 ### ryu.ofproto.ofproto_v1_0_parser.OFPFeaturesRequest
 
 The controller sends this message to the switch upon session establishment.  
-OFPFeatureRequest message is handled by Ryu framework, so Ryu application usually does not need to process it.
+OFPFeatureRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
 
 ```python
 class OFPFeaturesRequest(MsgBase):
@@ -942,6 +960,8 @@ OFPC_FRAG_MASK
 <td>Max bytes of new flow that datapath should send to the controller</td>
 </tr>
 </table>
+
+For more details, see section of 5.3.2 of the OpenFlow spec.
 
 Example:
 ```python
@@ -1099,6 +1119,8 @@ OFPFF_EMERG
 </tr>
 </table>
 
+For more details, see section of 5.3.3 of the OpenFlow spec.
+
 Example:
 ```python
     def send_flow_mod(self, datapath):
@@ -1186,6 +1208,8 @@ OFPPF_PAUSE_ASYM
 </td>
 </tr>
 </table>
+
+For more details, see section of 5.3.3 of the OpenFlow spec.
 
 Example:
 ```python
