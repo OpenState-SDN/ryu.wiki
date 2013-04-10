@@ -1,12 +1,12 @@
-# Test OF-config support with LINC
+# Testing OF-config support with LINC
 This page describes how to setup LINC and test Ryu OF-config with it.
 
 The procedure is as follows.
 Although all the procedure is written for reader's convenience,
 please refer to LINC document for latest informations of LINC.
 https://github.com/FlowForwarding/LINC-Switch
-http://flowforwarding.org/
 
+The test procedure
   * install Erlang environment
   * build LINC
   * configure LINC switch
@@ -22,6 +22,7 @@ environment. Required version is R15B+.
 
 The easiest way is to use binary package from
 https://www.erlang-solutions.com/downloads/download-erlang-otp
+
 The distribution may also provide Erlang package.
 
 ## build LINC
@@ -133,7 +134,7 @@ Here is the sample sys.config for test_of_config.py to run.
 ```
 
 ## setup for LINC
-As the above sys.config requires some network interface. create them:
+As the above sys.config requires some network interface, create them:
 
     # ip link add linc-port type veth peer name linc-port-peer
     # ip link set linc-port up
@@ -157,7 +158,7 @@ Run test_of_config app:
 
     # ryu-manager --verbose ryu.tests.integrated.test_of_config
 	
-If you don't install ryu and working in the git repo directly:
+If you don't install ryu and are working in the git repo directly:
 
     # PYTHONPATH=. ./bin/ryu-manager --verbose ryu/tests/integrated/test_of_config.py
 	
@@ -211,7 +212,7 @@ parsed new message
 dispatching message to <ncclient.operations.rpc.RPCReplyListener object at 0x2d07450>: <?xml version="1.0" encoding="UTF-8"?><rpc-reply message-id="urn:uuid:57bc97fa-a0ca-11e2-a778-0026b9765c81" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><data><capable-switch xmlns="urn:onf:of111:config:yang"><id>CapableSwitch0</id><resources><port><resource-id>LogicalSwitch0-Port1</resource-id><number>1</number><name>Port1</name><current-rate>5000</current-rate><max-rate>5000</max-rate><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><state><oper-state>up</oper-state><blocked>false</blocked><live>true</live></state><features><current><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></current><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised><supported><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></supported><advertised-peer><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised-peer></features></port><port><resource-id>LogicalSwitch0-Port2</resource-id><number>2</number><name>Port2</name><current-rate>5000</current-rate><max-rate>5000</max-rate><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><state><oper-state>up</oper-state><blocked>false</blocked><live>true</live></state><features><current><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></current><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised><supported><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></supported><advertised-peer><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised-peer></features></port></resources><logical-switches><switch><id>LogicalSwitch0</id><capabilities><max-buffered-packets>0</max-buffered-packets><max-tables>255</max-tables><max-ports>16777216</max-ports><flow-statistics>true</flow-statistics><table-statistics>true</table-statistics><port-statistics>true</port-statistics><group-statistics>true</group-statistics><queue-statistics>true</queue-statistics><reassemble-ip-fragments>false</reassemble-ip-fragments><block-looping-ports>false</block-looping-ports><reserved-port-types><type>all</type><type>controller</type><type>table</type><type>inport</type><type>any</type></reserved-port-types><group-types><type>all</type><type>select</type><type>indirect</type><type>fast-failover</type></group-types><group-capabilities><capability>select-weight</capability><capability>select-liveness</capability><capability>chaining</capability></group-capabilities><action-types><type>output</type><type>group</type><type>set-queue</type><type>set-mpls-ttl</type><type>dec-mpls-ttl</type><type>set-nw-ttl</type><type>dec-nw-ttl</type><type>copy-ttl-out</type><type>copy-ttl-in</type><type>push-vlan</type><type>pop-vlan</type><type>push-mpls</type><type>pop-mpls</type><type>push-pbb</type><type>pop-pbb</type><type>set-field</type></action-types><instruction-types><type>goto-table</type><type>write-metadata</type><type>write-actions</type><type>apply-actions</type><type>clear-actions</type><type>meter</type></instruction-types></capabilities><datapath-id>00:26:B9:76:5C:81:00:00</datapath-id><enabled>true</enabled><check-controller-certificate>false</check-controller-certificate><lost-connection-behavior>failSecureMode</lost-connection-behavior><controllers/><resources><port>LogicalSwitch0-Port1</port><port>LogicalSwitch0-Port2</port></resources></switch></logical-switches></capable-switch></data></rpc-reply>
 Delivering to <ncclient.operations.retrieve.Get object at 0x2d07690>
 Traceback (most recent call last):
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 226, in _validate
+  File "/ryu/tests/integrated/test_of_config.py", line 226, in _validate
     xmlschema.assertValid(tree)
   File "lxml.etree.pyx", line 3017, in lxml.etree._Validator.assertValid (src/lxml/lxml.etree.c:129442)
 DocumentInvalid: Element '{urn:onf:of111:config:yang}rate': [facet 'enumeration'] The value 'invalid' is not an element of the set {'10Mb-HD', '10Mb-FD', '100Mb-HD', '100Mb-FD', '1Gb-HD', '1Gb-FD', '10Gb', '40Gb', '100Gb', '1Tb', 'other'}., line 2
@@ -226,7 +227,7 @@ parsed new message
 dispatching message to <ncclient.operations.rpc.RPCReplyListener object at 0x2d07450>: <?xml version="1.0" encoding="UTF-8"?><rpc-reply message-id="urn:uuid:57d09192-a0ca-11e2-a778-0026b9765c81" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><data><capable-switch xmlns="urn:onf:of111:config:yang"><id>CapableSwitch0</id><resources><port><resource-id>LogicalSwitch0-Port1</resource-id><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><features><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised></features></port><port><resource-id>LogicalSwitch0-Port2</resource-id><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><features><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised></features></port></resources><logical-switches><switch><id>LogicalSwitch0</id><datapath-id>00:26:B9:76:5C:81:00:00</datapath-id><controllers/></switch></logical-switches></capable-switch></data></rpc-reply>
 Delivering to <ncclient.operations.retrieve.GetConfig object at 0x2d0f550>
 Traceback (most recent call last):
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 226, in _validate
+  File "/ryu/tests/integrated/test_of_config.py", line 226, in _validate
     xmlschema.assertValid(tree)
   File "lxml.etree.pyx", line 3017, in lxml.etree._Validator.assertValid (src/lxml/lxml.etree.c:129442)
 DocumentInvalid: Element '{urn:onf:of111:config:yang}rate': [facet 'enumeration'] The value 'invalid' is not an element of the set {'10Mb-HD', '10Mb-FD', '100Mb-HD', '100Mb-FD', '1Gb-HD', '1Gb-FD', '10Gb', '40Gb', '100Gb', '1Tb', 'other'}., line 2
@@ -240,7 +241,7 @@ parsed new message
 dispatching message to <ncclient.operations.rpc.RPCReplyListener object at 0x2d07450>: <?xml version="1.0" encoding="UTF-8"?><rpc-reply message-id="urn:uuid:57e446ce-a0ca-11e2-a778-0026b9765c81" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><data><capable-switch xmlns="urn:onf:of111:config:yang"><id>CapableSwitch0</id><resources><port><resource-id>LogicalSwitch0-Port2</resource-id><configuration><admin-state>up</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><features><advertised><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised></features></port><port><resource-id>LogicalSwitch0-Port1</resource-id><configuration><admin-state>up</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><features><advertised><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised></features></port></resources><logical-switches><switch><id>LogicalSwitch0</id><datapath-id>00:26:B9:76:5C:81:00:00</datapath-id><controllers/></switch></logical-switches></capable-switch></data></rpc-reply>
 Delivering to <ncclient.operations.retrieve.GetConfig object at 0x2d07fd0>
 Traceback (most recent call last):
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 226, in _validate
+  File "/ryu/tests/integrated/test_of_config.py", line 226, in _validate
     xmlschema.assertValid(tree)
   File "lxml.etree.pyx", line 3017, in lxml.etree._Validator.assertValid (src/lxml/lxml.etree.c:129442)
 DocumentInvalid: Element '{urn:onf:of111:config:yang}controllers': Missing child element(s). Expected is ( {urn:onf:of111:config:yang}controller )., line 2
@@ -254,19 +255,19 @@ parsed new message
 dispatching message to <ncclient.operations.rpc.RPCReplyListener object at 0x2d07450>: <?xml version="1.0" encoding="UTF-8"?><rpc-reply message-id="urn:uuid:57efecb8-a0ca-11e2-a778-0026b9765c81" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><rpc-error><error-tag>invalid-value</error-tag><error-type>application</error-type><error-severity>error</error-severity></rpc-error></rpc-reply>
 Delivering to <ncclient.operations.retrieve.GetConfig object at 0x2d07f50>
 Traceback (most recent call last):
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 315, in _do_of_config
+  File "/ryu/tests/integrated/test_of_config.py", line 315, in _do_of_config
     self._do_get_config('candidate')
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 246, in _do_get_config
+  File "/ryu/tests/integrated/test_of_config.py", line 246, in _do_get_config
     config_xml = self.switch.get_config(source)
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/lib/of_config/capable_switch.py", line 101, in get_config
+  File "/ryu/lib/of_config/capable_switch.py", line 101, in get_config
     reply = self.netconf.get_config(source, filter)
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/contrib/ncclient/manager.py", line 78, in wrapper
+  File "/ryu/contrib/ncclient/manager.py", line 78, in wrapper
     return self.execute(op_cls, *args, **kwds)
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/contrib/ncclient/manager.py", line 132, in execute
+  File "/ryu/contrib/ncclient/manager.py", line 132, in execute
     raise_mode=self._raise_mode).request(*args, **kwds)
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/contrib/ncclient/operations/retrieve.py", line 87, in request
+  File "/ryu/contrib/ncclient/operations/retrieve.py", line 87, in request
     return self._request(node)
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/contrib/ncclient/operations/rpc.py", line 289, in _request
+  File "/ryu/contrib/ncclient/operations/rpc.py", line 289, in _request
     raise self._reply.error
 RPCError: {'info': None, 'severity': 'error', 'tag': 'invalid-value', 'path': None, 'message': None, 'type': 'application'}
 Requesting 'EditConfig'
@@ -352,7 +353,7 @@ parsed new message
 dispatching message to <ncclient.operations.rpc.RPCReplyListener object at 0x2d07450>: <?xml version="1.0" encoding="UTF-8"?><rpc-reply message-id="urn:uuid:5851e35a-a0ca-11e2-a778-0026b9765c81" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><data><capable-switch xmlns="urn:onf:of111:config:yang"><id>CapableSwitch0</id><resources><port><resource-id>LogicalSwitch0-Port1</resource-id><number>1</number><name>Port1</name><current-rate>5000</current-rate><max-rate>5000</max-rate><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><state><oper-state>up</oper-state><blocked>false</blocked><live>true</live></state><features><current><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></current><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised><supported><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></supported><advertised-peer><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised-peer></features></port><port><resource-id>LogicalSwitch0-Port2</resource-id><number>2</number><name>Port2</name><current-rate>5000</current-rate><max-rate>5000</max-rate><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><state><oper-state>up</oper-state><blocked>false</blocked><live>true</live></state><features><current><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></current><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised><supported><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></supported><advertised-peer><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised-peer></features></port></resources><logical-switches><switch><id>LogicalSwitch0</id><capabilities><max-buffered-packets>0</max-buffered-packets><max-tables>255</max-tables><max-ports>16777216</max-ports><flow-statistics>true</flow-statistics><table-statistics>true</table-statistics><port-statistics>true</port-statistics><group-statistics>true</group-statistics><queue-statistics>true</queue-statistics><reassemble-ip-fragments>false</reassemble-ip-fragments><block-looping-ports>false</block-looping-ports><reserved-port-types><type>all</type><type>controller</type><type>table</type><type>inport</type><type>any</type></reserved-port-types><group-types><type>all</type><type>select</type><type>indirect</type><type>fast-failover</type></group-types><group-capabilities><capability>select-weight</capability><capability>select-liveness</capability><capability>chaining</capability></group-capabilities><action-types><type>output</type><type>group</type><type>set-queue</type><type>set-mpls-ttl</type><type>dec-mpls-ttl</type><type>set-nw-ttl</type><type>dec-nw-ttl</type><type>copy-ttl-out</type><type>copy-ttl-in</type><type>push-vlan</type><type>pop-vlan</type><type>push-mpls</type><type>pop-mpls</type><type>push-pbb</type><type>pop-pbb</type><type>set-field</type></action-types><instruction-types><type>goto-table</type><type>write-metadata</type><type>write-actions</type><type>apply-actions</type><type>clear-actions</type><type>meter</type></instruction-types></capabilities><datapath-id>00:26:B9:76:5C:81:00:00</datapath-id><enabled>true</enabled><check-controller-certificate>false</check-controller-certificate><lost-connection-behavior>failSecureMode</lost-connection-behavior><controllers/><resources><port>LogicalSwitch0-Port1</port><port>LogicalSwitch0-Port2</port></resources></switch></logical-switches></capable-switch></data></rpc-reply>
 Delivering to <ncclient.operations.retrieve.Get object at 0x2e8bfd0>
 Traceback (most recent call last):
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 226, in _validate
+  File "/ryu/tests/integrated/test_of_config.py", line 226, in _validate
     xmlschema.assertValid(tree)
   File "lxml.etree.pyx", line 3017, in lxml.etree._Validator.assertValid (src/lxml/lxml.etree.c:129442)
 DocumentInvalid: Element '{urn:onf:of111:config:yang}rate': [facet 'enumeration'] The value 'invalid' is not an element of the set {'10Mb-HD', '10Mb-FD', '100Mb-HD', '100Mb-FD', '1Gb-HD', '1Gb-FD', '10Gb', '40Gb', '100Gb', '1Tb', 'other'}., line 2
@@ -646,7 +647,7 @@ parsed new message
 dispatching message to <ncclient.operations.rpc.RPCReplyListener object at 0x2d07450>: <?xml version="1.0" encoding="UTF-8"?><rpc-reply message-id="urn:uuid:587764ea-a0ca-11e2-a778-0026b9765c81" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><data><capable-switch xmlns="urn:onf:of111:config:yang"><id>CapableSwitch0</id><resources><port><resource-id>LogicalSwitch0-Port1</resource-id><number>1</number><name>Port1</name><current-rate>5000</current-rate><max-rate>5000</max-rate><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><state><oper-state>up</oper-state><blocked>false</blocked><live>true</live></state><features><current><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></current><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised><supported><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></supported><advertised-peer><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised-peer></features></port><port><resource-id>LogicalSwitch0-Port2</resource-id><number>2</number><name>Port2</name><current-rate>5000</current-rate><max-rate>5000</max-rate><configuration><admin-state>down</admin-state><no-receive>false</no-receive><no-forward>false</no-forward><no-packet-in>false</no-packet-in></configuration><state><oper-state>up</oper-state><blocked>false</blocked><live>true</live></state><features><current><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></current><advertised><rate>invalid</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised><supported><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></supported><advertised-peer><rate>100Mb-FD</rate><auto-negotiate>true</auto-negotiate><medium>copper</medium><pause>unsupported</pause></advertised-peer></features></port></resources><logical-switches><switch><id>LogicalSwitch0</id><capabilities><max-buffered-packets>0</max-buffered-packets><max-tables>255</max-tables><max-ports>16777216</max-ports><flow-statistics>true</flow-statistics><table-statistics>true</table-statistics><port-statistics>true</port-statistics><group-statistics>true</group-statistics><queue-statistics>true</queue-statistics><reassemble-ip-fragments>false</reassemble-ip-fragments><block-looping-ports>false</block-looping-ports><reserved-port-types><type>all</type><type>controller</type><type>table</type><type>inport</type><type>any</type></reserved-port-types><group-types><type>all</type><type>select</type><type>indirect</type><type>fast-failover</type></group-types><group-capabilities><capability>select-weight</capability><capability>select-liveness</capability><capability>chaining</capability></group-capabilities><action-types><type>output</type><type>group</type><type>set-queue</type><type>set-mpls-ttl</type><type>dec-mpls-ttl</type><type>set-nw-ttl</type><type>dec-nw-ttl</type><type>copy-ttl-out</type><type>copy-ttl-in</type><type>push-vlan</type><type>pop-vlan</type><type>push-mpls</type><type>pop-mpls</type><type>push-pbb</type><type>pop-pbb</type><type>set-field</type></action-types><instruction-types><type>goto-table</type><type>write-metadata</type><type>write-actions</type><type>apply-actions</type><type>clear-actions</type><type>meter</type></instruction-types></capabilities><datapath-id>00:26:B9:76:5C:81:00:00</datapath-id><enabled>true</enabled><check-controller-certificate>false</check-controller-certificate><lost-connection-behavior>failSecureMode</lost-connection-behavior><controllers/><resources><port>LogicalSwitch0-Port1</port><port>LogicalSwitch0-Port2</port></resources></switch></logical-switches></capable-switch></data></rpc-reply>
 Delivering to <ncclient.operations.retrieve.Get object at 0x2e91550>
 Traceback (most recent call last):
-  File "/home/yamahata/openvswitch/sp-lab/scarab/ryu/ryu-vrrp-0/ryu/tests/integrated/test_of_config.py", line 226, in _validate
+  File "/ryu/tests/integrated/test_of_config.py", line 226, in _validate
     xmlschema.assertValid(tree)
   File "lxml.etree.pyx", line 3017, in lxml.etree._Validator.assertValid (src/lxml/lxml.etree.c:129442)
 DocumentInvalid: Element '{urn:onf:of111:config:yang}rate': [facet 'enumeration'] The value 'invalid' is not an element of the set {'10Mb-HD', '10Mb-FD', '100Mb-HD', '100Mb-FD', '1Gb-HD', '1Gb-FD', '10Gb', '40Gb', '100Gb', '1Tb', 'other'}., line 2
