@@ -833,7 +833,9 @@ Example [OF1.0]:
                           flags, msg.miss_send_len)
 ```
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPBarrierReply
+### OFPBarrierReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The switch responds to a barrier request with this message with the xid of
 the request, when a processing of all previously received messages was
