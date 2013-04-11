@@ -669,7 +669,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPacketIn
+### OFPPacketIn
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The switch sends the packet that received to the controller by this message.
 
