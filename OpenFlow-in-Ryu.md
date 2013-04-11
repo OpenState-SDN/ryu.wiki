@@ -1103,7 +1103,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsReply
+### OFPTableStatsReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Flow table statistics.  
 
@@ -1117,9 +1119,9 @@ Flow table statistics.
 </tr>
 </table>
 
-For more details, see section of 5.3.5 of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.4 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPTableStatsReply, MAIN_DISPATCHER)
     def table_stats_reply_handler(self, ev):
