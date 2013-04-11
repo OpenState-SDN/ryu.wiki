@@ -1181,7 +1181,9 @@ Example [OF1.0, OF1.2]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsReply
+### OFPQueueStatsReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Queue statistics for a port.  
 
@@ -1195,9 +1197,9 @@ Queue statistics for a port.
 </tr>
 </table>
 
-For more details, see section of 5.3.5 of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.6 (OF1.2), A.3.5.8 (OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0, OF1.2]:
 ```python
     @set_ev_cls(ofp_event.EventOFPQueueStatsReply, MAIN_DISPATCHER)
     def queue_stats_reply_handler(self, ev):
