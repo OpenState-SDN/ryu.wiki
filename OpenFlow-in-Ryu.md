@@ -1216,6 +1216,28 @@ Example [OF1.0, OF1.2]:
 ```
 
 
+### OFPGroupStatsReply
+
+**[OF1.2, OF1.3]**
+
+Group counter statistics.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPGroupStats</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.7 (OF1.2), A.3.5.9 (OF1.3) of the OpenFlow spec.
+
+
+
+
+
 ## Controller-to-Switch Messages
 
 Ryu application can send these messages to the switch.
