@@ -1330,6 +1330,25 @@ Meter features.
 For more details, see section of A.3.5.14 of the OpenFlow spec.
 
 
+### OFPTableFeaturesStatsReply
+
+**[OF1.3]**
+
+Table features.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPTableFeaturesStats</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.5 of the OpenFlow spec.
+
+
 
 
 
