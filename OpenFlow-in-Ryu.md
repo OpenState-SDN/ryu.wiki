@@ -996,7 +996,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsReply
+### OFPDescStatsReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Description of the OpenFlow switch.  
 
@@ -1010,7 +1012,7 @@ Description of the OpenFlow switch.
 </tr>
 </table>
 
-For more details, see section of 5.3.5 of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
 Example:
 ```python
@@ -1027,7 +1029,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsReply
+### OFPFlowStatsReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Individual flow statistics.  
 
@@ -1041,9 +1045,9 @@ Individual flow statistics.
 </tr>
 </table>
 
-For more details, see section of 5.3.5 of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPFlowStatsReply, MAIN_DISPATCHER)
     def flow_stats_reply_handler(self, ev):
@@ -1066,7 +1070,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsReply
+### OFPAggregateStatsReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Aggregate flow statistics.  
 
@@ -1080,7 +1086,7 @@ Aggregate flow statistics.
 </tr>
 </table>
 
-For more details, see section of 5.3.5 of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.3 (OF1.2, OF1.3) of the OpenFlow spec.
 
 Example:
 ```python
