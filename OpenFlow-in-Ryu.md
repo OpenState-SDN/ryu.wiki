@@ -963,7 +963,9 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPQueueGetConfigReply
+### OFPQueueGetConfigReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The switch responds to a queue configuration request with this message.
 
@@ -981,7 +983,7 @@ The switch responds to a queue configuration request with this message.
 </tr>
 </table>
 
-For more details, see section of 5.2.2 of the OpenFlow spec.
+For more details, see section of 5.3.4 (OF1.0), A.3.4 (OF1.2, OF1.3) of the OpenFlow spec.
 
 Example:
 ```python
