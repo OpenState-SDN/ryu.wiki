@@ -1311,6 +1311,25 @@ Meter configuration.
 For more details, see section of A.3.5.13 of the OpenFlow spec.
 
 
+### OFPMeterFeaturesStatsReply
+
+**[OF1.3]**
+
+Meter features.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPMeterFeaturesStats</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.14 of the OpenFlow spec.
+
+
 
 
 
