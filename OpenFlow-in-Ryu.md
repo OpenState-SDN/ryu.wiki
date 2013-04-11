@@ -1349,6 +1349,23 @@ Table features.
 For more details, see section of A.3.5.5 of the OpenFlow spec.
 
 
+### OFPPortDescStatsReply
+
+**[OF1.3]**
+
+Port description.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+<tr>
+<td>body</td>
+<td>Instance of <code>OFPPortDescStats</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.7 of the OpenFlow spec.
 
 
 
