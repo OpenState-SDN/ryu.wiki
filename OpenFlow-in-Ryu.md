@@ -314,7 +314,7 @@ OFPBAC_BAD_SET_ARGUMENT
 </tr>
 
 <tr>
-<td>OFPET_BAD_INSTRUCTION [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_BAD_INSTRUCTION</td>
 <td>
 OFPBIC_UNKNOWN_INST <br>
 OFPBIC_UNSUP_INST <br>
@@ -329,7 +329,7 @@ OFPBIC_EPERM
 </tr>
 
 <tr>
-<td>OFPET_BAD_MATCH [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_BAD_MATCH</td>
 <td>
 OFPBMC_BAD_TYPE <br>
 OFPBMC_BAD_LEN <br>
@@ -373,7 +373,7 @@ OFPFMFC_BAD_FLAGS
 </tr>
 
 <tr>
-<td>OFPET_GROUP_MOD_FAILED [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_GROUP_MOD_FAILED</td>
 <td>
 OFPGMFC_GROUP_EXISTS <br>
 OFPGMFC_INVALID_GROUP <br>
@@ -413,7 +413,7 @@ OFPPMFC_EPERM
 </tr>
 
 <tr>
-<td>OFPET_TABLE_MOD_FAILED [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_TABLE_MOD_FAILED</td>
 <td>
 OFPTMFC_BAD_TABLE <br>
 OFPTMFC_BAD_CONFIG <br>
@@ -431,7 +431,7 @@ OFPQOFC_EPERM
 </tr>
 
 <tr>
-<td>OFPET_SWITCH_CONFIG_FAILED [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_SWITCH_CONFIG_FAILED</td>
 <td>
 OFPSCFC_BAD_FLAGS <br>
 OFPSCFC_BAD_LEN <br>
@@ -440,7 +440,7 @@ OFPQCFC_EPERM
 </tr>
 
 <tr>
-<td>OFPET_ROLE_REQUEST_FAILED [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_ROLE_REQUEST_FAILED</td>
 <td>
 OFPRRFC_STALE <br>
 OFPRRFC_UNSUP <br>
@@ -449,7 +449,7 @@ OFPRRFC_BAD_ROLE
 </tr>
 
 <tr>
-<td>OFPET_METER_MOD_FAILED [OF1.3]</td>
+<td>[OF1.3] <br> OFPET_METER_MOD_FAILED</td>
 <td>
 OFPMMFC_UNKNOWN <br>
 OFPMMFC_METER_EXISTS <br>
@@ -467,7 +467,7 @@ OFPMMFC_OUT_OF_BANDS
 </tr>
 
 <tr>
-<td>OFPET_TABLE_FEATURES_FAILED [OF1.3]</td>
+<td>[OF1.3] <br> OFPET_TABLE_FEATURES_FAILED</td>
 <td>
 OFPTFFC_BAD_TABLE <br>
 OFPTFFC_BAD_METADATA <br>
@@ -479,7 +479,7 @@ OFPTFFC_EPERM
 </tr>
 
 <tr>
-<td>OFPET_EXPERIMENTER [OF1.2, OF1.3]</td>
+<td>[OF1.2, OF1.3] <br> OFPET_EXPERIMENTER</td>
 <td>N/A</td>
 </tr>
 </table>
@@ -506,6 +506,8 @@ these as an event.
 
 
 ### OFPSwitchFeatures
+
+**[OF1.0, OF1.2, OF1.3]**
 
 A features reply that specifies the capabilities supported by the switch.
 
@@ -549,7 +551,6 @@ OFPC_ARP_MATCH_IP
 <tr>
 <td>
 [OF1.2, OF1.3] <br>
-Bitmap of supported features. <br>
 OFPC_FLOW_STATS <br>
 OFPC_TABLE_STATS <br>
 OFPC_PORT_STATS <br>
@@ -561,10 +562,14 @@ OFPC_PORT_BLOCKED
 </tr>
 
 <tr>
-<td>actions [OF1.0]</td>
+<td rowspan=2>[OF1.0] <br> actions</td>
 <td>
 Bitmap of supported actions uses the following values as the number of bits
-to shift left. <br>
+to shift left
+</td>
+</tr>
+<tr>
+<td>
 OFPAT_OUTPUT <br>
 OFPAT_SET_VLAN_VID <br>
 OFPAT_SET_VLAN_PCP <br>
@@ -581,11 +586,11 @@ OFPAT_ENQUEUE
 </tr>
 
 <tr>
-<td>reserved [OF1.2, OF1.3]</td>
-<td></td>
+<td>[OF1.2, OF1.3] <br> reserved</td>
+<td>N/A</td>
 
 <tr>
-<td>ports [OF1.0, OF1.2]</td>
+<td>[OF1.0, OF1.2] <br> ports</td>
 <td>An array of <code>OFPPhyPort</code>[OF1.0], <code>OFPPort</code>[OF1.2] to describe all the physical ports</td>
 </tr>
 </table>
@@ -612,7 +617,9 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatus
+### OFPPortStatus
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The switch notifies controller of change of physical ports.
 
@@ -620,18 +627,22 @@ The switch notifies controller of change of physical ports.
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
+
 <tr>
-<td>reason</td>
+<td rowspan=2>reason</td>
+<td>One of the following values</td>
+</tr>
+<tr>
 <td>
-One of the following values. <br>
 OFPPR_ADD <br>
 OFPPR_DELETE <br>
 OFPPR_MODIFY
 </td>
 </tr>
+
 <tr>
 <td>desc</td>
-<td>An instance of <code>OFPPhyPort</code></td>
+<td>An instance of <code>OFPPhyPort</code> (OF1.0), <code>OFPPort</code> (OF1.2, OF1.3)</td>
 </tr>
 </table>
 
@@ -666,33 +677,59 @@ The switch sends the packet that received to the controller by this message.
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
+
 <tr>
 <td>buffer_id</td>
 <td>ID assigned by datapath</td>
 </tr>
+
 <tr>
 <td>total_len</td>
 <td>Full length of frame</td>
 </tr>
+
 <tr>
-<td>in_port</td>
+<td>[OF1.0] <br> in_port</td>
 <td>Port on which frame was received</td>
 </tr>
+
 <tr>
-<td>reason</td>
+<td rowspan=3>reason</td>
+<td>Reason packet is being sent</td>
+</tr>
+<tr>
 <td>
-Reason packet is being sent. <br>
+[OF1.0] <br>
 OFPR_NO_MATCH <br>
 OFPR_ACTION
 </td>
 </tr>
+<tr>
+<td>
+[OF1.2, OF1.3] <br>
+OFPR_NO_MATCH <br>
+OFPR_ACTION <br>
+OFPR_INVALID_TTL
+</td>
+</tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> table_id</td>
+<td>ID of the table that was looked up</td>
+</tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> match</td>
+<td>Instance of <code>OFPMatch</code></td>
+</tr>
+
 <tr>
 <td>data</td>
 <td>Ethernet frame</td>
 </tr>
 </table>
 
-Example:
+Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def packet_in_handler(self, ev):
