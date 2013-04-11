@@ -731,6 +731,8 @@ OFPR_INVALID_TTL
 </tr>
 </table>
 
+For more details, see section of 5.4.1 (OF1.0), A.4.1 (OF1.2, OF1.3) of the OpenFlow spec.
+
 Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
@@ -753,7 +755,9 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPGetConfigReply
+### OFPGetConfigReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The switch responds to a configuration request with this message.
 
@@ -761,10 +765,14 @@ The switch responds to a configuration request with this message.
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
+
 <tr>
-<td>flags</td>
+<td rowspan=4>flags</td>
+<td>One of the following configuration flags</td>
+</tr>
+<tr>
 <td>
-One of the following configuration flags. <br>
+[OF1.0] <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -773,14 +781,34 @@ OFPC_FRAG_MASK
 </td>
 </tr>
 <tr>
+<td>
+[OF1.2] <br>
+OFPC_FRAG_NORMAL <br>
+OFPC_FRAG_DROP <br>
+OFPC_FRAG_REASM <br>
+OFPC_FRAG_MASK <br>
+OFPC_INVALID_TTL_TO_CONTROLLER
+</td>
+</tr>
+<tr>
+<td>
+[OF1.3] <br>
+OFPC_FRAG_NORMAL <br>
+OFPC_FRAG_DROP <br>
+OFPC_FRAG_REASM <br>
+OFPC_FRAG_MASK
+</td>
+</tr>
+
+<tr>
 <td>miss_send_len</td>
 <td>Max bytes of new flow that datapath should send to the controller</td>
 </tr>
 </table>
 
-For more details, see section of 5.3.2 of the OpenFlow spec.
+For more details, see section of 5.3.2 (OF1.0), A.3.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPGetConfigReply, MAIN_DISPATCHER)
     def get_config_reply_handler(self, ev):
