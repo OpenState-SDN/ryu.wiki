@@ -183,6 +183,27 @@ Example:
 ```
 
 
+### OFPExperimenter
+
+**[OF1.2, OF1.3]**
+
+This is an experimenter extension message.
+
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>experimenter</td>
+<td>Experimenter ID</td>
+</tr>
+<tr>
+<td>exp_type</td>
+<td>Experimenter defined</td>
+</tr>
+</table>
+
+
 ### OFPErrorMsg
 
 **[OF1.0, OF1.2, OF1.3]**
