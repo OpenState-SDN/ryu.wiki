@@ -850,7 +850,9 @@ Example:
         self.logger.debug('OFPBarrierReply received')
 ```
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFlowRemoved
+### OFPFlowRemoved
+
+**[OF1.0, OF1.2, OF1.3]**
 
 When flows time out, the switch notifies controller with this message.
 
@@ -858,52 +860,84 @@ When flows time out, the switch notifies controller with this message.
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
-<tr>
-<td>match</td>
-<td>Description of fields</td>
-</tr>
+
 <tr>
 <td>cookie</td>
 <td>Opaque controller-issued identifier</td>
 </tr>
+
 <tr>
 <td>priority</td>
 <td>Priority level of flow entry</td>
 </tr>
+
 <tr>
-<td>reason</td>
+<td rowspan=3>reason</td>
+<td>One of the following values</td>
+</tr>
+<tr>
 <td>
-One of the following values. <br>
+[OF1.0] <br>
 OFPRR_IDLE_TIMEOUT <br>
 OFPRR_HARD_TIMEOUT <br>
 OFPRR_DELETE
 </td>
 </tr>
 <tr>
+<td>
+[OF1.2, OF1.3] <br>
+OFPRR_IDLE_TIMEOUT <br>
+OFPRR_HARD_TIMEOUT <br>
+OFPRR_DELETE <br>
+OFPRR_GROUP_DELETE <br>
+</td>
+</tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> table_id</td>
+<td>ID of the table</td>
+</tr>
+
+<tr>
 <td>duration_sec</td>
 <td>Time flow was alive in seconds</td>
 </tr>
+
 <tr>
 <td>duration_nsec</td>
 <td>Time flow was alive in nanoseconds beyond duration_sec</td>
 </tr>
+
 <tr>
 <td>idle_timeout</td>
 <td>Idle timeout from original flow mod</td>
 </tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> hard_timeout</td>
+<td>Hard timeout from original flow mod</td>
+</tr>
+
 <tr>
 <td>packet_count</td>
 <td>Number of packets that was associated with the flow</td>
 </tr>
+
 <tr>
 <td>byte_count</td>
 <td>Number of bytes that was associated with the flow</td>
 </tr>
+
+<tr>
+<td>match</td>
+<td>Instance of <code>OFPMatch</code></td>
+</tr>
+
 </table>
 
-For more details, see section of 5.4.2 of the OpenFlow spec.
+For more details, see section of 5.4.2 (OF1.0), A.4.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPFlowRemoved, MAIN_DISPATCHER)
     def flow_removed_handler(self, ev):
