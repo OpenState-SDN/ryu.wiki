@@ -110,7 +110,7 @@ Ryu application can handle them as an event, and also send them to the switch.
 
 ### OFPHello
 
-**[OF1.0 OF1.2 OF1.3]**
+**[OF1.0, OF1.2, OF1.3]**
 
 This message is exchanged between the switch and controller upon connection
 startup.  
@@ -128,7 +128,7 @@ Example:
 
 ### OFPEchoRequest
 
-**[OF1.0 OF1.2 OF1.3]**
+**[OF1.0, OF1.2, OF1.3]**
 
 This message is sent to request an echo reply.  
 OFPEchoRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
@@ -157,7 +157,7 @@ Example:
 
 ### OFPEchoReply
 
-**[OF1.0 OF1.2 OF1.3]**
+**[OF1.0, OF1.2, OF1.3]**
 
 When an echo request is received, you must return an echo reply.
 
@@ -185,7 +185,7 @@ Example:
 
 ### OFPErrorMsg
 
-**[OF1.0 OF1.2 OF1.3]**
+**[OF1.0, OF1.2, OF1.3]**
 
 The switch notifies controller of problems by this message.
 
@@ -214,6 +214,7 @@ Types and codes are defined in `ryu.ofproto.ofproto_v1_0`, `ryu.ofproto.ofproto_
 <tr>
 <th>Type</th><th>Code</th>
 </tr>
+
 <tr>
 <td>OFPET_HELLO_FAILED</td>
 <td>
@@ -221,53 +222,99 @@ OFPHFC_INCOMPATIBLE <br>
 OFPHFC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_BAD_REQUEST</td>
+<td rowspan=3>OFPET_BAD_REQUEST</td>
 <td>
+[OF1.0] <br>
 OFPBRC_BAD_VERSION <br>
 OFPBRC_BAD_TYPE <br>
-OFPBRC_BAD_STAT [OF1.0 OF1.2] <br>
-OFPBRC_BAD_MULTIPART [OF1.3] <br>
-OFPBRC_BAD_EXPERIMENTER [OF1.2 OF1.3] <br>
-OFPBRC_BAD_VENDOR [OF1.0] <br>
-OFPBRC_BAD_SUBTYPE [OF1.0] <br>
-OFPBRC_BAD_EXT_TYPE [OF1.2 OF1.3] <br>
+OFPBRC_BAD_STAT <br>
+OFPBRC_BAD_VENDOR <br>
+OFPBRC_BAD_SUBTYPE <br>
 OFPBRC_EPERM <br>
 OFPBRC_BAD_LEN <br>
 OFPBRC_BUFFER_EMPTY <br>
 OFPBRC_BUFFER_UNKNOWN <br>
-OFPBRC_BAD_TABLE_ID [OF1.2 OF1.3] <br>
-OFPBRC_IS_SLAVE [OF1.2 OF1.3] <br>
-OFPBRC_BAD_PORT [OF1.2 OF1.3] <br>
-OFPBRC_BAD_PACKET [OF1.2 OF1.3] <br>
-OFPBRC_MULTIPART_BUFFER_OVERFLOW [OF1.3]
 </td>
 </tr>
 <tr>
-<td>OFPET_BAD_ACTION</td>
 <td>
+[OF1.2] <br>
+OFPBRC_BAD_VERSION <br>
+OFPBRC_BAD_TYPE <br>
+OFPBRC_BAD_STAT <br>
+OFPBRC_BAD_EXPERIMENTER <br>
+OFPBRC_BAD_EXT_TYPE <br>
+OFPBRC_EPERM <br>
+OFPBRC_BAD_LEN <br>
+OFPBRC_BUFFER_EMPTY <br>
+OFPBRC_BUFFER_UNKNOWN <br>
+OFPBRC_BAD_TABLE_ID <br>
+OFPBRC_IS_SLAVE <br>
+OFPBRC_BAD_PORT <br>
+OFPBRC_BAD_PACKET
+</td>
+</tr>
+<tr>
+<td>
+[OF1.3] <br>
+OFPBRC_BAD_VERSION <br>
+OFPBRC_BAD_TYPE <br>
+OFPBRC_BAD_MULTIPART <br>
+OFPBRC_BAD_EXPERIMENTER <br>
+OFPBRC_BAD_EXT_TYPE <br>
+OFPBRC_EPERM <br>
+OFPBRC_BAD_LEN <br>
+OFPBRC_BUFFER_EMPTY <br>
+OFPBRC_BUFFER_UNKNOWN <br>
+OFPBRC_BAD_TABLE_ID <br>
+OFPBRC_IS_SLAVE <br>
+OFPBRC_BAD_PORT <br>
+OFPBRC_BAD_PACKET <br>
+OFPBRC_MULTIPART_BUFFER_OVERFLOW
+</td>
+</tr>
+
+<tr>
+<td rowspan=2>OFPET_BAD_ACTION</td>
+<td>
+[OF1.0] <br>
 OFPBAC_BAD_TYPE <br>
 OFPBAC_BAD_LEN <br>
-OFPBAC_BAD_VENDOR [OF1.0] <br>
-OFPBAC_BAD_VENDOR_TYPE [OF1.0] <br>
-OFPBAC_BAD_EXPERIMENTER [OF1.2 OF1.3] <br>
-OFPBAC_BAD_EXP_TYPE [OF1.2 OF1.3] <br>
+OFPBAC_BAD_VENDOR <br>
+OFPBAC_BAD_VENDOR_TYPE <br>
 OFPBAC_BAD_OUT_PORT <br>
 OFPBAC_BAD_ARGUMENT <br>
 OFPBAC_EPERM <br>
 OFPBAC_TOO_MANY <br>
 OFPBAC_BAD_QUEUE <br>
-OFPBAC_BAD_OUT_GROUP [OF1.2 OF1.3] <br>
-OFPBAC_MATCH_INCONSISTENT [OF1.2 OF1.3] <br>
-OFPBAC_UNSUPPORTED_ORDER [OF1.2 OF1.3] <br>
-OFPBAC_BAD_TAG [OF1.2 OF1.3] <br>
-OFPBAC_BAD_SET_TYPE [OF1.2 OF1.3] <br>
-OFPBAC_BAD_SET_LEN [OF1.2 OF1.3] <br>
-OFPBAC_BAD_SET_ARGUMENT [OF1.2 OF1.3] <br>
 </td>
 </tr>
 <tr>
-<td>OFPET_BAD_INSTRUCTION [OF1.2 OF1.3]</td>
+<td>
+[OF1.2, OF1.3] <br>
+OFPBAC_BAD_TYPE <br>
+OFPBAC_BAD_LEN <br>
+OFPBAC_BAD_EXPERIMENTER <br>
+OFPBAC_BAD_EXP_TYPE <br>
+OFPBAC_BAD_OUT_PORT <br>
+OFPBAC_BAD_ARGUMENT <br>
+OFPBAC_EPERM <br>
+OFPBAC_TOO_MANY <br>
+OFPBAC_BAD_QUEUE <br>
+OFPBAC_BAD_OUT_GROUP <br>
+OFPBAC_MATCH_INCONSISTENT <br>
+OFPBAC_UNSUPPORTED_ORDER <br>
+OFPBAC_BAD_TAG <br>
+OFPBAC_BAD_SET_TYPE <br>
+OFPBAC_BAD_SET_LEN <br>
+OFPBAC_BAD_SET_ARGUMENT
+</td>
+</tr>
+
+<tr>
+<td>OFPET_BAD_INSTRUCTION [OF1.2, OF1.3]</td>
 <td>
 OFPBIC_UNKNOWN_INST <br>
 OFPBIC_UNSUP_INST <br>
@@ -280,8 +327,9 @@ OFPBIC_BAD_LEN <br>
 OFPBIC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_BAD_MATCH [OF1.2 OF1.3]</td>
+<td>OFPET_BAD_MATCH [OF1.2, OF1.3]</td>
 <td>
 OFPBMC_BAD_TYPE <br>
 OFPBMC_BAD_LEN <br>
@@ -297,24 +345,35 @@ OFPBMC_DUP_FIELD <br>
 OFPBMC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_FLOW_MOD_FAILED</td>
+<td rowspan=2>OFPET_FLOW_MOD_FAILED</td>
 <td>
-OFPFMFC_UNKNOWN [OF1.2 OF1.3] <br>
-OFPFMFC_ALL_TABLES_FULL [OF1.0] <br>
-OFPFMFC_TABLE_FULL [OF1.2 OF1.3] <br>
-OFPFMFC_BAD_TABLE_ID [OF1.2 OF1.3] <br>
+[OF1.0] <br>
+OFPFMFC_ALL_TABLES_FULL <br>
 OFPFMFC_OVERLAP <br>
 OFPFMFC_EPERM <br>
-OFPFMFC_BAD_EMERG_TIMEOUT [OF1.0] <br>
-OFPFMFC_BAD_TIMEOUT [OF1.2 OF1.3] <br>
+OFPFMFC_BAD_EMERG_TIMEOUT <br>
 OFPFMFC_BAD_COMMAND <br>
-OFPFMFC_UNSUPPORTED [OF1.0] <br>
-OFPFMFC_BAD_FLAGS [OF1.2 OF1.3]
+OFPFMFC_UNSUPPORTED
 </td>
 </tr>
 <tr>
-<td>OFPET_GROUP_MOD_FAILED [OF1.2 OF1.3]</td>
+<td>
+[OF1.2, OF1.3] <br>
+OFPFMFC_UNKNOWN <br>
+OFPFMFC_TABLE_FULL <br>
+OFPFMFC_BAD_TABLE_ID <br>
+OFPFMFC_OVERLAP <br>
+OFPFMFC_EPERM <br>
+OFPFMFC_BAD_TIMEOUT <br>
+OFPFMFC_BAD_COMMAND <br>
+OFPFMFC_BAD_FLAGS
+</td>
+</tr>
+
+<tr>
+<td>OFPET_GROUP_MOD_FAILED [OF1.2, OF1.3]</td>
 <td>
 OFPGMFC_GROUP_EXISTS <br>
 OFPGMFC_INVALID_GROUP <br>
@@ -333,24 +392,35 @@ OFPGMFC_BAD_WATCH <br>
 OFPGMFC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_PORT_MOD_FAILED</td>
+<td rowspan=2>OFPET_PORT_MOD_FAILED</td>
 <td>
+[OF1.0] <br>
 OFPPMFC_BAD_PORT <br>
 OFPPMFC_BAD_HW_ADDR <br>
-OFPPMFC_BAD_CONFIG [OF1.2 OF1.3] <br>
-OFPPMFC_BAD_ADVERTISE [OF1.2 OF1.3] <br>
-OFPPMFC_EPERM [OF1.2 OF1.3]
 </td>
 </tr>
 <tr>
-<td>OFPET_TABLE_MOD_FAILED [OF1.2 OF1.3]</td>
+<td>
+[OF1.2, OF1.3] <br>
+OFPPMFC_BAD_PORT <br>
+OFPPMFC_BAD_HW_ADDR <br>
+OFPPMFC_BAD_CONFIG <br>
+OFPPMFC_BAD_ADVERTISE <br>
+OFPPMFC_EPERM
+</td>
+</tr>
+
+<tr>
+<td>OFPET_TABLE_MOD_FAILED [OF1.2, OF1.3]</td>
 <td>
 OFPTMFC_BAD_TABLE <br>
 OFPTMFC_BAD_CONFIG <br>
 OFPTMFC_EPERM
 </td>
 </tr>
+
 <tr>
 <td>OFPET_QUEUE_OP_FAILED</td>
 <td>
@@ -359,22 +429,25 @@ OFPQOFC_BAD_QUEUE <br>
 OFPQOFC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_SWITCH_CONFIG_FAILED [OF1.2 OF1.3]</td>
+<td>OFPET_SWITCH_CONFIG_FAILED [OF1.2, OF1.3]</td>
 <td>
 OFPSCFC_BAD_FLAGS <br>
 OFPSCFC_BAD_LEN <br>
 OFPQCFC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_ROLE_REQUEST_FAILED [OF1.2 OF1.3]</td>
+<td>OFPET_ROLE_REQUEST_FAILED [OF1.2, OF1.3]</td>
 <td>
 OFPRRFC_STALE <br>
 OFPRRFC_UNSUP <br>
 OFPRRFC_BAD_ROLE
 </td>
 </tr>
+
 <tr>
 <td>OFPET_METER_MOD_FAILED [OF1.3]</td>
 <td>
@@ -392,6 +465,7 @@ OFPMMFC_OUT_OF_METERS <br>
 OFPMMFC_OUT_OF_BANDS
 </td>
 </tr>
+
 <tr>
 <td>OFPET_TABLE_FEATURES_FAILED [OF1.3]</td>
 <td>
@@ -403,8 +477,9 @@ OFPTFFC_BAD_ARGUMENT <br>
 OFPTFFC_EPERM
 </td>
 </tr>
+
 <tr>
-<td>OFPET_EXPERIMENTER [OF1.2 OF1.3]</td>
+<td>OFPET_EXPERIMENTER [OF1.2, OF1.3]</td>
 <td>N/A</td>
 </tr>
 </table>
@@ -430,7 +505,7 @@ These messages are sent from the switch, and Ryu application can handle
 these as an event.
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPSwitchFeatures
+### OFPSwitchFeatures
 
 A features reply that specifies the capabilities supported by the switch.
 
@@ -438,22 +513,29 @@ A features reply that specifies the capabilities supported by the switch.
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath_id</td>
 <td>Datapath unique ID (64bit integer)</td>
 </tr>
+
 <tr>
 <td>n_buffers</td>
 <td>Max packets buffered at once</td>
 </tr>
+
 <tr>
 <td>n_tables</td>
 <td>Number of tables supported by datapath</td>
 </tr>
+
 <tr>
-<td>capabilities</td>
+<td rowspan=3>capabilities</td>
+<td>Bitmap of supported features</td>
+</tr>
+<tr>
 <td>
-Bitmap of supported features. <br>
+[OF1.0] <br>
 OFPC_FLOW_STATS <br>
 OFPC_TABLE_STATS <br>
 OFPC_PORT_STATS <br>
@@ -465,7 +547,21 @@ OFPC_ARP_MATCH_IP
 </td>
 </tr>
 <tr>
-<td>actions</td>
+<td>
+[OF1.2, OF1.3] <br>
+Bitmap of supported features. <br>
+OFPC_FLOW_STATS <br>
+OFPC_TABLE_STATS <br>
+OFPC_PORT_STATS <br>
+OFPC_GROUP_STATS <br>
+OFPC_IP_REASM <br>
+OFPC_QUEUE_STATS <br>
+OFPC_PORT_BLOCKED
+</td>
+</tr>
+
+<tr>
+<td>actions [OF1.0]</td>
 <td>
 Bitmap of supported actions uses the following values as the number of bits
 to shift left. <br>
@@ -483,15 +579,20 @@ OFPAT_SET_TP_DST <br>
 OFPAT_ENQUEUE
 </td>
 </tr>
+
 <tr>
-<td>ports</td>
-<td>An array of <code>OFPPhyPort</code> to describe all the physical ports</td>
+<td>reserved [OF1.2, OF1.3]</td>
+<td></td>
+
+<tr>
+<td>ports [OF1.0, OF1.2]</td>
+<td>An array of <code>OFPPhyPort</code>[OF1.0], <code>OFPPort</code>[OF1.2] to describe all the physical ports</td>
 </tr>
 </table>
 
-For more details, see section of 5.3.1 of the OpenFlow spec.
+For more details, see section of 5.3.1 (OF1.0), A.3.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
     def switch_features_handler(self, ev):
