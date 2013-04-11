@@ -1139,7 +1139,9 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsReply
+### OFPPortStatsReply
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Physical port statistics.  
 
@@ -1153,9 +1155,9 @@ Physical port statistics.
 </tr>
 </table>
 
-For more details, see section of 5.3.5 of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.5 (OF1.2), A.3.5.6 (OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0, OF1.2]:
 ```python
     @set_ev_cls(ofp_event.EventOFPPortStatsReply, MAIN_DISPATCHER)
     def port_stats_reply_handler(self, ev):
