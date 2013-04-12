@@ -1428,7 +1428,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPGetConfigRequest
+### OFPGetConfigRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller sends this message to query configuration parameters in
 the switch.
