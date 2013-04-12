@@ -1936,7 +1936,9 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPBarrierRequest
+### OFPBarrierRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller sends this message to request a berrier reply.
 
@@ -1966,7 +1968,10 @@ Example:
         datapath.send_msg(req)
 ```
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPQueueGetConfigRequest
+
+### OFPQueueGetConfigRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller uses this message to query the switch for configured queues
 on a port.
