@@ -2215,17 +2215,17 @@ Zero or <code>OFPMPF_REQ_MORE</code>
 </tr>
 
 <tr>
-<td>out_group</td>
+<td>[OF1.2, OF1.3] <br> out_group</td>
 <td>Require matching entries to include this as an output group</td>
 </tr>
 
 <tr>
-<td>cookie</td>
+<td>[OF1.2, OF1.3] <br> cookie</td>
 <td>Require matching entries to contain this cookie value</td>
 </tr>
 
 <tr>
-<td>cookie_mask</td>
+<td>[OF1.2, OF1.3] <br> cookie_mask</td>
 <td>Mask used to restrict the cookie bits that must match</td>
 </tr>
 </table>
@@ -2247,44 +2247,106 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPAggregateStatsRequest
+### OFPAggregateStatsRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Aggregate flow statistics.
 
+[OF1.0]:
 ```python
 class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, match, table_id, out_port):
         super(OFPAggregateStatsRequest, self).__init__(
             datapath, flags, match, table_id, out_port)
 ```
+[OF1.2]:
+```python
+class OFPAggregateStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, table_id, out_port, out_group,
+                 cookie, cookie_mask, match):
+        super(OFPAggregateStatsRequest, self).__init__(
+            datapath,
+            ofproto_v1_2.OFPST_AGGREGATE)
+        self.table_id = table_id
+        self.out_port = out_port
+        self.out_group = out_group
+        self.cookie = cookie
+        self.cookie_mask = cookie_mask
+        self.match = match
+```
+[OF1.3]:
+```python
+class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
+    def __init__(self, datapath, flags, table_id, out_port, out_group,
+                 cookie, cookie_mask, match):
+        super(OFPAggregateStatsRequest, self).__init__(datapath,
+                                                       table_id,
+                                                       out_port,
+                                                       out_group,
+                                                       cookie,
+                                                       cookie_mask,
+                                                       match)
+```
 
 <table>
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
-<td>flags</td>
-<td>Must be zero</td>
+<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td>
+[OF1.0] <br>
+Must be zero
+</td>
 </tr>
+<tr>
+<td>
+[OF1.3] <be>
+Zero or <code>OFPMPF_REQ_MORE</code>
+</td>
+</tr>
+
 <tr>
 <td>match</td>
 <td>Instance of <code>OFPMatch</code></td>
 </tr>
+
 <tr>
 <td>table_id</td>
 <td>ID of table to read</td>
 </tr>
+
 <tr>
 <td>out_port</td>
 <td>Require matching entries to include this as an output port</td>
 </tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> out_group</td>
+<td>Require matching entries to include this as an output group</td>
+</tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> cookie</td>
+<td>Require matching entries to contain this cookie value</td>
+</tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> cookie_mask</td>
+<td>Mask used to restrict the cookie bits that must match</td>
+</tr>
 </table>
 
-Example:
+For more details, see section of 5.3.5 (OF1.0), A.3.5.3 (OF1.2, OF1.3) of the OpenFlow spec.
+
+Example [OF1.0]:
 ```python
     def send_aggregate_stats_request(self, datapath):
         ofp = datapath.ofproto
@@ -2299,12 +2361,30 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPortStatsRequest
+### OFPPortStatsRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 This message is used to query information about physical port.
 
+[OF1.0]:
 ```python
 class OFPPortStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags, port_no):
+        super(OFPPortStatsRequest, self).__init__(datapath, flags)
+        self.port_no = port_no
+```
+[OF1.2]:
+```python
+class OFPPortStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, port_no):
+        super(OFPPortStatsRequest, self).__init__(datapath,
+                                                  ofproto_v1_2.OFPST_PORT)
+        self.port_no = port_no
+```
+[OF1.3]:
+```python
+class OFPPortStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags, port_no):
         super(OFPPortStatsRequest, self).__init__(datapath, flags)
         self.port_no = port_no
@@ -2314,21 +2394,35 @@ class OFPPortStatsRequest(OFPStatsRequest):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
-<td>flags</td>
-<td>Must be zero</td>
+<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td>
+[OF1.0] <br>
+Must be zero
+</td>
 </tr>
+<tr>
+<td>
+[OF1.3] <be>
+Zero or <code>OFPMPF_REQ_MORE</code>
+</td>
+</tr>
+
 <tr>
 <td>port_no</td>
 <td>Port number to read</td>
 </tr>
 </table>
 
-Example:
+For more details, see section of 5.3.5 (OF1.0), A.3.5.5 (OF1.2), A.3.5.6 (OF1.3) of the OpenFlow spec.
+
+Example [OF1.0]:
 ```python
     def send_port_stats_request(self, datapath):
         ofp = datapath.ofproto
@@ -2339,12 +2433,32 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPQueueStatsRequest
+### OFPQueueStatsRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 This message is used to query queue statistics of one or more ports.
 
+[OF1.0]:
 ```python
 class OFPQueueStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags, port_no, queue_id):
+        super(OFPQueueStatsRequest, self).__init__(datapath, flags)
+        self.port_no = port_no
+        self.queue_id = queue_id
+```
+[OF1.2]:
+```python
+class OFPQueueStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, port_no, queue_id):
+        super(OFPQueueStatsRequest, self).__init__(datapath,
+                                                   ofproto_v1_2.OFPST_QUEUE)
+        self.port_no = port_no
+        self.queue_id = queue_id
+```
+[OF1.3]:
+```python
+class OFPQueueStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags, port_no, queue_id):
         super(OFPQueueStatsRequest, self).__init__(datapath, flags)
         self.port_no = port_no
@@ -2355,25 +2469,31 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
 <td>flags</td>
 <td>Must be zero</td>
 </tr>
+
 <tr>
 <td>port_no</td>
 <td>Port number to read</td>
 </tr>
+
 <tr>
 <td>queue_id</td>
 <td>ID of queue to read</td>
 </tr>
 </table>
 
-Example:
+For more details, see section of 5.3.5 (OF1.0), A.3.5.6 (OF1.2), A.3.5.8 (OF1.3) of the OpenFlow spec.
+
+Example [OF1.0]:
 ```python
     def send_queue_stats_request(self, datapath):
         ofp = datapath.ofproto
