@@ -1485,10 +1485,12 @@ class OFPSetConfig(MsgBase):
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
 <td rowspan=4>flags</td>
 <td>One of the following configuration flags</td>
 </tr>
+
 <tr>
 <td>
 [OF1.0] <br>
@@ -1952,6 +1954,7 @@ class OFPBarrierRequest(MsgBase):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
@@ -1987,10 +1990,12 @@ class OFPQueueGetConfigRequest(MsgBase):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
 <td>port</td>
 <td>Port to be queried</td>
@@ -2007,12 +2012,28 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPDescStatsRequest
+### OFPDescStatsRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Description of the OpenFlow switch.
 
+[OF1.0]:
 ```python
 class OFPDescStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags):
+        super(OFPDescStatsRequest, self).__init__(datapath, flags)
+```
+[OF1.2]:
+```python
+class OFPDescStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath):
+        super(OFPDescStatsRequest, self).__init__(datapath,
+                                                  ofproto_v1_2.OFPST_DESC)
+```
+[OF1.3]:
+```python
+class OFPDescStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags):
         super(OFPDescStatsRequest, self).__init__(datapath, flags)
 ```
@@ -2021,17 +2042,24 @@ class OFPDescStatsRequest(OFPStatsRequest):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
-<td>flags</td>
+<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
 <td>Must be zero</td>
+</tr>
+<tr>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
 </tr>
 </table>
 
-Example:
+For more details, see section of 5.3.5 (OF1.0), A.3.4.1 (OF1.2, OF1.3) of the OpenFlow spec.
+
+Example [OF1.0, OF1.3]:
 ```python
     def send_desc_stats_request(self, datapath):
         ofp_parser = datapath.ofproto_parser
