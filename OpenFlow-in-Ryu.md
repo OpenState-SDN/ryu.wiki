@@ -2057,7 +2057,7 @@ Must be zero
 </tr>
 <tr>
 <td>
-(OF1.3) <be>
+(OF1.3) <br>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2120,7 +2120,7 @@ Must be zero
 </tr>
 <tr>
 <td>
-(OF1.3) <be>
+(OF1.3) <br>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2194,7 +2194,7 @@ Must be zero
 </tr>
 <tr>
 <td>
-(OF1.3) <be>
+(OF1.3) <br>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2308,7 +2308,7 @@ Must be zero
 </tr>
 <tr>
 <td>
-(OF1.3) <be>
+(OF1.3) <br>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2409,7 +2409,7 @@ Must be zero
 </tr>
 <tr>
 <td>
-(OF1.3) <be>
+(OF1.3) <br>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
