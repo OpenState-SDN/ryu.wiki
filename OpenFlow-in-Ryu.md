@@ -1574,7 +1574,7 @@ class OFPPacketOut(MsgBase):
 </tr>
 
 <tr>
-<td rawspan=2>in_port</td>
+<td rowspan=2>in_port</td>
 <td>
 (OF1.0) <br>
 Packet's input port or <code>OFPP_NONE</code>
@@ -1693,7 +1693,7 @@ class OFPFlowMod(MsgBase):
 </tr>
 
 <tr>
-<td rawspan=2>command</td>
+<td rowspan=2>command</td>
 <td>One of the following values</td>
 </tr>
 <tr>
@@ -1739,7 +1739,7 @@ as an output group</td>
 </tr>
 
 <tr>
-<td rawspan=4>flags</td>
+<td rowspan=4>flags</td>
 <td>One of the following values</td>
 </tr>
 <tr>
@@ -1840,7 +1840,7 @@ class OFPPortMod(MsgBase):
 </tr>
 
 <tr>
-<td rawspan=3>config</td>
+<td rowspan=3>config</td>
 <td>Bitmap of configuration flags</td>
 </tr>
 <tr>
@@ -1873,7 +1873,7 @@ Bitmap of configuration flags above to be changed
 </tr>
 
 <tr>
-<td rawspan=3>advertise</td>
+<td rowspan=3>advertise</td>
 <td>Bitmap of the following flags</td>
 </tr>
 <tr>
@@ -2049,7 +2049,7 @@ class OFPDescStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
+<td rowspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
 (OF1.0) <br>
 Must be zero
@@ -2112,7 +2112,7 @@ class OFPTableStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
+<td rowspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
 (OF1.0) <br>
 Must be zero
@@ -2186,7 +2186,7 @@ class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
 </tr>
 
 <tr>
-<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
+<td rowspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
 (OF1.0) <br>
 Must be zero
@@ -2300,7 +2300,7 @@ class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
 </tr>
 
 <tr>
-<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
+<td rowspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
 (OF1.0) <br>
 Must be zero
@@ -2401,7 +2401,7 @@ class OFPPortStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
+<td rowspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
 (OF1.0) <br>
 Must be zero
