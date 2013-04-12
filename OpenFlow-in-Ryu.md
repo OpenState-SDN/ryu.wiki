@@ -1799,7 +1799,9 @@ Example [OF1.0]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPortMod
+### OFPPortMod
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller sends this message to modify the behavior of the physical port.
 
@@ -1818,23 +1820,30 @@ class OFPPortMod(MsgBase):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
 <td>port_no</td>
 <td>Port number to modify</td>
 </tr>
+
 <tr>
 <td>hw_addr</td>
 <td>The hardware address that must be the same as hw_addr of
 <code>OFPPhyPort</code> of <code>OFPSwitchFeatures</code></td>
 </tr>
+
 <tr>
-<td>config</td>
+<td rawspan=3>config</td>
+<td>Bitmap of configuration flags</td>
+</tr>
+<tr>
 <td>
-Bitmap of configuration flags. <br>
+[OF1.0] <br>
 OFPPC_PORT_DOWN <br>
 OFPPC_NO_STP <br>
 OFPPC_NO_RECV <br>
@@ -1845,15 +1854,29 @@ OFPPC_NO_PACKET_IN
 </td>
 </tr>
 <tr>
+<td>
+[OF1.2, OF1.3] <br>
+OFPPC_PORT_DOWN <br>
+OFPPC_NO_RECV <br>
+OFPPC_NO_FWD <br>
+OFPPC_NO_PACKET_IN
+</td>
+</tr>
+
+<tr>
 <td>mask</td>
 <td>
 Bitmap of configuration flags above to be changed
 </td>
 </tr>
+
 <tr>
-<td>advertise</td>
+<td rawspan=3>advertise</td>
+<td>Bitmap of the following flags</td>
+</tr>
+<tr>
 <td>
-Bitmap of the following flags. <br>
+[OF1.0] <br>
 OFPPF_10MB_HD <br>
 OFPPF_10MB_FD <br>
 OFPPF_100MB_HD <br>
@@ -1868,11 +1891,32 @@ OFPPF_PAUSE <br>
 OFPPF_PAUSE_ASYM
 </td>
 </tr>
+<tr>
+<td>
+[OF1.2, OF1.3] <br>
+OFPPF_10MB_HD <br>
+OFPPF_10MB_FD <br>
+OFPPF_100MB_HD <br>
+OFPPF_100MB_FD <br>
+OFPPF_1GB_HD <br>
+OFPPF_1GB_FD <br>
+OFPPF_10GB_FD <br>
+OFPPF_40GB_FD <br>
+OFPPF_100GB_FD <br>
+OFPPF_1TB_FD <br>
+OFPPF_OTHER <br>
+OFPPF_COPPER <br>
+OFPPF_FIBER <br>
+OFPPF_AUTONEG <br>
+OFPPF_PAUSE <br>
+OFPPF_PAUSE_ASYM
+</td>
+</tr>
 </table>
 
-For more details, see section of 5.3.3 of the OpenFlow spec.
+For more details, see section of 5.3.3 (OF1.0), A.3.4.3 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     def send_port_mod(self, datapath, port):
         ofp = datapath.ofproto
@@ -1884,8 +1928,8 @@ Example:
             mask=(ofp.OFPPC_PORT_DOWN | ofp.OFPPC_NO_STP | ofp.OFPPC_NO_RECV |
                   ofp.OFPPC_NO_RECV_STP | ofp.OFPPC_NO_FLOOD |
                   ofp.OFPPC_NO_FWD | ofp.OFPPC_NO_PACKET_IN),
-            advertise=(ofp.OFPPF_10MB_FD | ofp.OFPPF_100MB_HD |
-                       ofp.OFPPF_1GB_HD | ofp.OFPPF_COPPER |
+            advertise=(ofp.OFPPF_10MB_HD | ofp.OFPPF_100MB_FD |
+                       ofp.OFPPF_1GB_FD | ofp.OFPPF_COPPER |
                        ofp.OFPPF_AUTONEG | ofp.OFPPF_PAUSE |
                        ofp.OFPPF_PAUSE_ASYM))
         datapath.send_msg(req)
