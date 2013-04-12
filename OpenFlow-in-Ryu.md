@@ -1609,10 +1609,13 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFlowMod
+### OFPFlowMod
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller sends this message to modify the flow table.
 
+[OF1.0]
 ```python
 class OFPFlowMod(MsgBase):
     def __init__(self, datapath, match, cookie, command,
@@ -1635,26 +1638,64 @@ class OFPFlowMod(MsgBase):
         self.actions = actions
 ```
 
+[OF1.2, OF1.3]
+```python
+class OFPFlowMod(MsgBase):
+    def __init__(self, datapath, cookie, cookie_mask, table_id, command,
+                 idle_timeout, hard_timeout, priority, buffer_id, out_port,
+                 out_group, flags, match, instructions):
+        super(OFPFlowMod, self).__init__(datapath)
+        self.cookie = cookie
+        self.cookie_mask = cookie_mask
+        self.table_id = table_id
+        self.command = command
+        self.idle_timeout = idle_timeout
+        self.hard_timeout = hard_timeout
+        self.priority = priority
+        self.buffer_id = buffer_id
+        self.out_port = out_port
+        self.out_group = out_group
+        self.flags = flags
+        self.match = match
+        self.instructions = instructions
+```
+
 <table>
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
 <td>match</td>
 <td>Instance of <code>OFPMatch</code></td>
 </tr>
+
 <tr>
 <td>cookie</td>
 <td>Opaque controller-issued identifier</td>
 </tr>
+
 <tr>
-<td>command</td>
+<td>[OF1.2, OF1.3] <br> cookie_mask</td>
+<td>Mask used to restrict the cookie bits that must match when the command is OFPFC_MODIFY* or OFPFC_DELETE*</td>
+</tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> table_id</td>
+<td>ID of the table to put the flow in</td>
+</tr>
+
+<tr>
+<td rawspan=2>command</td>
+<td>One of the following values</td>
+</tr>
+<tr>
 <td>
-One of the following values. <br>
 OFPFC_ADD <br>
 OFPFC_MODIFY <br>
 OFPFC_MODIFY_STRICT <br>
@@ -1662,46 +1703,86 @@ OFPFC_DELETE <br>
 OFPFC_DELETE_STRICT
 </td>
 </tr>
+
 <tr>
 <td>idle_timeout</td>
 <td>Idle time before discarding (seconds)</td>
 </tr>
+
 <tr>
 <td>hard_timeout</td>
 <td>Max time before discarding (seconds)</td>
 </tr>
+
 <tr>
 <td>priority</td>
 <td>Priority level of flow entry</td>
 </tr>
+
 <tr>
 <td>buffer_id</td>
 <td>Buffered packet to apply to (or 0xffffffff)</td>
 </tr>
+
 <tr>
 <td>out_port</td>
 <td>For OFPFC_DELETE* commands, require matching entries to include this
 as an output port</td>
 </tr>
+
 <tr>
-<td>flags</td>
+<td>out_group</td>
+<td>For OFPFC_DELETE* commands, require matching entries to include this
+as an output group</td>
+</tr>
+
+<tr>
+<td rawspan=4>flags</td>
+<td>One of the following values</td>
+</tr>
+<tr>
 <td>
-One of the following values. <br>
+[OF1.0] <br>
 OFPFF_SEND_FLOW_REM <br>
 OFPFF_CHECK_OVERLAP <br>
 OFPFF_EMERG
 </td>
 </tr>
 <tr>
-<td>actions</td>
+<td>
+[OF1.2] <br>
+OFPFF_SEND_FLOW_REM <br>
+OFPFF_CHECK_OVERLAP <br>
+OFPFF_RESET_COUNTS
+</td>
+</tr>
+<tr>
+<td>
+[OF1.3] <br>
+OFPFF_SEND_FLOW_REM <br>
+OFPFF_CHECK_OVERLAP <br>
+OFPFF_RESET_COUNTS <br>
+OFPFF_NO_PKT_COUNTS <br>
+OFPFF_NO_BYT_COUNTS
+</td>
+</tr>
+
+<tr>
+<td>[OF1.0] <br> actions</td>
 <td>An array of OpenFlow action class which is a subclass of
 <code>OFPAction</code></td>
 </tr>
+
+<tr>
+<td>[OF1.2, OF1.3] <br> instructions</td>
+<td>An array of <code>OFPInstruction*</code></td>
+</tr>
+
 </table>
 
-For more details, see section of 5.3.3 of the OpenFlow spec.
+For more details, see section of 5.3.3 (OF1.0), A.3.4.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example:
+Example [OF1.0]:
 ```python
     def send_flow_mod(self, datapath):
         ofp = datapath.ofproto
