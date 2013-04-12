@@ -2050,14 +2050,20 @@ class OFPDescStatsRequest(OFPMultipartRequest):
 
 <tr>
 <td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
-<td>Must be zero</td>
+<td>
+[OF1.0] <br>
+Must be zero
+</td>
 </tr>
 <tr>
-<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+<td>
+[OF1.3] <be>
+Zero or <code>OFPMPF_REQ_MORE</code>
+</td>
 </tr>
 </table>
 
-For more details, see section of 5.3.5 (OF1.0), A.3.4.1 (OF1.2, OF1.3) of the OpenFlow spec.
+For more details, see section of 5.3.5 (OF1.0), A.3.5.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
 Example [OF1.0, OF1.3]:
 ```python
@@ -2069,12 +2075,28 @@ Example [OF1.0, OF1.3]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPTableStatsRequest
+### OFPTableStatsRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Flow table statistics.
 
+[OF1.0]:
 ```python
 class OFPTableStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, flags):
+        super(OFPTableStatsRequest, self).__init__(datapath, flags)
+```
+[OF1.2]:
+```python
+class OFPTableStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath):
+        super(OFPTableStatsRequest, self).__init__(datapath,
+                                                   ofproto_v1_2.OFPST_TABLE)
+```
+[OF1.3]:
+```python
+class OFPTableStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags):
         super(OFPTableStatsRequest, self).__init__(datapath, flags)
 ```
@@ -2083,17 +2105,30 @@ class OFPTableStatsRequest(OFPStatsRequest):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
-<td>flags</td>
-<td>Must be zero</td>
+<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td>
+[OF1.0] <br>
+Must be zero
+</td>
+</tr>
+<tr>
+<td>
+[OF1.3] <be>
+Zero or <code>OFPMPF_REQ_MORE</code>
+</td>
 </tr>
 </table>
 
-Example:
+For more details, see section of 5.3.5 (OF1.0), A.3.5.1 (OF1.2, OF1.3) of the OpenFlow spec.
+
+Example [OF1.0, OF1.3]:
 ```python
     def send_table_stats_request(self, datapath):
         ofp_parser = datapath.ofproto_parser
