@@ -1461,7 +1461,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPSetConfig
+### OFPSetConfig
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller sends this message to set configuration parameters in
 the switch.
@@ -1478,14 +1480,18 @@ class OFPSetConfig(MsgBase):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
 <tr>
-<td>flags</td>
+<td rowspan=4>flags</td>
+<td>One of the following configuration flags</td>
+</tr>
+<tr>
 <td>
-One of the following configuration flags. <br>
+[OF1.0] <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -1494,12 +1500,32 @@ OFPC_FRAG_MASK
 </td>
 </tr>
 <tr>
+<td>
+[OF1.2] <br>
+OFPC_FRAG_NORMAL <br>
+OFPC_FRAG_DROP <br>
+OFPC_FRAG_REASM <br>
+OFPC_FRAG_MASK <br>
+OFPC_INVALID_TTL_TO_CONTROLLER
+</td>
+</tr>
+<tr>
+<td>
+[OF1.3] <br>
+OFPC_FRAG_NORMAL <br>
+OFPC_FRAG_DROP <br>
+OFPC_FRAG_REASM <br>
+OFPC_FRAG_MASK
+</td>
+</tr>
+
+<tr>
 <td>miss_send_len</td>
 <td>Max bytes of new flow that datapath should send to the controller</td>
 </tr>
 </table>
 
-For more details, see section of 5.3.2 of the OpenFlow spec.
+For more details, see section of 5.3.2 (OF1.0), A.3.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
 Example:
 ```python
