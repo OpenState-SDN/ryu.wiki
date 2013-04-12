@@ -1538,7 +1538,9 @@ Example:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPPacketOut
+### OFPPacketOut
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller uses this message to send a packet out through the switch.
 
@@ -1558,22 +1560,36 @@ class OFPPacketOut(MsgBase):
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
 <td>buffer_id</td>
 <td>ID assigned by datapath (0xffffffff if none)</td>
 </tr>
+
 <tr>
-<td>in_port</td>
-<td>Packet's input port (<code>OFPP_NONE</code> if none)</td>
+<td rawspan=2>in_port</td>
+<td>
+[OF1.0] <br>
+Packet's input port or <code>OFPP_NONE</code>
+</td>
 </tr>
+<tr>
+<td>
+[OF1.2, OF1.3]
+Packet's input port or <code>OFPP_CONTROLLER</code>
+</td>
+</tr>
+
 <tr>
 <td>actions</td>
 <td>An array of OpenFlow action class which is a subclass of <code>OFPAction</code></td>
 </tr>
+
 <tr>
 <td>data</td>
 <td>Packet data</td>
