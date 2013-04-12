@@ -1395,7 +1395,9 @@ For more details, see section of A.3.5.7 of the OpenFlow spec.
 Ryu application can send these messages to the switch.
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFeaturesRequest
+### OFPFeaturesRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 The controller sends this message to the switch upon session establishment.  
 OFPFeatureRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
