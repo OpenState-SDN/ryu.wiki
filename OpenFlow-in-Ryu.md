@@ -110,7 +110,7 @@ Ryu application can handle them as an event, and also send them to the switch.
 
 ### OFPHello
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 This message is exchanged between the switch and controller upon connection
 startup.  
@@ -128,7 +128,7 @@ Example:
 
 ### OFPEchoRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 This message is sent to request an echo reply.  
 OFPEchoRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
@@ -157,7 +157,7 @@ Example:
 
 ### OFPEchoReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 When an echo request is received, you must return an echo reply.
 
@@ -185,7 +185,7 @@ Example:
 
 ### OFPExperimenter
 
-**[OF1.2, OF1.3]**
+**(OF1.2, OF1.3)**
 
 This is an experimenter extension message.
 
@@ -206,7 +206,7 @@ This is an experimenter extension message.
 
 ### OFPErrorMsg
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The switch notifies controller of problems by this message.
 
@@ -247,7 +247,7 @@ OFPHFC_EPERM
 <tr>
 <td rowspan=3>OFPET_BAD_REQUEST</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPBRC_BAD_VERSION <br>
 OFPBRC_BAD_TYPE <br>
 OFPBRC_BAD_STAT <br>
@@ -261,7 +261,7 @@ OFPBRC_BUFFER_UNKNOWN <br>
 </tr>
 <tr>
 <td>
-[OF1.2] <br>
+(OF1.2) <br>
 OFPBRC_BAD_VERSION <br>
 OFPBRC_BAD_TYPE <br>
 OFPBRC_BAD_STAT <br>
@@ -279,7 +279,7 @@ OFPBRC_BAD_PACKET
 </tr>
 <tr>
 <td>
-[OF1.3] <br>
+(OF1.3) <br>
 OFPBRC_BAD_VERSION <br>
 OFPBRC_BAD_TYPE <br>
 OFPBRC_BAD_MULTIPART <br>
@@ -300,7 +300,7 @@ OFPBRC_MULTIPART_BUFFER_OVERFLOW
 <tr>
 <td rowspan=2>OFPET_BAD_ACTION</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPBAC_BAD_TYPE <br>
 OFPBAC_BAD_LEN <br>
 OFPBAC_BAD_VENDOR <br>
@@ -314,7 +314,7 @@ OFPBAC_BAD_QUEUE <br>
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPBAC_BAD_TYPE <br>
 OFPBAC_BAD_LEN <br>
 OFPBAC_BAD_EXPERIMENTER <br>
@@ -335,7 +335,7 @@ OFPBAC_BAD_SET_ARGUMENT
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_BAD_INSTRUCTION</td>
+<td>(OF1.2, OF1.3) <br> OFPET_BAD_INSTRUCTION</td>
 <td>
 OFPBIC_UNKNOWN_INST <br>
 OFPBIC_UNSUP_INST <br>
@@ -350,7 +350,7 @@ OFPBIC_EPERM
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_BAD_MATCH</td>
+<td>(OF1.2, OF1.3) <br> OFPET_BAD_MATCH</td>
 <td>
 OFPBMC_BAD_TYPE <br>
 OFPBMC_BAD_LEN <br>
@@ -370,7 +370,7 @@ OFPBMC_EPERM
 <tr>
 <td rowspan=2>OFPET_FLOW_MOD_FAILED</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPFMFC_ALL_TABLES_FULL <br>
 OFPFMFC_OVERLAP <br>
 OFPFMFC_EPERM <br>
@@ -381,7 +381,7 @@ OFPFMFC_UNSUPPORTED
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPFMFC_UNKNOWN <br>
 OFPFMFC_TABLE_FULL <br>
 OFPFMFC_BAD_TABLE_ID <br>
@@ -394,7 +394,7 @@ OFPFMFC_BAD_FLAGS
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_GROUP_MOD_FAILED</td>
+<td>(OF1.2, OF1.3) <br> OFPET_GROUP_MOD_FAILED</td>
 <td>
 OFPGMFC_GROUP_EXISTS <br>
 OFPGMFC_INVALID_GROUP <br>
@@ -417,14 +417,14 @@ OFPGMFC_EPERM
 <tr>
 <td rowspan=2>OFPET_PORT_MOD_FAILED</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPPMFC_BAD_PORT <br>
 OFPPMFC_BAD_HW_ADDR <br>
 </td>
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPPMFC_BAD_PORT <br>
 OFPPMFC_BAD_HW_ADDR <br>
 OFPPMFC_BAD_CONFIG <br>
@@ -434,7 +434,7 @@ OFPPMFC_EPERM
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_TABLE_MOD_FAILED</td>
+<td>(OF1.2, OF1.3) <br> OFPET_TABLE_MOD_FAILED</td>
 <td>
 OFPTMFC_BAD_TABLE <br>
 OFPTMFC_BAD_CONFIG <br>
@@ -452,7 +452,7 @@ OFPQOFC_EPERM
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_SWITCH_CONFIG_FAILED</td>
+<td>(OF1.2, OF1.3) <br> OFPET_SWITCH_CONFIG_FAILED</td>
 <td>
 OFPSCFC_BAD_FLAGS <br>
 OFPSCFC_BAD_LEN <br>
@@ -461,7 +461,7 @@ OFPQCFC_EPERM
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_ROLE_REQUEST_FAILED</td>
+<td>(OF1.2, OF1.3) <br> OFPET_ROLE_REQUEST_FAILED</td>
 <td>
 OFPRRFC_STALE <br>
 OFPRRFC_UNSUP <br>
@@ -470,7 +470,7 @@ OFPRRFC_BAD_ROLE
 </tr>
 
 <tr>
-<td>[OF1.3] <br> OFPET_METER_MOD_FAILED</td>
+<td>(OF1.3) <br> OFPET_METER_MOD_FAILED</td>
 <td>
 OFPMMFC_UNKNOWN <br>
 OFPMMFC_METER_EXISTS <br>
@@ -488,7 +488,7 @@ OFPMMFC_OUT_OF_BANDS
 </tr>
 
 <tr>
-<td>[OF1.3] <br> OFPET_TABLE_FEATURES_FAILED</td>
+<td>(OF1.3) <br> OFPET_TABLE_FEATURES_FAILED</td>
 <td>
 OFPTFFC_BAD_TABLE <br>
 OFPTFFC_BAD_METADATA <br>
@@ -500,7 +500,7 @@ OFPTFFC_EPERM
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> OFPET_EXPERIMENTER</td>
+<td>(OF1.2, OF1.3) <br> OFPET_EXPERIMENTER</td>
 <td>N/A</td>
 </tr>
 </table>
@@ -528,7 +528,7 @@ these as an event.
 
 ### OFPSwitchFeatures
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 A features reply that specifies the capabilities supported by the switch.
 
@@ -558,7 +558,7 @@ A features reply that specifies the capabilities supported by the switch.
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPC_FLOW_STATS <br>
 OFPC_TABLE_STATS <br>
 OFPC_PORT_STATS <br>
@@ -571,7 +571,7 @@ OFPC_ARP_MATCH_IP
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPC_FLOW_STATS <br>
 OFPC_TABLE_STATS <br>
 OFPC_PORT_STATS <br>
@@ -583,7 +583,7 @@ OFPC_PORT_BLOCKED
 </tr>
 
 <tr>
-<td rowspan=2>[OF1.0] <br> actions</td>
+<td rowspan=2>(OF1.0) <br> actions</td>
 <td>
 Bitmap of supported actions uses the following values as the number of bits
 to shift left
@@ -607,18 +607,18 @@ OFPAT_ENQUEUE
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> reserved</td>
+<td>(OF1.2, OF1.3) <br> reserved</td>
 <td>N/A</td>
 
 <tr>
-<td>[OF1.0, OF1.2] <br> ports</td>
-<td>An array of <code>OFPPhyPort</code>[OF1.0], <code>OFPPort</code>[OF1.2] to describe all the physical ports</td>
+<td>(OF1.0, OF1.2) <br> ports</td>
+<td>An array of <code>OFPPhyPort</code>(OF1.0), <code>OFPPort</code>(OF1.2) to describe all the physical ports</td>
 </tr>
 </table>
 
 For more details, see section of 5.3.1 (OF1.0), A.3.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
     def switch_features_handler(self, ev):
@@ -640,7 +640,7 @@ Example [OF1.0]:
 
 ### OFPPortStatus
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The switch notifies controller of change of physical ports.
 
@@ -692,7 +692,7 @@ Example:
 
 ### OFPPacketIn
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The switch sends the packet that received to the controller by this message.
 
@@ -712,7 +712,7 @@ The switch sends the packet that received to the controller by this message.
 </tr>
 
 <tr>
-<td>[OF1.0] <br> in_port</td>
+<td>(OF1.0) <br> in_port</td>
 <td>Port on which frame was received</td>
 </tr>
 
@@ -722,14 +722,14 @@ The switch sends the packet that received to the controller by this message.
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPR_NO_MATCH <br>
 OFPR_ACTION
 </td>
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPR_NO_MATCH <br>
 OFPR_ACTION <br>
 OFPR_INVALID_TTL
@@ -737,12 +737,12 @@ OFPR_INVALID_TTL
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> table_id</td>
+<td>(OF1.2, OF1.3) <br> table_id</td>
 <td>ID of the table that was looked up</td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> match</td>
+<td>(OF1.2, OF1.3) <br> match</td>
 <td>Instance of <code>OFPMatch</code></td>
 </tr>
 
@@ -754,7 +754,7 @@ OFPR_INVALID_TTL
 
 For more details, see section of 5.4.1 (OF1.0), A.4.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def packet_in_handler(self, ev):
@@ -778,7 +778,7 @@ Example [OF1.0]:
 
 ### OFPGetConfigReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The switch responds to a configuration request with this message.
 
@@ -793,7 +793,7 @@ The switch responds to a configuration request with this message.
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -803,7 +803,7 @@ OFPC_FRAG_MASK
 </tr>
 <tr>
 <td>
-[OF1.2] <br>
+(OF1.2) <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -813,7 +813,7 @@ OFPC_INVALID_TTL_TO_CONTROLLER
 </tr>
 <tr>
 <td>
-[OF1.3] <br>
+(OF1.3) <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -829,7 +829,7 @@ OFPC_FRAG_MASK
 
 For more details, see section of 5.3.2 (OF1.0), A.3.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     @set_ev_cls(ofp_event.EventOFPGetConfigReply, MAIN_DISPATCHER)
     def get_config_reply_handler(self, ev):
@@ -856,7 +856,7 @@ Example [OF1.0]:
 
 ### OFPBarrierReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The switch responds to a barrier request with this message with the xid of
 the request, when a processing of all previously received messages was
@@ -873,7 +873,7 @@ Example:
 
 ### OFPFlowRemoved
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 When flows time out, the switch notifies controller with this message.
 
@@ -898,7 +898,7 @@ When flows time out, the switch notifies controller with this message.
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPRR_IDLE_TIMEOUT <br>
 OFPRR_HARD_TIMEOUT <br>
 OFPRR_DELETE
@@ -906,7 +906,7 @@ OFPRR_DELETE
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPRR_IDLE_TIMEOUT <br>
 OFPRR_HARD_TIMEOUT <br>
 OFPRR_DELETE <br>
@@ -915,7 +915,7 @@ OFPRR_GROUP_DELETE <br>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> table_id</td>
+<td>(OF1.2, OF1.3) <br> table_id</td>
 <td>ID of the table</td>
 </tr>
 
@@ -935,7 +935,7 @@ OFPRR_GROUP_DELETE <br>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> hard_timeout</td>
+<td>(OF1.2, OF1.3) <br> hard_timeout</td>
 <td>Hard timeout from original flow mod</td>
 </tr>
 
@@ -958,7 +958,7 @@ OFPRR_GROUP_DELETE <br>
 
 For more details, see section of 5.4.2 (OF1.0), A.4.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     @set_ev_cls(ofp_event.EventOFPFlowRemoved, MAIN_DISPATCHER)
     def flow_removed_handler(self, ev):
@@ -986,7 +986,7 @@ Example [OF1.0]:
 
 ### OFPQueueGetConfigReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The switch responds to a queue configuration request with this message.
 
@@ -1019,7 +1019,7 @@ Example:
 
 ### OFPDescStatsReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Description of the OpenFlow switch.  
 
@@ -1052,7 +1052,7 @@ Example:
 
 ### OFPFlowStatsReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Individual flow statistics.  
 
@@ -1068,7 +1068,7 @@ Individual flow statistics.
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     @set_ev_cls(ofp_event.EventOFPFlowStatsReply, MAIN_DISPATCHER)
     def flow_stats_reply_handler(self, ev):
@@ -1093,7 +1093,7 @@ Example [OF1.0]:
 
 ### OFPAggregateStatsReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Aggregate flow statistics.  
 
@@ -1126,7 +1126,7 @@ Example:
 
 ### OFPTableStatsReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Flow table statistics.  
 
@@ -1142,7 +1142,7 @@ Flow table statistics.
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.4 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     @set_ev_cls(ofp_event.EventOFPTableStatsReply, MAIN_DISPATCHER)
     def table_stats_reply_handler(self, ev):
@@ -1162,7 +1162,7 @@ Example [OF1.0]:
 
 ### OFPPortStatsReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Physical port statistics.  
 
@@ -1178,7 +1178,7 @@ Physical port statistics.
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.5 (OF1.2), A.3.5.6 (OF1.3) of the OpenFlow spec.
 
-Example [OF1.0, OF1.2]:
+Example (OF1.0, OF1.2):
 ```python
     @set_ev_cls(ofp_event.EventOFPPortStatsReply, MAIN_DISPATCHER)
     def port_stats_reply_handler(self, ev):
@@ -1204,7 +1204,7 @@ Example [OF1.0, OF1.2]:
 
 ### OFPQueueStatsReply
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Queue statistics for a port.  
 
@@ -1220,7 +1220,7 @@ Queue statistics for a port.
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.6 (OF1.2), A.3.5.8 (OF1.3) of the OpenFlow spec.
 
-Example [OF1.0, OF1.2]:
+Example (OF1.0, OF1.2):
 ```python
     @set_ev_cls(ofp_event.EventOFPQueueStatsReply, MAIN_DISPATCHER)
     def queue_stats_reply_handler(self, ev):
@@ -1239,7 +1239,7 @@ Example [OF1.0, OF1.2]:
 
 ### OFPGroupStatsReply
 
-**[OF1.2, OF1.3]**
+**(OF1.2, OF1.3)**
 
 Group counter statistics.
 
@@ -1258,7 +1258,7 @@ For more details, see section of A.3.5.7 (OF1.2), A.3.5.9 (OF1.3) of the OpenFlo
 
 ### OFPGroupDescStatsReply
 
-**[OF1.2, OF1.3]**
+**(OF1.2, OF1.3)**
 
 Group counter statistics.
 
@@ -1277,7 +1277,7 @@ For more details, see section of A.3.5.8 (OF1.2), A.3.5.10 (OF1.3) of the OpenFl
 
 ### OFPGroupFeaturesStatsReply
 
-**[OF1.2, OF1.3]**
+**(OF1.2, OF1.3)**
 
 Group features.
 
@@ -1296,7 +1296,7 @@ For more details, see section of A.3.5.9 (OF1.2), A.3.5.11 (OF1.3) of the OpenFl
 
 ### OFPMeterStatsReply
 
-**[OF1.3]**
+**(OF1.3)**
 
 Meter statistics.
 
@@ -1315,7 +1315,7 @@ For more details, see section of A.3.5.12 of the OpenFlow spec.
 
 ### OFPMeterConfigStatsReply
 
-**[OF1.3]**
+**(OF1.3)**
 
 Meter configuration.
 
@@ -1334,7 +1334,7 @@ For more details, see section of A.3.5.13 of the OpenFlow spec.
 
 ### OFPMeterFeaturesStatsReply
 
-**[OF1.3]**
+**(OF1.3)**
 
 Meter features.
 
@@ -1353,7 +1353,7 @@ For more details, see section of A.3.5.14 of the OpenFlow spec.
 
 ### OFPTableFeaturesStatsReply
 
-**[OF1.3]**
+**(OF1.3)**
 
 Table features.
 
@@ -1372,7 +1372,7 @@ For more details, see section of A.3.5.5 of the OpenFlow spec.
 
 ### OFPPortDescStatsReply
 
-**[OF1.3]**
+**(OF1.3)**
 
 Port description.
 
@@ -1397,7 +1397,7 @@ Ryu application can send these messages to the switch.
 
 ### OFPFeaturesRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller sends this message to the switch upon session establishment.  
 OFPFeatureRequest message is handled by Ryu framework, so Ryu application does not need to process it typically.
@@ -1430,7 +1430,7 @@ Example:
 
 ### OFPGetConfigRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller sends this message to query configuration parameters in
 the switch.
@@ -1463,7 +1463,7 @@ Example:
 
 ### OFPSetConfig
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller sends this message to set configuration parameters in
 the switch.
@@ -1493,7 +1493,7 @@ class OFPSetConfig(MsgBase):
 
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -1503,7 +1503,7 @@ OFPC_FRAG_MASK
 </tr>
 <tr>
 <td>
-[OF1.2] <br>
+(OF1.2) <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -1513,7 +1513,7 @@ OFPC_INVALID_TTL_TO_CONTROLLER
 </tr>
 <tr>
 <td>
-[OF1.3] <br>
+(OF1.3) <br>
 OFPC_FRAG_NORMAL <br>
 OFPC_FRAG_DROP <br>
 OFPC_FRAG_REASM <br>
@@ -1542,7 +1542,7 @@ Example:
 
 ### OFPPacketOut
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller uses this message to send a packet out through the switch.
 
@@ -1576,13 +1576,13 @@ class OFPPacketOut(MsgBase):
 <tr>
 <td rawspan=2>in_port</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 Packet's input port or <code>OFPP_NONE</code>
 </td>
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3]
+(OF1.2, OF1.3)
 Packet's input port or <code>OFPP_CONTROLLER</code>
 </td>
 </tr>
@@ -1613,11 +1613,11 @@ Example:
 
 ### OFPFlowMod
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller sends this message to modify the flow table.
 
-[OF1.0]
+(OF1.0)
 ```python
 class OFPFlowMod(MsgBase):
     def __init__(self, datapath, match, cookie, command,
@@ -1640,7 +1640,7 @@ class OFPFlowMod(MsgBase):
         self.actions = actions
 ```
 
-[OF1.2, OF1.3]
+(OF1.2, OF1.3)
 ```python
 class OFPFlowMod(MsgBase):
     def __init__(self, datapath, cookie, cookie_mask, table_id, command,
@@ -1683,12 +1683,12 @@ class OFPFlowMod(MsgBase):
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> cookie_mask</td>
+<td>(OF1.2, OF1.3) <br> cookie_mask</td>
 <td>Mask used to restrict the cookie bits that must match when the command is OFPFC_MODIFY* or OFPFC_DELETE*</td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> table_id</td>
+<td>(OF1.2, OF1.3) <br> table_id</td>
 <td>ID of the table to put the flow in</td>
 </tr>
 
@@ -1744,7 +1744,7 @@ as an output group</td>
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPFF_SEND_FLOW_REM <br>
 OFPFF_CHECK_OVERLAP <br>
 OFPFF_EMERG
@@ -1752,7 +1752,7 @@ OFPFF_EMERG
 </tr>
 <tr>
 <td>
-[OF1.2] <br>
+(OF1.2) <br>
 OFPFF_SEND_FLOW_REM <br>
 OFPFF_CHECK_OVERLAP <br>
 OFPFF_RESET_COUNTS
@@ -1760,7 +1760,7 @@ OFPFF_RESET_COUNTS
 </tr>
 <tr>
 <td>
-[OF1.3] <br>
+(OF1.3) <br>
 OFPFF_SEND_FLOW_REM <br>
 OFPFF_CHECK_OVERLAP <br>
 OFPFF_RESET_COUNTS <br>
@@ -1770,13 +1770,13 @@ OFPFF_NO_BYT_COUNTS
 </tr>
 
 <tr>
-<td>[OF1.0] <br> actions</td>
+<td>(OF1.0) <br> actions</td>
 <td>An array of OpenFlow action class which is a subclass of
 <code>OFPAction</code></td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> instructions</td>
+<td>(OF1.2, OF1.3) <br> instructions</td>
 <td>An array of <code>OFPInstruction*</code></td>
 </tr>
 
@@ -1784,7 +1784,7 @@ OFPFF_NO_BYT_COUNTS
 
 For more details, see section of 5.3.3 (OF1.0), A.3.4.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     def send_flow_mod(self, datapath):
         ofp = datapath.ofproto
@@ -1803,7 +1803,7 @@ Example [OF1.0]:
 
 ### OFPPortMod
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller sends this message to modify the behavior of the physical port.
 
@@ -1845,7 +1845,7 @@ class OFPPortMod(MsgBase):
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPPC_PORT_DOWN <br>
 OFPPC_NO_STP <br>
 OFPPC_NO_RECV <br>
@@ -1857,7 +1857,7 @@ OFPPC_NO_PACKET_IN
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPPC_PORT_DOWN <br>
 OFPPC_NO_RECV <br>
 OFPPC_NO_FWD <br>
@@ -1878,7 +1878,7 @@ Bitmap of configuration flags above to be changed
 </tr>
 <tr>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 OFPPF_10MB_HD <br>
 OFPPF_10MB_FD <br>
 OFPPF_100MB_HD <br>
@@ -1895,7 +1895,7 @@ OFPPF_PAUSE_ASYM
 </tr>
 <tr>
 <td>
-[OF1.2, OF1.3] <br>
+(OF1.2, OF1.3) <br>
 OFPPF_10MB_HD <br>
 OFPPF_10MB_FD <br>
 OFPPF_100MB_HD <br>
@@ -1918,7 +1918,7 @@ OFPPF_PAUSE_ASYM
 
 For more details, see section of 5.3.3 (OF1.0), A.3.4.3 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     def send_port_mod(self, datapath, port):
         ofp = datapath.ofproto
@@ -1940,7 +1940,7 @@ Example [OF1.0]:
 
 ### OFPBarrierRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller sends this message to request a berrier reply.
 
@@ -1974,7 +1974,7 @@ Example:
 
 ### OFPQueueGetConfigRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 The controller uses this message to query the switch for configured queues
 on a port.
@@ -2014,24 +2014,24 @@ Example:
 
 ### OFPDescStatsRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Description of the OpenFlow switch.
 
-[OF1.0]:
+(OF1.0):
 ```python
 class OFPDescStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, flags):
         super(OFPDescStatsRequest, self).__init__(datapath, flags)
 ```
-[OF1.2]:
+(OF1.2):
 ```python
 class OFPDescStatsRequest(OFPStatsRequest):
     def __init__(self, datapath):
         super(OFPDescStatsRequest, self).__init__(datapath,
                                                   ofproto_v1_2.OFPST_DESC)
 ```
-[OF1.3]:
+(OF1.3):
 ```python
 class OFPDescStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags):
@@ -2049,15 +2049,15 @@ class OFPDescStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 Must be zero
 </td>
 </tr>
 <tr>
 <td>
-[OF1.3] <be>
+(OF1.3) <be>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2065,7 +2065,7 @@ Zero or <code>OFPMPF_REQ_MORE</code>
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0, OF1.3]:
+Example (OF1.0, OF1.3):
 ```python
     def send_desc_stats_request(self, datapath):
         ofp_parser = datapath.ofproto_parser
@@ -2077,24 +2077,24 @@ Example [OF1.0, OF1.3]:
 
 ### OFPTableStatsRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Flow table statistics.
 
-[OF1.0]:
+(OF1.0):
 ```python
 class OFPTableStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, flags):
         super(OFPTableStatsRequest, self).__init__(datapath, flags)
 ```
-[OF1.2]:
+(OF1.2):
 ```python
 class OFPTableStatsRequest(OFPStatsRequest):
     def __init__(self, datapath):
         super(OFPTableStatsRequest, self).__init__(datapath,
                                                    ofproto_v1_2.OFPST_TABLE)
 ```
-[OF1.3]:
+(OF1.3):
 ```python
 class OFPTableStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags):
@@ -2112,15 +2112,15 @@ class OFPTableStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 Must be zero
 </td>
 </tr>
 <tr>
 <td>
-[OF1.3] <be>
+(OF1.3) <be>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2128,7 +2128,7 @@ Zero or <code>OFPMPF_REQ_MORE</code>
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.1 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0, OF1.3]:
+Example (OF1.0, OF1.3):
 ```python
     def send_table_stats_request(self, datapath):
         ofp_parser = datapath.ofproto_parser
@@ -2140,18 +2140,18 @@ Example [OF1.0, OF1.3]:
 
 ### OFPFlowStatsRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Individual flow statistics.
 
-[OF1.0]:
+(OF1.0):
 ```python
 class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, match, table_id, out_port):
         super(OFPFlowStatsRequest, self).__init__(
             datapath, flags, match, table_id, out_port)
 ```
-[OF1.2]:
+(OF1.2):
 ```python
 class OFPFlowStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, table_id, out_port, out_group,
@@ -2165,7 +2165,7 @@ class OFPFlowStatsRequest(OFPStatsRequest):
         self.cookie_mask = cookie_mask
         self.match = match
 ```
-[OF1.3]:
+(OF1.3):
 ```python
 class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, table_id, out_port, out_group,
@@ -2186,15 +2186,15 @@ class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
 </tr>
 
 <tr>
-<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 Must be zero
 </td>
 </tr>
 <tr>
 <td>
-[OF1.3] <be>
+(OF1.3) <be>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2215,24 +2215,24 @@ Zero or <code>OFPMPF_REQ_MORE</code>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> out_group</td>
+<td>(OF1.2, OF1.3) <br> out_group</td>
 <td>Require matching entries to include this as an output group</td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> cookie</td>
+<td>(OF1.2, OF1.3) <br> cookie</td>
 <td>Require matching entries to contain this cookie value</td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> cookie_mask</td>
+<td>(OF1.2, OF1.3) <br> cookie_mask</td>
 <td>Mask used to restrict the cookie bits that must match</td>
 </tr>
 </table>
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.2 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     def send_flow_stats_request(self, datapath):
         ofp = datapath.ofproto
@@ -2249,18 +2249,18 @@ Example [OF1.0]:
 
 ### OFPAggregateStatsRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 Aggregate flow statistics.
 
-[OF1.0]:
+(OF1.0):
 ```python
 class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, match, table_id, out_port):
         super(OFPAggregateStatsRequest, self).__init__(
             datapath, flags, match, table_id, out_port)
 ```
-[OF1.2]:
+(OF1.2):
 ```python
 class OFPAggregateStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, table_id, out_port, out_group,
@@ -2275,7 +2275,7 @@ class OFPAggregateStatsRequest(OFPStatsRequest):
         self.cookie_mask = cookie_mask
         self.match = match
 ```
-[OF1.3]:
+(OF1.3):
 ```python
 class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, table_id, out_port, out_group,
@@ -2300,15 +2300,15 @@ class OFPAggregateStatsRequest(OFPFlowStatsRequestBase):
 </tr>
 
 <tr>
-<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 Must be zero
 </td>
 </tr>
 <tr>
 <td>
-[OF1.3] <be>
+(OF1.3) <be>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2329,24 +2329,24 @@ Zero or <code>OFPMPF_REQ_MORE</code>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> out_group</td>
+<td>(OF1.2, OF1.3) <br> out_group</td>
 <td>Require matching entries to include this as an output group</td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> cookie</td>
+<td>(OF1.2, OF1.3) <br> cookie</td>
 <td>Require matching entries to contain this cookie value</td>
 </tr>
 
 <tr>
-<td>[OF1.2, OF1.3] <br> cookie_mask</td>
+<td>(OF1.2, OF1.3) <br> cookie_mask</td>
 <td>Mask used to restrict the cookie bits that must match</td>
 </tr>
 </table>
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.3 (OF1.2, OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     def send_aggregate_stats_request(self, datapath):
         ofp = datapath.ofproto
@@ -2363,18 +2363,18 @@ Example [OF1.0]:
 
 ### OFPPortStatsRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 This message is used to query information about physical port.
 
-[OF1.0]:
+(OF1.0):
 ```python
 class OFPPortStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, flags, port_no):
         super(OFPPortStatsRequest, self).__init__(datapath, flags)
         self.port_no = port_no
 ```
-[OF1.2]:
+(OF1.2):
 ```python
 class OFPPortStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, port_no):
@@ -2382,7 +2382,7 @@ class OFPPortStatsRequest(OFPStatsRequest):
                                                   ofproto_v1_2.OFPST_PORT)
         self.port_no = port_no
 ```
-[OF1.3]:
+(OF1.3):
 ```python
 class OFPPortStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags, port_no):
@@ -2401,15 +2401,15 @@ class OFPPortStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td rawspan=2>(OF1.0, OF1.3) <br> flags</td>
 <td>
-[OF1.0] <br>
+(OF1.0) <br>
 Must be zero
 </td>
 </tr>
 <tr>
 <td>
-[OF1.3] <be>
+(OF1.3) <be>
 Zero or <code>OFPMPF_REQ_MORE</code>
 </td>
 </tr>
@@ -2422,7 +2422,7 @@ Zero or <code>OFPMPF_REQ_MORE</code>
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.5 (OF1.2), A.3.5.6 (OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     def send_port_stats_request(self, datapath):
         ofp = datapath.ofproto
@@ -2435,11 +2435,11 @@ Example [OF1.0]:
 
 ### OFPQueueStatsRequest
 
-**[OF1.0, OF1.2, OF1.3]**
+**(OF1.0, OF1.2, OF1.3)**
 
 This message is used to query queue statistics of one or more ports.
 
-[OF1.0]:
+(OF1.0):
 ```python
 class OFPQueueStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, flags, port_no, queue_id):
@@ -2447,7 +2447,7 @@ class OFPQueueStatsRequest(OFPStatsRequest):
         self.port_no = port_no
         self.queue_id = queue_id
 ```
-[OF1.2]:
+(OF1.2):
 ```python
 class OFPQueueStatsRequest(OFPStatsRequest):
     def __init__(self, datapath, port_no, queue_id):
@@ -2456,7 +2456,7 @@ class OFPQueueStatsRequest(OFPStatsRequest):
         self.port_no = port_no
         self.queue_id = queue_id
 ```
-[OF1.3]:
+(OF1.3):
 ```python
 class OFPQueueStatsRequest(OFPMultipartRequest):
     def __init__(self, datapath, flags, port_no, queue_id):
@@ -2493,7 +2493,7 @@ class OFPQueueStatsRequest(OFPMultipartRequest):
 
 For more details, see section of 5.3.5 (OF1.0), A.3.5.6 (OF1.2), A.3.5.8 (OF1.3) of the OpenFlow spec.
 
-Example [OF1.0]:
+Example (OF1.0):
 ```python
     def send_queue_stats_request(self, datapath):
         ofp = datapath.ofproto
