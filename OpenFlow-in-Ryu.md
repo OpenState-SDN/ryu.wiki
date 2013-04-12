@@ -2138,44 +2138,101 @@ Example [OF1.0, OF1.3]:
 ```
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPFlowStatsRequest
+### OFPFlowStatsRequest
+
+**[OF1.0, OF1.2, OF1.3]**
 
 Individual flow statistics.
 
+[OF1.0]:
 ```python
 class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
     def __init__(self, datapath, flags, match, table_id, out_port):
         super(OFPFlowStatsRequest, self).__init__(
             datapath, flags, match, table_id, out_port)
 ```
+[OF1.2]:
+```python
+class OFPFlowStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, table_id, out_port, out_group,
+                 cookie, cookie_mask, match):
+        super(OFPFlowStatsRequest, self).__init__(datapath,
+                                                  ofproto_v1_2.OFPST_FLOW)
+        self.table_id = table_id
+        self.out_port = out_port
+        self.out_group = out_group
+        self.cookie = cookie
+        self.cookie_mask = cookie_mask
+        self.match = match
+```
+[OF1.3]:
+```python
+class OFPFlowStatsRequest(OFPFlowStatsRequestBase):
+    def __init__(self, datapath, flags, table_id, out_port, out_group,
+                 cookie, cookie_mask, match):
+        super(OFPFlowStatsRequest, self).__init__(datapath, flags, table_id,
+                                                  out_port, out_group,
+                                                  cookie, cookie_mask, match)
+```
 
 <table>
 <tr>
 <th>parameter</th><th>description</th>
 </tr>
+
 <tr>
 <td>datapath</td>
 <td>Instance of <code>ryu.controller.controller.Datapath</code></td>
 </tr>
+
 <tr>
-<td>flags</td>
-<td>Must be zero</td>
+<td rawspan=2>[OF1.0, OF1.3] <br> flags</td>
+<td>
+[OF1.0] <br>
+Must be zero
+</td>
 </tr>
+<tr>
+<td>
+[OF1.3] <be>
+Zero or <code>OFPMPF_REQ_MORE</code>
+</td>
+</tr>
+
 <tr>
 <td>match</td>
 <td>Instance of <code>OFPMatch</code></td>
 </tr>
+
 <tr>
 <td>table_id</td>
 <td>ID of table to read</td>
 </tr>
+
 <tr>
 <td>out_port</td>
 <td>Require matching entries to include this as an output port</td>
 </tr>
+
+<tr>
+<td>out_group</td>
+<td>Require matching entries to include this as an output group</td>
+</tr>
+
+<tr>
+<td>cookie</td>
+<td>Require matching entries to contain this cookie value</td>
+</tr>
+
+<tr>
+<td>cookie_mask</td>
+<td>Mask used to restrict the cookie bits that must match</td>
+</tr>
 </table>
 
-Example:
+For more details, see section of 5.3.5 (OF1.0), A.3.5.2 (OF1.2, OF1.3) of the OpenFlow spec.
+
+Example [OF1.0]:
 ```python
     def send_flow_stats_request(self, datapath):
         ofp = datapath.ofproto
