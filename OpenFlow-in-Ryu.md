@@ -780,7 +780,7 @@ Example (OF1.0):
 
 **(OF1.0, OF1.2, OF1.3)**
 
-The switch responds to a configuration request with this message.
+The switch responds to OFPGetConfigRequest with this message.
 
 <table>
 <tr>
@@ -854,11 +854,12 @@ Example (OF1.0):
                           flags, msg.miss_send_len)
 ```
 
+
 ### OFPBarrierReply
 
 **(OF1.0, OF1.2, OF1.3)**
 
-The switch responds to a barrier request with this message with the xid of
+The switch responds to OFPBarrierRequest with this message with the xid of
 the request, when a processing of all previously received messages was
 finished.
 
@@ -870,6 +871,68 @@ Example:
     def barrier_reply_handler(self, ev):
         self.logger.debug('OFPBarrierReply received')
 ```
+
+
+### OFPRoleReply
+
+**(OF1.2, OF1.3)**
+
+The switch responds to OFPRoleRequest with this message.
+
+This class has no special attribute.
+
+
+### OFPGetAsyncReply
+
+**(OF1.3)**
+
+The switch responds to OFPGetAsyncRequest with this message.
+
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+
+<tr>
+<td rowspan=2>packet_in_mask</td>
+<td>Bitmasks of following values</td>
+</tr>
+<tr>
+<td>
+OFPR_NO_MATCH <br>
+OFPR_ACTION <br>
+OFPR_INVALID_TTL
+</td>
+</tr>
+
+<tr>
+<td rowspan=2>port_status_mask</td>
+<td>Bitmasks of following values</td>
+</tr>
+<tr>
+<td>
+OFPPR_ADD <br>
+OFPPR_DELETE <br>
+OFPPR_MODIFY
+</td>
+</tr>
+
+<tr>
+<td rowspan=2>flow_removed_mask</td>
+<td>Bitmasks of following values</td>
+</tr>
+<tr>
+<td>
+OFPRR_IDLE_TIMEOUT <br>
+OFPRR_HARD_TIMEOUT <br>
+OFPRR_DELETE <br>
+OFPRR_GROUP_DELETE
+</td>
+</tr>
+</table>
+
+For more details, see section of A.3.10 of the OpenFlow spec.
+
 
 ### OFPFlowRemoved
 
@@ -988,7 +1051,7 @@ Example (OF1.0):
 
 **(OF1.0, OF1.2, OF1.3)**
 
-The switch responds to a queue configuration request with this message.
+The switch responds to OFPQueueGetConfigRequest with this message.
 
 <table>
 <tr>
@@ -1540,6 +1603,59 @@ Example:
 ```
 
 
+### OFPTableMod
+
+**(OF1.2, OF1.3)**
+
+The controller sends this message to configure table state in the switch.
+
+```python
+class OFPTableMod(MsgBase):
+    def __init__(self, datapath, table_id, config):
+        super(OFPTableMod, self).__init__(datapath)
+        self.table_id = table_id
+        self.config = config
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>table_id</td>
+<td>ID of the table, <code>OFPTT_ALL</code> indicates all tables</td>
+</tr>
+
+<tr>
+<td rowspan=3>config</td>
+<td>One of the following values</td>
+</tr>
+<tr>
+<td>
+(OF1.2) <br>
+OFPTC_TABLE_MISS_CONTROLLER <br>
+OFPTC_TABLE_MISS_CONTINUE <br>
+OFPTC_TABLE_MISS_DROP <br>
+OFPTC_TABLE_MISS_MASK
+</td>
+</tr>
+<tr>
+<td>
+(OF1.3) <br>
+OFPTC_DEPRECATED_MASK = 3
+</td>
+</tr>
+</table>
+
+For more details, see section of A.3.3 (OF1.2, OF1.3) of the OpenFlow spec.
+
+
 ### OFPPacketOut
 
 **(OF1.0, OF1.2, OF1.3)**
@@ -1801,6 +1917,71 @@ Example (OF1.0):
 ```
 
 
+### OFPGroupMod
+
+**(OF1.2, OF1.3)**
+
+The controller sends this message to modify the group table.
+
+```python
+class OFPGroupMod(MsgBase):
+    def __init__(self, datapath, command, type_, group_id, buckets):
+        super(OFPGroupMod, self).__init__(datapath)
+        self.command = command
+        self.type = type_
+        self.group_id = group_id
+        self.buckets = buckets
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td rowspan=2>command</td>
+<td>One of the following values</td>
+</tr>
+<tr>
+<td>
+OFPFC_ADD <br>
+OFPFC_MODIFY <br>
+OFPFC_DELETE
+</td>
+</tr>
+
+<tr>
+<td rowspan=2>type_</td>
+<td>One of the following values</td>
+</tr>
+<tr>
+<td>
+OFPGT_ALL <br>
+OFPGT_SELECT <br>
+OFPGT_INDIRECT <br>
+OFPGT_FF
+</td>
+</tr>
+
+<tr>
+<td>group_id</td>
+<td>Group identifier</td>
+</tr>
+
+<tr>
+<td>buckets</td>
+<td>An array of <code>OFPBucket</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.4.2 (OF1.2, OF1.3) of the OpenFlow spec.
+
+
 ### OFPPortMod
 
 **(OF1.0, OF1.2, OF1.3)**
@@ -1970,6 +2151,99 @@ Example:
         req = ofp_parser.OFPBarrierRequest(datapath)
         datapath.send_msg(req)
 ```
+
+
+### OFPRoleRequest
+
+**(OF1.2, OF1.3)**
+
+The controller sends this message to change its role.
+
+```python
+class OFPRoleRequest(MsgBase):
+    def __init__(self, datapath, role, generation_id):
+        super(OFPRoleRequest, self).__init__(datapath)
+        self.role = role
+        self.generation_id = generation_id
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td rowspan=2>role</td>
+<td>One of the following values</td>
+</tr>
+<tr>
+<td>
+OFPCR_ROLE_NOCHANGE <br>
+OFPCR_ROLE_EQUAL <br>
+OFPCR_ROLE_MASTER <br>
+OFPCR_ROLE_SLAVE
+</td>
+</tr>
+
+<tr>
+<td>generation_id</td>
+<td>Master Election Generation ID</td>
+</tr>
+</table>
+
+
+### OFPGetAsyncRequest
+
+**(OF1.3)**
+
+The controller sends this message to query the asynchronous configuration.
+
+```python
+class OFPGetAsyncRequest(MsgBase):                                              
+    def __init__(self, datapath):                                               
+        super(OFPGetAsyncRequest, self).__init__(datapath)                      
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+</table>
+
+
+### OFPSetAsync
+
+**(OF1.3)**
+
+The controller sends this message to set the asynchronous messages that
+it wants to receive on a given OpenFlow channel.
+
+```python
+class OFPSetAsync(MsgBase):
+    def __init__(self, datapath):
+        super(OFPSetAsync, self).__init__(datapath)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+</table>
 
 
 ### OFPQueueGetConfigRequest
@@ -2476,8 +2750,17 @@ class OFPQueueStatsRequest(OFPMultipartRequest):
 </tr>
 
 <tr>
-<td>flags</td>
-<td>Must be zero</td>
+<td rowspan=2>(OF1.0, OF1.3) <br> flags</td>
+<td>
+(OF1.0) <br>
+Must be zero
+</td>
+</tr>
+<tr>
+<td>
+(OF1.3) <br>
+Zero or <code>OFPMPF_REQ_MORE</code>
+</td>
 </tr>
 
 <tr>
@@ -2504,6 +2787,355 @@ Example (OF1.0):
                                               queue_id=ofp.OFPQ_ALL)
         datapath.send_msg(req)
 ```
+
+
+### OFPGroupStatsRequest
+
+**(OF1.2, OF1.3)**
+
+This message is used to query statistics of one or more groups.
+
+(OF1.2):
+```python
+class OFPGroupStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath, group_id):
+        super(OFPGroupStatsRequest, self).__init__(datapath,
+                                                   ofproto_v1_2.OFPST_GROUP)
+        self.group_id = group_id
+```
+(OF1.3):
+```python
+class OFPGroupStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, group_id):
+        super(OFPGroupStatsRequest, self).__init__(datapath, flags)
+        self.group_id = group_id
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>(OF1.3) <br> flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+
+<tr>
+<td>group_id</td>
+<td>ID of group to read. All groups if <code>OFPG_ALL</code></td>
+</tr>
+</tr>
+</table>
+
+For more details, see section of A.3.5.7 (OF1.2), A.3.5.9 (OF1.3) of the OpenFlow spec.
+
+
+### OFPGroupDescStatsRequest
+
+**(OF1.2, OF1.3)**
+
+This message is used to list the set of groups on a switch.
+
+(OF1.2):
+```python
+class OFPGroupDescStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath):
+        super(OFPGroupDescStatsRequest, self).__init__(
+            datapath,
+            ofproto_v1_2.OFPST_GROUP_DESC)
+```
+(OF1.3):
+```python
+class OFPGroupDescStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, port_no):
+        super(OFPGroupDescStatsRequest, self).__init__(datapath, flags)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>(OF1.3) <br> flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.8 (OF1.2), A.3.5.10 (OF1.3) of the OpenFlow spec.
+
+
+### OFPGroupFeaturesStatsRequest
+
+**(OF1.2, OF1.3)**
+
+This message is used to list the capabilities of groups on a switch.
+
+(OF1.2):
+```python
+class OFPGroupFeaturesStatsRequest(OFPStatsRequest):
+    def __init__(self, datapath):
+        super(OFPGroupFeaturesStatsRequest, self).__init__(
+            datapath,
+            ofproto_v1_2.OFPST_GROUP_FEATURES)
+```
+(OF1.3):
+```python
+class OFPGroupFeaturesStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, port_no):
+        super(OFPGroupFeaturesRequest, self).__init__(datapath, flags)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>(OF1.3) <br> flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.9 (OF1.2), A.3.5.11 (OF1.3) of the OpenFlow spec.
+
+
+### OFPMeterStatsRequest
+
+**(OF1.3)**
+
+This message is used to query statistics for one or more meters.
+
+```python
+class OFPMeterStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, meter_id):
+        super(OFPMeterStatsRequest, self).__init__(datapath, flags)
+        self.meter_id = meter_id
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+
+<tr>
+<td>meter_id</td>
+<td>ID of meter to read, or <code>OFPM_ALL</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.12 of the OpenFlow spec.
+
+
+### OFPMeterConfigStatsRequest
+
+**(OF1.3)**
+
+This message is used to query configuration for one or more meters.
+
+```python
+class OFPMeterConfigStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, meter_id):
+        super(OFPMeterConfigStatsRequest, self).__init__(datapath, flags)
+        self.meter_id = meter_id
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+
+<tr>
+<td>meter_id</td>
+<td>ID of meter to read, or <code>OFPM_ALL</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.13 of the OpenFlow spec.
+
+
+### OFPMeterFeaturesStatsRequest
+
+**(OF1.3)**
+
+This message is used to query the set of features of the metering subsystem.
+
+```python
+class OFPMeterFeaturesStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, port_no):
+        super(OFPMeterFeaturesStatsRequest, self).__init__(datapath, flags)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.14 of the OpenFlow spec.
+
+
+### OFPTableFeaturesStatsRequest
+
+**(OF1.3)**
+
+This message is used to query the capabilities of existing tables.
+
+```python
+class OFPTableFeaturesStatsRequest(OFPMultipartRequest):
+    def __init__(self, datapath, flags, length, table_id, name,
+                 metadata_match, metadata_write, config, max_entries,
+                 properties):
+        super(OFPTableFeaturesStatsRequest, self).__init__(datapath, flags)
+        self.length = length
+        self.table_id = table_id
+        self.name = name
+        self.metadata_match = metadata_match
+        self.metadata_write = metadata_write
+        self.config = config
+        self.max_entries = max_entries
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+
+<tr>
+<td>length</td>
+<td>Length is padded to 64 bits</td>
+</tr>
+
+<tr>
+<td>table_id</td>
+<td>ID of table</td>
+</tr>
+
+<tr>
+<td>name</td>
+<td>Name of table</td>
+</tr>
+
+<tr>
+<td>metadata_match</td>
+<td>Bits of metadata table can match</td>
+</tr>
+
+<tr>
+<td>metadata_write</td>
+<td>Bits of metadata table can write</td>
+</tr>
+
+<tr>
+<td rowspan=2>config</td>
+<td>Bitmap of the following flags. Reserved for future use</td>
+</tr>
+<tr>
+<td>
+OFPTC_DEPRECATED_MASK = 3
+</td>
+</tr>
+
+<tr>
+<td>max_entries</td>
+<td>Max number of entries supported</td>
+</tr>
+
+<tr>
+<td>properties</td>
+<td>Table Feature Property list</td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.5 of the OpenFlow spec.
+
+
+### OFPPortDescStatsRequest
+
+**(OF1.3)**
+
+This message is used to query description of all the ports.
+
+```python
+class OFPPortDescStatsReply(OFPMultipartReply):
+    def __init__(self, datapath):
+        super(OFPPortDescStatsReply, self).__init__(datapath)
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td>datapath</td>
+<td>Instance of <code>ryu.controller.controller.Datapath</code></td>
+</tr>
+
+<tr>
+<td>flags</td>
+<td>Zero or <code>OFPMPF_REQ_MORE</code></td>
+</tr>
+</table>
+
+For more details, see section of A.3.5.7 of the OpenFlow spec.
+
 
 
 ## OpenFlow Matchs
