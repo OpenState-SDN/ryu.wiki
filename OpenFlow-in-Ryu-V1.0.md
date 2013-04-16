@@ -30,7 +30,6 @@ class OFPFeaturesRequest(MsgBase):
 </table>
 
 **OFPSwitchFeatures**
-
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -188,7 +187,6 @@ class OFPGetConfigRequest(MsgBase):
 </table>
 
 **OFPGetConfigReply**
-
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -256,7 +254,6 @@ Example:
 
 
 ### Modify State Messages
-
 
 #### Modify Flow Entry Message
 
@@ -939,8 +936,7 @@ Example:
 
 #### Queue Statistics
 
-
-The controller uses OFPPortStatsRequest to query statistics of one or more
+The controller uses OFPQueueStatsRequest to query statistics of one or more
 ports.
 
 **OFPQueueStatsRequest**
@@ -1105,6 +1101,7 @@ class OFPBarrierRequest(MsgBase):
 </table>
 
 **OFPBarrierReply**
+
 This class has no special attribute.
 
 Example:
