@@ -661,7 +661,7 @@ class OFPFlowStatsRequest(OFPStatsRequest):
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPFlowStats</code></td>
+<td>An array of <code>OFPFlowStats</code></td>
 </tr>
 </table>
 
@@ -773,7 +773,7 @@ class OFPTableStatsRequest(OFPStatsRequest):
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPTableStats</code></td>
+<td>An array of <code>OFPTableStats</code></td>
 </tr>
 </table>
 
@@ -817,7 +817,7 @@ class OFPPortStatsRequest(OFPStatsRequest):
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPPortStats</code></td>
+<td>An array of <code>OFPPortStats</code></td>
 </tr>
 </table>
 
@@ -867,7 +867,7 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPQueueStats</code></td>
+<td>An array of <code>OFPQueueStats</code></td>
 </tr>
 </table>
 
@@ -912,7 +912,7 @@ class OFPGroupStatsRequest(OFPStatsRequest):
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPGroupStats</code></td>
+<td>An array of <code>OFPGroupStats</code></td>
 </tr>
 </table>
 
@@ -950,7 +950,7 @@ class OFPGroupDescStatsRequest(OFPStatsRequest):
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPGroupDescStats</code></td>
+<td>An array of <code>OFPGroupDescStats</code></td>
 </tr>
 </table>
 
