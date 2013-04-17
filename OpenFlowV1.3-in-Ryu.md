@@ -2140,204 +2140,411 @@ For more details, see section of A.5.4 of the OpenFlow spec.
 ## OpenFlow Matchs
 
 OpenFlow Match structure is defined in
-`ryu.ofproto.ofproto_v1_0_parser.OFPMatch`.
+`ryu.ofproto.ofproto_v1_3_parser.OFPMatch`.
 
 ```python
-class OFPMatch(collections.namedtuple('OFPMatchBase', (
-        'wildcards', 'in_port', 'dl_src', 'dl_dst', 'dl_vlan',
-        'dl_vlan_pcp', 'dl_type', 'nw_tos', 'nw_proto',
-        'nw_src', 'nw_dst', 'tp_src', 'tp_dst'))):
+class OFPMatch(object):                                                         
+    def __init__(self):                                                         
+        super(OFPMatch, self).__init__()                                        
+        self.wc = FlowWildcards()                                               
+        self.flow = Flow()                                                      
+        self.fields = []                                                        
 ```
 
-<table>
-<tr>
-<th>attribute</th><th>description</th>
-</tr>
-<tr>
-<td>wildcards</td>
-<td>Bitmap of wildcard flags</td>
-</tr>
-<tr>
-<td>in_port</td>
-<td>Input switch port</td>
-</tr>
-<tr>
-<td>dl_src</td>
-<td>Ethernet source address</td>
-</tr>
-<tr>
-<td>dl_dst</td>
-<td>Ethernet destination address</td>
-</tr>
-<tr>
-<td>dl_vlan</td>
-<td>Input VLAN ID</td>
-</tr>
-<tr>
-<td>dl_vlan_pcp</td>
-<td>Input VLAN priority</td>
-</tr>
-<tr>
-<td>dl_type</td>
-<td>Ethernet frame type</td>
-</tr>
-<tr>
-<td>nw_tos</td>
-<td>IP ToS (DSCP field, 6 bits)</td>
-</tr>
-<tr>
-<td>nw_proto</td>
-<td>IP protocol or lower 8 bits of ARP opcode</td>
-</tr>
-<tr>
-<td>nw_src</td>
-<td>IP source address</td>
-</tr>
-<tr>
-<td>nw_dst</td>
-<td>IP destination address</td>
-</tr>
-<tr>
-<td>tp_src</td>
-<td>TCP/UDP source port</td>
-</tr>
-<tr>
-<td>tp_dst</td>
-<td>TCP/UDP destination port</td>
-</tr>
-</table>
-
-
-The wildcards can be set the combination of the following flags which
-is defined in `ryu.ofproto.ofproto_v1_0`.
 
 <table>
 <tr>
-<th>definition</th><th>description</th>
+<th>Method</th>
+<th>Description</th>
 </tr>
+
 <tr>
-<td>OFPFW_IN_PORT</td>
+<td>set_in_port(self, port)</td>
 <td>Switch input port</td>
 </tr>
+
 <tr>
-<td>OFPFW_DL_SRC</td>
-<td>Ethernet source address</td>
+<td>set_in_phy_port(self, phy_port)</td>
+<td>Switch physical input port</td>
 </tr>
+
 <tr>
-<td>OFPFW_DL_DST</td>
+<td>set_metadata(self, metadata)</td>
+<td>Metadata passed between tables</td>
+</tr>
+
+<tr>
+<td>set_metadata_masked(self, metadata, mask)</td>
+<td>Metadata and its mask</td>
+</tr>
+
+<tr>
+<td>set_dl_dst(self, dl_dst)</td>
 <td>Ethernet destination address</td>
 </tr>
+
 <tr>
-<td>OFPFW_DL_VLAN</td>
-<td>VLAN ID</td>
+<td>set_dl_dst_masked(self, dl_dst, mask)</td>
+<td>Ethernet destination address and its mask</td>
 </tr>
+
 <tr>
-<td>OFPFW_DL_VLAN_PCP</td>
-<td>VLAN priority</td>
+<td>set_dl_src(self, dl_src)</td>
+<td>Ethernet source address</td>
+<td>
+
+<tr>
+<td>set_dl_src_masked(self, dl_src, mask)</td>
+<td>Ethernet source address and its mask</td>
 </tr>
+
 <tr>
-<td>OFPFW_DL_TYPE</td>
+<td>set_dl_type(self, dl_type)</td>
 <td>Ethernet frame type</td>
 </tr>
+
 <tr>
-<td>OFPFW_NW_TOS</td>
-<td>IP ToS (DSCP field, 6 bits)</td>
+<td>set_vlan_vid(self, vid)</td>
+<td>VLAN ID</td>
 </tr>
+
 <tr>
-<td>OFPFW_NW_PROTO</td>
+<td>set_vlan_vid_masked(self, vid, mask)</td>
+<td>VLAN ID and its mask</td>
+</tr>
+
+<tr>
+<td>set_vlan_pcp(self, pcp)</td>
+<td>VLAN priority</td>
+</tr>
+
+<tr>
+<td>set_ip_dscp(self, ip_dscp)</td>
+<td>IP DSCP (6 bits in ToS field)</td>
+</tr>
+
+<tr>
+<td>set_ip_ecn(self, ip_ecn)</td>
+<td>IP ECN (2 bits in ToS field)</td>
+</tr>
+
+<tr>
+<td>set_ip_proto(self, ip_proto)</td>
 <td>IP protocol</td>
 </tr>
+
 <tr>
-<td>OFPFW_TP_SRC</td>
-<td>TCP/UDP source port</td>
+<td>set_ipv4_src(self, ipv4_src)</td>
+<td>IPv4 source address</td>
 </tr>
+
 <tr>
-<td>OFPFW_TP_DST</td>
-<td>TCP/UDP destination port</td>
+<td>set_ipv4_src_masked(self, ipv4_src, mask)</td>
+<td>IPv4 source address and its mask</td>
 </tr>
+
 <tr>
-<td>OFPFW_ALL</td>
-<td>Wildcard all fields</td>
+<td>set_ipv4_dst(self, ipv4_dst)</td>
+<td>IPv4 destination address</td>
+</tr>
+
+<tr>
+<td>set_ipv4_dst_masked(self, ipv4_dst, mask)</td>
+<td>IPv4 destination address and its mask</td>
+</tr>
+
+<tr>
+<td>set_tcp_src(self, tcp_src)</td>
+<td>TCP source port</td>
+</tr>
+
+<tr>
+<td>set_tcp_dst(self, tcp_dst)</td>
+<td>TCP destination port</td>
+</tr>
+
+<tr>
+<td>set_udp_src(self, udp_src)</td>
+<td>UDP source port</td>
+</tr>
+
+<tr>
+<td>set_udp_dst(self, udp_dst)</td>
+<td>UDP destination port</td>
+</tr>
+
+<tr>
+<td>set_sctp_src(self, sctp_src)</td>
+<td>SCTP source port</td>
+</tr>
+
+<tr>
+<td>set_sctp_dst(self, sctp_dst)</td>
+<td>SCTP destination port</td>
+</tr>
+
+<tr>
+<td>set_icmpv4_type(self, icmpv4_type)</td>
+<td>ICMP type</td>
+</tr>
+
+<tr>
+<td>set_icmpv4_code(self, icmpv4_code)</td>
+<td>ICMP code</td>
+</tr>
+
+<tr>
+<td>set_arp_opcode(self, arp_op)</td>
+<td>ARP opcode</td>
+</tr>
+
+<tr>
+<td>set_arp_spa(self, arp_spa)</td>
+<td>ARP source IPv4 address</td>
+</tr>
+
+<tr>
+<td>set_arp_spa_masked(self, arp_spa, mask)</td>
+<td>ARP source IPv4 address and its mask</td>
+</tr>
+
+<tr>
+<td>set_arp_tpa(self, arp_tpa)</td>
+<td>ARP target IPv4 address</td>
+</tr>
+
+<tr>
+<td>set_arp_tpa_masked(self, arp_tpa, mask):
+<td>ARP target IPv4 address and its mask</td>
+</tr>
+
+<tr>
+<td>set_arp_sha(self, arp_sha)</td>
+<td>ARP source hardware address</td>
+</tr>
+
+<tr>
+<td>set_arp_sha_masked(self, arp_sha, mask)</td>
+<td>ARP source hardware address and its mask</td>
+</tr>
+
+<tr>
+<td>set_arp_tha(self, arp_tha)</td>
+<td>ARP target hardware address</td>
+</tr>
+
+<tr>
+<td>set_arp_tha_masked(self, arp_tha, mask)</td>
+<td>ARP target hardware address and its mask</td>
+</tr>
+
+<tr>
+<td>set_ipv6_src(self, src)</td>
+<td>IPv6 source address</td>
+<tr>
+
+<tr>
+<td>set_ipv6_src_masked(self, src, mask)</td>
+<td>IPv6 source address and its mask</td>
+</tr>
+
+<tr>
+<td>set_ipv6_dst(self, dst)</td>
+<td>IPv6 destination address</td>
+</tr>
+
+<tr>
+<td>set_ipv6_dst_masked(self, dst, mask)</td>
+<td>IPv6 destination address and its mask</td>
+</tr>
+
+<tr>
+<td>set_ipv6_flabel(self, flabel)</td>
+<td>IPv6 Flow Label</td>
+</tr>
+
+<tr>
+<td>set_ipv6_flabel_masked(self, flabel, mask)</td>
+<td>IPv6 Flow Label and its mask</td>
+</tr>
+
+<tr>
+<td>set_icmpv6_type(self, icmpv6_type)</td>
+<td>ICMPv6 type</td>
+</tr>
+
+<tr>
+<td>set_icmpv6_code(self, icmpv6_code)</td>
+<td>ICMPv6 code</td>
+</tr>
+
+<tr>
+<td>set_ipv6_nd_target(self, target)</td>
+<td>Target address for ND</td>
+</tr>
+
+<tr>
+<td>set_ipv6_nd_sll(self, ipv6_nd_sll)</td>
+<td>Source link-layer for ND</td>
+</tr>
+
+<tr>
+<td>set_ipv6_nd_tll(self, ipv6_nd_tll)</td>
+<td>Target link-layer for ND</td>
+</tr>
+
+<tr>
+<td>set_mpls_label(self, mpls_label)</td>
+<td>MPLS label</td>
+</tr>
+
+<tr>
+<td>set_mpls_tc(self, mpls_tc)</td>
+<td>MPLS TC</td>
+</tr>
+
+<tr>
+<td>set_mpls_bos(self, bos)</td>
+<td>MPLS BoS bit</td>
+</tr>
+
+<tr>
+<td>set_pbb_isid(self, isid)</td>
+<td>PBB I-SID</td>
+</tr>
+
+<tr>
+<td>set_pbb_isid_masked(self, isid, mask)</td>
+<td>PBB I-SID and its mask</td>
+</tr>
+
+<tr>
+<td>set_tunnel_id(self, tunnel_id)</td>
+<td>Logical Port Metadata</td>
+</tr>
+
+<tr>
+<td>set_tunnel_id_masked(self, tunnel_id, mask)</td>
+<td>Logical Port Metadata and its mask</td>
+</tr>
+
+<tr>
+<td>set_ipv6_exthdr(self, hdr)</td>
+<td>IPv6 Extension Header pseudo-field</td>
+</tr>
+
+<tr>
+<td>set_ipv6_exthdr_masked(self, hdr, mask)</td>
+<td>IPv6 Extension Header pseudo-field and its mask</td>
 </tr>
 </table>
 
+For more details, see section of A.2.3.7 of the OpenFlow spec.
 
-In addition, the following definitions are used to set the source and
-destination netmasks.
+
+
+## OpenFlow Instructions and Actions
+
+OpenFlow Instructions and Actions are defined in
+`ryu.ofproto.ofproto_v1_3_parser`.
+
+
+### OFPInstructionGotoTable
+
+This instruction indicates the next table in the processing pipeline.
+
+```python
+class OFPInstructionGotoTable(object):
+    def __init__(self, table_id):
+        super(OFPInstructionGotoTable, self).__init__()
+        self.type = ofproto_v1_3.OFPIT_GOTO_TABLE
+        self.len = ofproto_v1_3.OFP_INSTRUCTION_GOTO_TABLE_SIZE
+        self.table_id = table_id
+```
 
 <table>
 <tr>
-<th>definition</th><th>description</th>
+<th>parameter</th><th>description</th>
 </tr>
 <tr>
-<tr>
-<td>OFPFW_NW_SRC_SHIFT</td>
-<td>Shift count to the field of an IP source address wildcard bit count</td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_BITS</td>
-<td>Bit length of an IP source address</td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_MASK</td>
-<td>Mask of the field of an IP source address wildcard bit count</td>
-</tr>
-<tr>
-<td>OFPFW_NW_SRC_ALL</td>
-<td>Wildcard the entire field of the IP source address</td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_SHIFT</td>
-<td>Shift count to the field of an IP destination address wildcard bit
-count</td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_BITS</td>
-<td>Bit length of an IP destination address</td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_MASK</td>
-<td>Mask of the field of an IP destination address wildcard bit count</td>
-</tr>
-<tr>
-<td>OFPFW_NW_DST_ALL</td>
-<td>Wildcard the entire field of the IP destination address</td>
+<td>table_id</td>
+<td>Next table</td>
 </tr>
 </table>
 
-The wildcard for IP addresses is interpreted similar of the CIDR suffix.
-However it is the opposite of the usual convention of the CIDR.  
-If a wildcard is set to "24", it means "255.0.0.0".
 
-Example:
+### OFPInstructionWriteMetadata
+
+This instruction writes the masked metadata value into the metadata field.
+
 ```python
-# Ethernet broadcast frame
-dst = ryu.lib.mac.haddr_to_bin('ff:ff:ff:ff:ff:ff')
-wildcards = ofp.OFPFW_ALL
-wildcards &= ~(ofp.OFPFW_DL_DST)
-match = ofp_parser.OFPMatch(wildcards, 0, 0, dst, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-
-# From port1 and source MAC address is '00:00:00:00:00:01'
-src = ryu.lib.mac.haddr_to_bin('00:00:00:00:00:01')
-wildcards = ofp.OFPFW_ALL
-wildcards &= ~(ofp.OFPFW_IN_PORT | ofp.OFPFW_DL_SRC)
-match = ofp_parser.OFPMatch(wildcards, 1, src, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+class OFPInstructionWriteMetadata(object):
+    def __init__(self, metadata, metadata_mask):
+        super(OFPInstructionWriteMetadata, self).__init__()
+        self.type = ofproto_v1_3.OFPIT_WRITE_METADATA
+        self.len = ofproto_v1_3.OFP_INSTRUCTION_WRITE_METADATA_SIZE
+        self.metadata = metadata
+        self.metadata_mask = metadata_mask
 ```
 
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>metadata</td>
+<td>Metadata value to write</td>
+</tr>
+<tr>
+<td>metadata_mask</td>
+<td>Metadata write bitmask</td>
+</tr>
+</table>
 
-## OpenFlow Actions
 
-OpenFlow actions is defined in `ryu.ofproto.ofproto_v1_0_parser`.  
+### OFPInstructionAction
 
-For more details than the following, see section of 5.2.4 of the OpenFlow spec.
+This instruction writes/applies/clears the actions.
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionOutput
+```python
+class OFPInstructionActions(object):
+    def __init__(self, type_, actions=None):
+        super(OFPInstructionActions, self).__init__()
+        self.type = type_
+        self.actions = actions
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+
+<tr>
+<td rowspan=2>type_</td>
+<td>One of following values</td>
+</tr>
+<tr>
+<td>
+OFPIT_WRITE_ACTIONS <br>
+OFPIT_APPLY_ACTIONS <br>
+OFPIT_CLEAR_ACTIONS
+</td>
+</tr>
+
+<tr>
+<td>actions</td>
+<td>An array of OpenFlow action class</td>
+</tr>
+</table>
+
+
+### OFPActionOutput
 
 This action indicates output a packet to the switch port.
 
 ```python
 class OFPActionOutput(OFPAction):
-    def __init__(self, port, max_len=0):
+    def __init__(self, port, max_len):
         super(OFPActionOutput, self).__init__()
         self.port = port
         self.max_len = max_len
@@ -2358,15 +2565,15 @@ class OFPActionOutput(OFPAction):
 </table>
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionVlanVid
+### OFPActionGroup
 
-This action indicates sets the 802.1q VLAN ID.
+This action indicates the group used to process this packet.
 
 ```python
-class OFPActionVlanVid(OFPAction):
-    def __init__(self, vlan_vid):
-        super(OFPActionVlanVid, self).__init__()
-        self.vlan_vid = vlan_vid
+class OFPActionGroup(OFPAction):
+    def __init__(self, group_id):
+        super(OFPActionGroup, self).__init__()
+        self.group_id = group_id
 ```
 
 <table>
@@ -2374,521 +2581,241 @@ class OFPActionVlanVid(OFPAction):
 <th>parameter</th><th>description</th>
 </tr>
 <tr>
-<td>vlan_vid</td>
-<td>VLAN ID</td>
+<td>group_id</td>
+<td>Group identifier</td>
 </tr>
 </table>
 
 
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionVlanPcp
+### OFPActionSetQueue
 
-This action indicates sets the 802.1q priority.
-
-```python
-class OFPActionVlanPcp(OFPAction):
-    def __init__(self, vlan_pcp):
-        super(OFPActionVlanPcp, self).__init__()
-        self.vlan_pcp = vlan_pcp
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>vlan_pcp</td>
-<td>VLAN priority</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionStripVlan
-
-This action indicates strips the 802.1q header.
+This action sets the queue id that will be used to map a flow to an
+already-configured queueu on a port.
 
 ```python
-class OFPActionStripVlan(OFPAction):
-    def __init__(self):
-        super(OFPActionStripVlan, self).__init__()
-```
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetDlSrc
-
-This action indicates sets the Ethernet source address.
-
-```python
-class OFPActionSetDlSrc(OFPActionDlAddr):
-    def __init__(self, dl_addr):
-        super(OFPActionSetDlSrc, self).__init__(dl_addr)
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>dl_addr</td>
-<td>Ethernet source address</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetDlDst
-
-This action indicates sets the Ethernet destination address.
-
-```python
-class OFPActionSetDlDst(OFPActionDlAddr):
-    def __init__(self, dl_addr):
-        super(OFPActionSetDlDst, self).__init__(dl_addr)
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>dl_addr</td>
-<td>Ethernet destination address</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetNwSrc
-
-This action indicates sets the IPv4 source address.
-
-```python
-class OFPActionSetNwSrc(OFPActionNwAddr):
-    def __init__(self, nw_addr):
-        super(OFPActionSetNwSrc, self).__init__(nw_addr)
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>nw_addr</td>
-<td>IPv4 source address</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetNwDst
-
-This action indicates sets the IPv4 destination address.
-
-```python
-class OFPActionSetNwDst(OFPActionNwAddr):
-    def __init__(self, nw_addr):
-        super(OFPActionSetNwDst, self).__init__(nw_addr)
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>nw_addr</td>
-<td>IPv4 destination address</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetNwTos
-
-This action indicates sets the IPv4 ToS field.
-
-```python
-class OFPActionSetNwTos(OFPAction):
-    def __init__(self, tos):
-        super(OFPActionSetNwTos, self).__init__()
-        self.tos = tos
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>tos</td>
-<td>IP ToS (DSCP field, 6 bits)</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetTpSrc
-
-This action indicates sets the TCP/UDP source port.
-
-```python
-class OFPActionSetTpSrc(OFPActionTpPort):
-    def __init__(self, tp):
-        super(OFPActionSetTpSrc, self).__init__(tp)
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>tp</td>
-<td>TCP/UDP source port</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionSetTpDst
-
-This action indicates sets the TCP/UDP destination port.
-
-```python
-class OFPActionSetTpDst(OFPActionTpPort):
-    def __init__(self, tp):
-        super(OFPActionSetTpDst, self).__init__(tp)
-```
-
-<table>
-<tr>
-<th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>tp</td>
-<td>TCP/UDP destination port</td>
-</tr>
-</table>
-
-
-### ryu.ofproto.ofproto_v1_0_parser.OFPActionEnqueue
-
-This action indicates outputs a packet to the queue.
-
-```python
-class OFPActionEnqueue(OFPAction):
-    def __init__(self, port, queue_id):
-        super(OFPActionEnqueue, self).__init__()
-        self.port = port
+class OFPActionSetQueue(OFPAction):
+    def __init__(self, queue_id):
+        super(OFPActionSetQueue, self).__init__()
         self.queue_id = queue_id
 ```
 
 <table>
 <tr>
 <th>parameter</th><th>description</th>
-</tr>
-<tr>
-<td>port</td>
-<td>Port that queue belongs</td>
 </tr>
 <tr>
 <td>queue_id</td>
-<td>Where to enqueue the packets</td>
+<td>Queue id for the packets</td>
 </tr>
 </table>
 
 
+### OFPActionSetMplsTtl
 
-## Nicira Extensions
-
-Ryu supports Nicira Extensions of Open vSwitch, too.
-
-
-### Asymmetric Messages
+This action sets the MPLS TTL.
 
 ```python
-class NXTPacketIn(NiciraHeader):
-    def __init__(self, datapath, buffer_id, total_len, reason, table_id,
-                 cookie, match_len, match, frame):
-        super(NXTPacketIn, self).__init__(
-            datapath, ofproto_v1_0.NXT_PACKET_IN)
-        self.buffer_id = buffer_id
-        self.total_len = total_len
-        self.reason = reason
-        self.table_id = table_id
-        self.cookie = cookie
-        self.match_len = match_len
-        self.match = match
-        self.frame = frame
+class OFPActionSetMplsTtl(OFPAction):
+    def __init__(self, mpls_ttl):
+        super(OFPActionSetMplsTtl, self).__init__()
+        self.mpls_ttl = mpls_ttl
+```
 
-class NXTFlowRemoved(NiciraHeader):
-    def __init__(self, datapath, cookie, priority, reason,
-                 duration_sec, duration_nsec, idle_timeout, match_len,
-                 packet_count, byte_count, match):
-        super(NXTFlowRemoved, self).__init__(
-            datapath, ofproto_v1_0.NXT_FLOW_REMOVED)
-        self.cookie = cookie
-        self.priority = priority
-        self.reason = reason
-        self.duration_sec = duration_sec
-        self.duration_nsec = duration_nsec
-        self.idle_timeout = idle_timeout
-        self.match_len = match_len
-        self.packet_count = packet_count
-        self.byte_count = byte_count
-        self.match = match
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>mpls_ttl</td>
+<td>MPLS TTL</td>
+</tr>
+</table>
 
-class NXFlowStatsReply(NXStatsReply):
-    def __init__(self, datapath):
-        super(NXFlowStatsReply, self).__init__(datapath)
 
-class NXTRoleReply(NiciraHeader):
-    def __init__(self, datapath, role):
-        super(NXTRoleReply, self).__init__(
-            datapath, ofproto_v1_0.NXT_ROLE_REPLY)
-        self.role = role
+### OFPActionDecMplsTtl
+
+This action decrements the MPLS TTL.
+
+```python
+class OFPActionDecMplsTtl(OFPAction):
+    def __init__(self):
+        super(OFPActionDecMplsTtl, self).__init__()
 ```
 
 
-### Controller-to-Switch Messages
+### OFPActionSetNwTtl
+
+This action sets the IP TTL.
 
 ```python
+class OFPActionSetNwTtl(OFPAction):
+    def __init__(self, nw_ttl):
+        super(OFPActionSetNwTtl, self).__init__()
+        self.nw_ttl = nw_ttl
+```
 
-class NXTSetAsyncConfig(NiciraHeader):
-    def __init__(self, datapath, packet_in_mask, port_status_mask,
-                 flow_removed_mask):
-        super(NXTSetAsyncConfig, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_ASYNC_CONFIG)
-        self.packet_in_mask = packet_in_mask
-        self.port_status_mask = port_status_mask
-        self.flow_removed_mask = flow_removed_mask
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>nw_ttl</td>
+<td>IP TTL</td>
+</tr>
+</table>
 
-class NXTSetPacketInFormat(NiciraHeader):
-    def __init__(self, datapath, packet_in_format):
-        super(NXTSetPacketInFormat, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_PACKET_IN_FORMAT)
-        self.format = packet_in_format
 
-class NXTSetFlowFormat(NiciraHeader):
-    def __init__(self, datapath, flow_format):
-        super(NXTSetFlowFormat, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_FLOW_FORMAT)
-        self.format = flow_format
+### OFPActionDecNwTtl
 
-class NXTFlowAge(NiciraHeader):
-    def __init__(self, datapath):
-        super(NXTFlowAge, self).__init__(
-            datapath, ofproto_v1_0.NXT_FLOW_AGE)
+This action decrements the IP TTL.
 
-class NXTFlowMod(NiciraHeader):
-    def __init__(self, datapath, cookie, command,
-                 idle_timeout=0, hard_timeout=0,
-                 priority=ofproto_v1_0.OFP_DEFAULT_PRIORITY,
-                 buffer_id=0xffffffff, out_port=ofproto_v1_0.OFPP_NONE,
-                 flags=0, rule=None, actions=None):
-
-        # the argument, rule, is positioned at the one before the last due
-        # to the layout struct nxt_flow_mod.
-        # Although rule must be given, default argument to rule, None,
-        # is given to allow other default value of argument before rule.
-        assert rule is not None
-
-        if actions is None:
-            actions = []
-        super(NXTFlowMod, self).__init__(datapath, ofproto_v1_0.NXT_FLOW_MOD)
-        self.cookie = cookie
-        self.command = command
-        self.idle_timeout = idle_timeout
-        self.hard_timeout = hard_timeout
-        self.priority = priority
-        self.buffer_id = buffer_id
-        self.out_port = out_port
-        self.flags = flags
-        self.rule = rule
-        self.actions = actions
-
-class NXTFlowModTableId(NiciraHeader):
-    def __init__(self, datapath, set_):
-        super(NXTFlowModTableId, self).__init__(
-            datapath, ofproto_v1_0.NXT_FLOW_MOD_TABLE_ID)
-        self.set = set_
-
-class NXFlowStatsRequest(NXStatsRequest):
-    def __init__(self, datapath, flags, out_port, match_len,
-                 table_id):
-        super(NXFlowStatsRequest, self).__init__(datapath, flags,
-                                                 ofproto_v1_0.NXST_FLOW)
-        self.out_port = out_port
-        self.match_len = match_len
-        self.table_id = table_id
-
-class NXTRoleRequest(NiciraHeader):
-    def __init__(self, datapath, role):
-        super(NXTRoleRequest, self).__init__(
-            datapath, ofproto_v1_0.NXT_ROLE_REQUEST)
-        self.role = role
-
-class NXTSetControllerId(NiciraHeader):
-    def __init__(self, datapath, controller_id):
-        super(NXTSetControllerId, self).__init__(
-            datapath, ofproto_v1_0.NXT_SET_CONTROLLER_ID)
-        self.controller_id = controller_id
+```python
+class OFPActionDecNwTtl(OFPAction):
+    def __init__(self):
+        super(OFPActionDecNwTtl, self).__init__()
 ```
 
 
-### Actions
+### OFPActionCopyTtlOut
+
+This action copies the TTL from the next-to-outermost header with TTL to
+the outermost header with TTL.
 
 ```python
-class NXActionResubmit(NXActionResubmitBase):
-    def __init__(self, in_port=ofproto_v1_0.OFPP_IN_PORT):
-        super(NXActionResubmit, self).__init__(
-            ofproto_v1_0.NXAST_RESUBMIT, in_port, 0)
-
-class NXActionResubmitTable(NXActionResubmitBase):
-    def __init__(self, in_port=ofproto_v1_0.OFPP_IN_PORT, table=0xff):
-        super(NXActionResubmitTable, self).__init__(
-            ofproto_v1_0.NXAST_RESUBMIT_TABLE, in_port, table)
-
-class NXActionSetTunnel(NXActionHeader):
-    def __init__(self, tun_id_):
-        self.tun_id = tun_id_
-        super(NXActionSetTunnel, self).__init__(
-            ofproto_v1_0.NXAST_SET_TUNNEL,
-            ofproto_v1_0.NX_ACTION_SET_TUNNEL_SIZE)
-
-class NXActionSetQueue(NXActionHeader):
-    def __init__(self, queue_id):
-        super(NXActionSetQueue, self).__init__(
-            ofproto_v1_0.NXAST_SET_QUEUE,
-            ofproto_v1_0.NX_ACTION_SET_QUEUE_SIZE)
-        self.queue_id = queue_id
-
-class NXActionPopQueue(NXActionHeader):
+class OFPActionCopyTtlOut(OFPAction):
     def __init__(self):
-        super(NXActionPopQueue, self).__init__(
-            ofproto_v1_0.NXAST_POP_QUEUE,
-            ofproto_v1_0.NX_ACTION_POP_QUEUE_SIZE)
-
-class NXActionRegMove(NXActionHeader):
-    def __init__(self, n_bits, src_ofs, dst_ofs, src, dst):
-        super(NXActionRegMove, self).__init__(
-            ofproto_v1_0.NXAST_REG_MOVE,
-            ofproto_v1_0.NX_ACTION_REG_MOVE_SIZE)
-        self.n_bits = n_bits
-        self.src_ofs = src_ofs
-        self.dst_ofs = dst_ofs
-        self.src = src
-        self.dst = dst
-
-class NXActionRegLoad(NXActionHeader):
-    def __init__(self, ofs_nbits, dst, value):
-        super(NXActionRegLoad, self).__init__(
-            ofproto_v1_0.NXAST_REG_LOAD,
-            ofproto_v1_0.NX_ACTION_REG_LOAD_SIZE)
-        self.ofs_nbits = ofs_nbits
-        self.dst = dst
-        self.value = value
-
-class NXActionSetTunnel64(NXActionHeader):
-    def __init__(self, tun_id_):
-        self.tun_id = tun_id_
-        super(NXActionSetTunnel64, self).__init__(
-            ofproto_v1_0.NXAST_SET_TUNNEL64,
-            ofproto_v1_0.NX_ACTION_SET_TUNNEL64_SIZE)
-
-class NXActionMultipath(NXActionHeader):
-    def __init__(self, fields, basis, algorithm, max_link, arg,
-                 ofs_nbits, dst):
-        super(NXActionMultipath, self).__init__(
-            ofproto_v1_0.NXAST_MULTIPATH,
-            ofproto_v1_0.NX_ACTION_MULTIPATH_SIZE)
-        self.fields = fields
-        self.basis = basis
-        self.algorithm = algorithm
-        self.max_link = max_link
-        self.arg = arg
-        self.ofs_nbits = ofs_nbits
-        self.dst = dst
-
-class NXActionNote(NXActionHeader):
-    def __init__(self, note):
-        # should check here if the note is valid (only hex values)
-        pad = (len(note) + 10) % 8
-        if pad:
-            note += [0x0 for i in range(8 - pad)]
-        self.note = note
-        _len = len(note) + 10
-        super(NXActionNote, self).__init__(
-            ofproto_v1_0.NXAST_NOTE, _len)
-
-class NXActionBundle(NXActionBundleBase):
-    def __init__(self, algorithm, fields, basis, slave_type, n_slaves,
-                 ofs_nbits, dst, slaves):
-        super(NXActionBundle, self).__init__(
-            ofproto_v1_0.NXAST_BUNDLE,
-            algorithm, fields, basis, slave_type, n_slaves,
-            ofs_nbits, dst, slaves)
-
-class NXActionBundleLoad(NXActionBundleBase):
-    def __init__(self, algorithm, fields, basis, slave_type, n_slaves,
-                 ofs_nbits, dst, slaves):
-        super(NXActionBundleLoad, self).__init__(
-            ofproto_v1_0.NXAST_BUNDLE_LOAD,
-            algorithm, fields, basis, slave_type, n_slaves,
-            ofs_nbits, dst, slaves)
-
-class NXActionAutopath(NXActionHeader):
-    def __init__(self, ofs_nbits, dst, id_):
-        super(NXActionAutopath, self).__init__(
-            ofproto_v1_0.NXAST_AUTOPATH,
-            ofproto_v1_0.NX_ACTION_AUTOPATH_SIZE)
-        self.ofs_nbits = ofs_nbits
-        self.dst = dst
-        self.id = id_
-
-class NXActionOutputReg(NXActionHeader):
-    def __init__(self, ofs_nbits, src, max_len):
-        super(NXActionOutputReg, self).__init__(
-            ofproto_v1_0.NXAST_OUTPUT_REG,
-            ofproto_v1_0.NX_ACTION_OUTPUT_REG_SIZE)
-        self.ofs_nbits = ofs_nbits
-        self.src = src
-        self.max_len = max_len
-
-class NXActionExit(NXActionHeader):
-    def __init__(self):
-        super(NXActionExit, self).__init__(
-            ofproto_v1_0.NXAST_EXIT,
-            ofproto_v1_0.NX_ACTION_HEADER_SIZE)
-
-class NXActionDecTtl(NXActionHeader):
-    def __init__(self):
-        super(NXActionDecTtl, self).__init__(
-            ofproto_v1_0.NXAST_DEC_TTL,
-            ofproto_v1_0.NX_ACTION_HEADER_SIZE)
-
-class NXActionLearn(NXActionHeader):
-    def __init__(self, idle_timeout, hard_timeout, priority, cookie, flags,
-                 table_id, fin_idle_timeout, fin_hard_timeout, spec):
-        len_ = len(spec) + ofproto_v1_0.NX_ACTION_LEARN_SIZE
-        pad_len = 8 - (len_ % 8)
-                                                                                
-        super(NXActionLearn, self).__init__(
-            ofproto_v1_0.NXAST_LEARN, len_ + pad_len)
-        self.idle_timeout = idle_timeout
-        self.hard_timeout = hard_timeout
-        self.priority = priority
-        self.cookie = cookie
-        self.flags = flags
-        self.table_id = table_id
-        self.fin_idle_timeout = fin_idle_timeout
-        self.fin_hard_timeout = fin_hard_timeout
-        self.spec = spec + bytearray('\x00' * pad_len)
-
-class NXActionController(NXActionHeader):
-    def __init__(self, max_len, controller_id, reason):
-        super(NXActionController, self).__init__(
-            ofproto_v1_0.NXAST_CONTROLLER,
-            ofproto_v1_0.NX_ACTION_CONTROLLER_SIZE)
-        self.max_len = max_len
-        self.controller_id = controller_id
-        self.reason = reason
-
-class NXActionFinTimeout(NXActionHeader):
-    def __init__(self, fin_idle_timeout, fin_hard_timeout):
-        super(NXActionFinTimeout, self).__init__(
-            ofproto_v1_0.NXAST_FIN_TIMEOUT,
-            ofproto_v1_0.NX_ACTION_FIN_TIMEOUT_SIZE)
-        self.fin_idle_timeout = fin_idle_timeout
-        self.fin_hard_timeout = fin_hard_timeout
+        super(OFPActionCopyTtlOut, self).__init__()
 ```
+
+
+### OFPActionCopyTtlIn
+
+This action copies the TTL from the outermost header with TTL to 
+the next-to-outermost header with TTL.
+
+```python
+class OFPActionCopyTtlIn(OFPAction):
+    def __init__(self):
+        super(OFPActionCopyTtlIn, self).__init__()
+```
+
+
+### OFPActionPushVlan
+
+This action pushes a new VLAN tag to the packet.
+
+```python
+class OFPActionPushVlan(OFPAction):
+    def __init__(self, ethertype):
+        super(OFPActionPushVlan, self).__init__()
+        self.ethertype = ethertype
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>ethertype</td>
+<td>Ethertype</td>
+</tr>
+</table>
+
+
+### OFPActionPushMpls
+
+This action pushes a new MPLS header to the packet.
+
+```python
+class OFPActionPushMpls(OFPAction):
+    def __init__(self, ethertype):
+        super(OFPActionPushMpls, self).__init__()
+        self.ethertype = ethertype
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>ethertype</td>
+<td>Ethertype</td>
+</tr>
+</table>
+
+
+### OFPActionPopVlan
+
+This action pops the outermost VLAN tag from the packet.
+
+```python
+class OFPActionPopVlan(OFPAction):
+    def __init__(self):
+        super(OFPActionPopVlan, self).__init__()
+```
+
+
+### OFPActionPopMpls
+
+This action pops the MPLS header from the packet.
+
+```python
+class OFPActionPopMpls(OFPAction):
+    def __init__(self, ethertype):
+        super(OFPActionPopMpls, self).__init__()
+        self.ethertype = ethertype
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>ethertype</td>
+<td>Ethertype of the payload</td>
+</tr>
+</table>
+
+
+### OFPActionSetField
+
+This action modifies a header field in the packet.
+
+```python
+class OFPActionSetField(OFPAction):
+    def __init__(self, field):
+        super(OFPActionSetField, self).__init__()
+        self.field = field
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>field</td>
+<td>Instance of <code>OFPMatchField</code></td>
+</tr>
+</table>
+
+
+### OFPActionExperimenter
+
+This action is an extensible action for the experimenter.
+
+```python
+class OFPActionExperimenter(OFPAction):
+    def __init__(self, experimenter):
+        super(OFPActionExperimenter, self).__init__()
+        self.experimenter = experimenter
+```
+
+<table>
+<tr>
+<th>parameter</th><th>description</th>
+</tr>
+<tr>
+<td>experimenter</td>
+<td>Experimenter ID</td>
+</tr>
+</table>
