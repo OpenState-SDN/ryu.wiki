@@ -103,7 +103,7 @@ class MySwitch(app_manager.RyuApp):
 
 The following page describes the detail of OpenFlow messages.
 
-[OpenFlow messages for v1.0](OpenFlow-in-Ryu-V1.0)  
-[OpenFlow messages for v1.2](OpenFlow-in-Ryu-V1.2)  
-[OpenFlow messages for v1.3](OpenFlow-in-Ryu-V1.3)  
+[OpenFlow V1.0 messages](OpenFlowV1.0-in-Ryu)  
+[OpenFlow V1.2 messages](OpenFlowV1.2-in-Ryu)  
+[OpenFlow V1.3 messages](OpenFlowV1.3-in-Ryu)  
 

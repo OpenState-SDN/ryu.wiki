@@ -1,4 +1,4 @@
-# OpenFlow messages for V1.0
+# OpenFlow V1.0 messages
 
 ***Work in progress***
 
