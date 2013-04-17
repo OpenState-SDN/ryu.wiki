@@ -517,6 +517,45 @@ For more details, see section of A.3.4.3 of the OpenFlow spec.
 
 ### Read State Messages
 
+The reply of each statistics request is able to handle with OFPStatsReply.
+
+**OFPStatsReply**
+<table>
+<tr>
+<th>attribute</th><th>description</th>
+</tr>
+
+<tr>
+<td rowspan=2>type</td>
+<td>One of the following values</td>
+</tr>
+<tr>
+<td>
+OFPST_DESC <br>
+OFPST_FLOW <br>
+OFPST_AGGREGATE <br>
+OFPST_TABLE <br>
+OFPST_PORT <br>
+OFPST_QUEUE <br>
+OFPST_GROUP <br>
+OFPST_GROUP_DESC <br>
+OFPST_GROUP_FEATURES <br>
+OFPST_EXPERIMENTER
+</td>
+</tr>
+
+<tr>
+<td>flags</td>
+<td>Zero or OFPSF_REPLY_MORE</td>
+</tr>
+
+<tr>
+<td>body</td>
+<td>Instance of stats class corresponding with the type</td>
+</tr>
+</table>
+
+
 #### Description Statistics
 
 The controller uses OFPDescStatsRequest to query description of the OpenFlow
@@ -541,7 +580,7 @@ class OFPDescStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPDescStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -553,20 +592,6 @@ class OFPDescStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.1 of the OpenFlow spec.
-
-Example:
-```python
-    @set_ev_cls(ofp_event.EventOFPDescStatsReply, MAIN_DISPATCHER)
-    def desc_stats_reply_handler(self, ev):
-        msg = ev.msg
-        body = msg.body
-
-        self.logger.debug('OFPDescStatsReply received: '
-                          'mfr_desc=%s hw_desc=%s sw_desc=%s '
-                          'serial_num=%s dp_desc=%s',
-                          body.mfr_desc, body.hw_desc, body.sw_desc,
-                          body.serial_num, body.dp_desc)
-```
 
 
 #### Individual Flow Statistics
@@ -629,7 +654,7 @@ class OFPFlowStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPFlowStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -704,32 +729,18 @@ class OFPAggregateStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPAggregateStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
 </tr>
 <tr>
 <td>body</td>
-<td>Instance of <code>OFPAggregateStats</code></td>
+<td>Instance of <code>OFPAggregateStatsReply</code></td>
 </tr>
 </table>
 
 For more details, see section of A.3.5.3 of the OpenFlow spec.
-
-Example:
-```python
-    @set_ev_cls(ofp_event.EventOFPAggregateStatsReply, MAIN_DISPATCHER)
-    def aggregate_stats_reply_handler(self, ev):
-        msg = ev.msg
-        body = msg.body
-        
-        stats = []
-        for stat in body:
-            stats.append('packet_count=%d byte_count=%d flow_count=%d' %
-                         (stat.packet_count, stat.byte_count, stat.flow_count))
-        self.logger.debug('OFPAggregateStatsReply received: body=%s', stats)
-```
 
 
 #### Table Statistics
@@ -755,7 +766,7 @@ class OFPTableStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPTableStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -799,7 +810,7 @@ class OFPPortStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPPortStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -811,29 +822,6 @@ class OFPPortStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.5 of the OpenFlow spec.
-
-Example:
-```python
-    @set_ev_cls(ofp_event.EventOFPPortStatsReply, MAIN_DISPATCHER)
-    def port_stats_reply_handler(self, ev):
-        msg = ev.msg
-        body = msg.body
-
-        stats = []
-        for stat in body:
-            stats.append('port_no=%d rx_packets=%d tx_packets=%d '
-                         'rx_bytes=%d tx_bytes=%d rx_dropped=%d tx_dropped=%d '
-                         'rx_errors=%d tx_errors=%d '
-                         'rx_frame_err=%d rx_over_err=%d rx_crc_err=%d '
-                         'collisions=%d' % (stat.port_no, stat.rx_packets,
-                                            stat.tx_packets, stat.rx_bytes,
-                                            stat.tx_bytes, stat.rx_dropped,
-                                            stat.tx_dropped, stat.rx_errors,
-                                            stat.tx_errors, stat.rx_frame_err,
-                                            stat.rx_over_err, stat.rx_crc_err,
-                                            stat.collisions))
-        self.logger.debug('OFPPortStatsReply received: body=%s', stats)
-```
 
 
 #### Queue Statistics
@@ -872,7 +860,7 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPQueueStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -884,22 +872,6 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.6 of the OpenFlow spec.
-
-Example:
-```python
-    @set_ev_cls(ofp_event.EventOFPQueueStatsReply, MAIN_DISPATCHER)
-    def queue_stats_reply_handler(self, ev):
-        msg = ev.msg
-        body = msg.body
-
-        stats = []
-        for stat in body:
-            stats.append('port_no=%d queue_id=%d '
-                         'tx_bytes=%d tx_packets=%d tx_errors=%d' %
-                         (stat.port_no, stat.queue_id, stat.tx_packets,
-                          stat.tx_bytes, stat.tx_packets, stat.tx_errors))
-        self.logger.debug('OFPQueueStatsReply received: body=%s', stats)
-```
 
 
 #### Group Statistics
@@ -933,7 +905,7 @@ class OFPGroupStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPGroupStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -971,7 +943,7 @@ class OFPGroupDescStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPGroupDescStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
@@ -1010,7 +982,7 @@ class OFPGroupFeaturesStatsRequest(OFPStatsRequest):
 </tr>
 </table>
 
-**OFPGroupFeaturesStatsReply**
+**OFPStatsReply**
 <table>
 <tr>
 <th>attribute</th><th>description</th>
