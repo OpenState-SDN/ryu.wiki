@@ -1785,7 +1785,7 @@ class OFPMatch(object):
 <tr>
 <td>set_dl_src(self, dl_src)</td>
 <td>Ethernet source address</td>
-<td>
+</tr>
 
 <tr>
 <td>set_dl_src_masked(self, dl_src, mask)</td>
