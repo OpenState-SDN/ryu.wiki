@@ -54,21 +54,21 @@ We use Ubuntu 12.04 Server on both node.
 On this document, the following addresses are used in each network and host.
 
 * Networks
-  * Public Network: 192.168.100.0/24
-  * Private Network: 192.168.0.0/24
+    * Public Network: 192.168.100.0/24
+    * Private Network: 192.168.0.0/24
 
 * Hosts
-  * Controller Node:
-    * Host name: controller
-    * IP address: 192.168.0.10
+    * Controller Node:
+        * Host name: controller
+        * IP address: 192.168.0.10
 
-  * Compute Node:
-    * Host name: compute
-    * IP address: 192.168.0.11
+    * Compute Node:
+        * Host name: compute
+        * IP address: 192.168.0.11
 
-  * Client:
-    * Host name: client
-    * IP address: 192.168.100.200
+    * Client:
+        * Host name: client
+        * IP address: 192.168.100.200
 
 This picture illustrates network components of the inside of each node.
 
@@ -102,10 +102,10 @@ Install ``git`` package to get software.
 
     $ sudo apt-get install git
 
-Download ``devstack`` that was customized for Ryu.
+Download ``devstack``.
 
     $ cd
-	$ git clone git://github.com/openstack-dev/devstack.git -b stable/grizzly
+    $ git clone https://github.com/openstack-dev/devstack.git -b stable/grizzly
 
 ### 2.1 Controller Node
 
@@ -146,8 +146,8 @@ localrc:
 
     SERVICE_HOST=192.168.0.10
     disable_service n-net
-	enable_service quantum q-svc q-agt q-l3 q-dhcp q-meta q-lbaas
-	enable_service ryu
+    enable_service quantum q-svc q-agt q-l3 q-dhcp q-meta q-lbaas
+    enable_service ryu
     FLOATING_RANGE=192.168.100.0/24
     Q_PLUGIN=ryu
 
@@ -164,14 +164,6 @@ localrc:
 
     RYU_REPO=${GIT_BASE}/osrg/ryu.git
     RYU_BRANCH=master
-
-    CINDER_BRANCH=stable/grizzly
-    NOVA_BRANCH=stable/grizzly
-    SWIFT_BRANCH=stable/grizzly
-    GLANCE_BRANCH=stable/grizzly
-    KEYSTONE_BRANCH=stable/grizzly
-    HORIZON_BRANCH=stable/grizzly
-	QUANTUM_REPO=stable/grizzly
 
 local.sh:
 
@@ -207,7 +199,7 @@ localrc:
 
     SERVICE_HOST=192.168.0.10
     disable_all_services
-    enable_service rabbit n-cpu quantum q-agt
+    enable_service n-cpu quantum q-agt
     Q_PLUGIN=ryu
 
     Q_HOST=$SERVICE_HOST
@@ -221,14 +213,6 @@ localrc:
 
     RYU_REPO=${GIT_BASE}/osrg/ryu.git
     RYU_BRANCH=master
-
-    CINDER_BRANCH=stable/grizzly
-    NOVA_BRANCH=stable/grizzly
-    SWIFT_BRANCH=stable/grizzly
-    GLANCE_BRANCH=stable/grizzly
-    KEYSTONE_BRANCH=stable/grizzly
-    HORIZON_BRANCH=stable/grizzly
-	QUANTUM_REPO=stable/grizzly
 
 ## 3. Play Ryu and OpenStack
 
