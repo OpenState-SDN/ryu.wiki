@@ -25,7 +25,7 @@ VMs with nova commands.
 
 Open the following URL with a browser:
 
-http://sourceforge.net/projects/ryu/files/vmimages/Grizzly/ryuvm3.qcow2/download
+http://sourceforge.net/projects/ryu/files/vmimages/Grizzly/ryuvm3-1.qcow2/download
 
 The downloading automatically starts (the size is 328.9 MB).
 
@@ -39,8 +39,8 @@ http://sourceforge.net/projects/ryu/files/vmimages/Grizzly/ryu_priv.xml/download
 
 Then you copy it to appropriate places:
 
-    $ sudo cp ryuvm3.qcow2 /var/lib/libvirt/images/ryu1.qcow2
-    $ sudo cp ryuvm3.qcow2 /var/lib/libvirt/images/ryu2.qcow2
+    $ sudo cp ryuvm3-1.qcow2 /var/lib/libvirt/images/ryu1.qcow2
+    $ sudo cp ryuvm3-1.qcow2 /var/lib/libvirt/images/ryu2.qcow2
     $ sudo cp ryu1.xml ryu2.xml /etc/libvirt/qemu/
     $ sudo cp ryu_pub.xml ryu_priv.xml /etc/libvirt/qemu/networks/
 
@@ -222,7 +222,7 @@ Run the guest VM instance by "demo" user
     | id                                   | name    | subnets                                          |
     +--------------------------------------+---------+--------------------------------------------------+
     | 620f0387-2848-447c-9872-e457ba8609c9 | private | fcd24fca-fefc-4285-b3b4-90b9b93e6a0f 10.0.0.0/24 |
-    | 9da66905-9378-4595-98ad-51e8f6d729e1 | nova    | 801c76af-74b3-4fbe-a9f5-be6472295185             |
+    | 9da66905-9378-4595-98ad-51e8f6d729e1 | public  | 801c76af-74b3-4fbe-a9f5-be6472295185             |
     +--------------------------------------+---------+--------------------------------------------------+
     $ nova boot --flavor m1.nano --image 6739e47b-e529-46f3-95d4-892d302c1453 --nic net-id=620f0387-2848-447c-9872-e457ba8609c9 vm1
 
@@ -245,7 +245,7 @@ It is easy to add a compute node, but there are some instructions.
 
 First, copy the VM image for the new compute node.
 
-    $ sudo cp ryuvm3.qcow2 /var/lib/libvirt/images/ryu3.qcow2
+    $ sudo cp ryuvm3-1.qcow2 /var/lib/libvirt/images/ryu3.qcow2
 
 Second, copy the configuration file of a compute node and modify it.
 
