@@ -159,11 +159,14 @@ localrc:
     KEYSTONE_SERVICE_HOST=$SERVICE_HOST
     RYU_API_HOST=$SERVICE_HOST
     RYU_OFP_HOST=$SERVICE_HOST
-
-    RYU_APPS=ryu.app.gre_tunnel,ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_conf_switch,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater
-
-    RYU_REPO=${GIT_BASE}/osrg/ryu.git
-    RYU_BRANCH=master
+    
+    MYSQL_PASSWORD=mysql
+    RABBIT_PASSWORD=rabbit
+    SERVICE_TOKEN=service
+    SERVICE_PASSWORD=admin
+    ADMIN_PASSWORD=admin
+    
+    RYU_APPS=ryu.app.gre_tunnel,ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_conf_switch,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.rest_quantum
 
 local.sh:
 
@@ -210,9 +213,12 @@ localrc:
     KEYSTONE_SERVICE_HOST=$SERVICE_HOST
     RYU_API_HOST=$SERVICE_HOST
     RYU_OFP_HOST=$SERVICE_HOST
-
-    RYU_REPO=${GIT_BASE}/osrg/ryu.git
-    RYU_BRANCH=master
+    
+    MYSQL_PASSWORD=mysql
+    RABBIT_PASSWORD=rabbit
+    SERVICE_TOKEN=service
+    SERVICE_PASSWORD=admin
+    ADMIN_PASSWORD=admin
 
 ## 3. Play Ryu and OpenStack
 
@@ -226,12 +232,13 @@ Controller Node:
     $ ./stack.sh
     [snip]
 
+    Horizon is now available at http://192.168.0.10/
     Keystone is serving at http://192.168.0.10:5000/v2.0/
     Examples on using novaclient command line is in exercise.sh
     The default users are: admin and demo
-    The password: keystone
+    The password: admin
     This is your host ip: 192.168.0.10
-    stack.sh completed in 162 seconds.
+    stack.sh completed in 2459 seconds.
     $
 
 Then start devstack on compute node.
@@ -245,13 +252,14 @@ Confirm the status of services.
 
     $ cd ~/devstack
     $ . ./openrc admin admin
-    $ nova-manage service list
+    $ nova-manage service list 2>/dev/null
     Binary           Host                                 Zone             Status     State Updated_At
-    nova-compute     controller                           nova             enabled    :-)   2012-10-11 09:17:46
-    nova-cert        controller                           nova             enabled    :-)   2012-10-11 09:17:51
-    nova-scheduler   controller                           nova             enabled    :-)   2012-10-11 09:17:43
-    nova-consoleauth controller                           nova             enabled    :-)   2012-10-11 09:17:47
-    nova-compute     compute                              nova             enabled    :-)   2012-10-11 09:17:48
+    nova-conductor   ryu1                                 internal         enabled    :-)   2013-04-21 07:53:01
+    nova-compute     ryu1                                 nova             enabled    :-)   2013-04-21 07:53:05
+    nova-cert        ryu1                                 internal         enabled    :-)   2013-04-21 07:53:04
+    nova-scheduler   ryu1                                 internal         enabled    :-)   2013-04-21 07:53:05
+    nova-consoleauth ryu1                                 internal         enabled    :-)   2013-04-21 07:53:01
+    nova-compute     ryu2                                 nova             enabled    :-)   2013-04-21 07:53:08
     $
 
 ### 3.2 Run VM
@@ -271,45 +279,54 @@ Example:
     | 2  | m1.small  | 2048      | 20   | 0         |      | 1     | 1.0         | True      | {}          |
     | 3  | m1.medium | 4096      | 40   | 0         |      | 2     | 1.0         | True      | {}          |
     | 4  | m1.large  | 8192      | 80   | 0         |      | 4     | 1.0         | True      | {}          |
+    | 42 | m1.nano   | 64        | 0    | 0         |      | 1     | 1.0         | True      | {}          |
     | 5  | m1.xlarge | 16384     | 160  | 0         |      | 8     | 1.0         | True      | {}          |
+    | 84 | m1.micro  | 128       | 0    | 0         |      | 1     | 1.0         | True      | {}          |
     +----+-----------+-----------+------+-----------+------+-------+-------------+-----------+-------------+
     $ nova image-list
     +--------------------------------------+---------------------------------+--------+--------+
     | ID                                   | Name                            | Status | Server |
     +--------------------------------------+---------------------------------+--------+--------+
-    | c0051ff9-39a6-405d-b671-b56c08bd7dfa | cirros-0.3.0-x86_64-uec         | ACTIVE |        |
-    | 4afc9464-5d14-4892-a900-186ac45db9ab | cirros-0.3.0-x86_64-uec-kernel  | ACTIVE |        |
-    | 6ed779fb-6555-40e8-91ad-0cf008d38573 | cirros-0.3.0-x86_64-uec-ramdisk | ACTIVE |        |
+    | d3991edc-5481-459a-ace2-d3a821e66996 | cirros-0.3.1-x86_64-uec         | ACTIVE |        |
+    | bfb451e5-23fc-4221-b139-b60528c7c823 | cirros-0.3.1-x86_64-uec-kernel  | ACTIVE |        |
+    | d968be6c-ba60-477f-9abc-67e96c26ff0d | cirros-0.3.1-x86_64-uec-ramdisk | ACTIVE |        |
     +--------------------------------------+---------------------------------+--------+--------+
     $ quantum net-list
-    +--------------------------------------+---------+--------------------------------------+
-    | id                                   | name    | subnets                              |
-    +--------------------------------------+---------+--------------------------------------+
-    | c265268c-7d86-4561-a30a-475fc8beddfe | ext_net | cf74c5a1-0c5b-4810-b7d4-98e6ea724680 |
-    | c426ba2c-de29-4744-a072-77e7bf6d87d9 | net1    | f18c803a-8420-484a-a975-23d7be479515 |
-    +--------------------------------------+---------+--------------------------------------+
-    $ nova boot --flavor 1 --image c0051ff9-39a6-405d-b671-b56c08bd7dfa --nic net-id=c426ba2c-de29-4744-a072-77e7bf6d87d9 vm1
+    +--------------------------------------+---------+--------------------------------------------------+
+    | id                                   | name    | subnets                                          |
+    +--------------------------------------+---------+--------------------------------------------------+
+    | 489b9cbc-2cb4-455c-be88-01c60680158d | public  | 3d438a4f-fd94-4fcb-9b4a-068d50eb119d             |
+    | e57b0e48-4b95-432b-b4c5-d50a51d81329 | private | 2f8f8886-2ebc-4fb3-b355-bc76d5f633ed 10.0.0.0/24 |
+    +--------------------------------------+---------+--------------------------------------------------+
+    $ nova boot --flavor m1.tiny --image d3991edc-5481-459a-ace2-d3a821e66996 --nic net-id=e57b0e48-4b95-432b-b4c5-d50a51d81329 vm1
+    
     $ nova list
-    +--------------------------------------+------+--------+---------------+
-    | ID                                   | Name | Status | Networks      |
-    +--------------------------------------+------+--------+---------------+
-    | 3f22f259-ab36-435e-9d58-1b5c5efb1b57 | vm1  | ACTIVE | net1=10.0.0.3 |
-    +--------------------------------------+------+--------+---------------+
-
+    +--------------------------------------+------+--------+------------------+
+    | ID                                   | Name | Status | Networks         |
+    +--------------------------------------+------+--------+------------------+
+    | 41d16d84-e45a-42cb-9800-a2ccfac7f6c8 | vm1  | ACTIVE | private=10.0.0.3 |
+    +--------------------------------------+------+--------+------------------+
 
 ### 3.3 Security Groups
 
 Setting up Security Groups by the following commands.
 
-    nova secgroup-add-rule <group name> icmp <from-type> <to-type> <cidr>
-    nova secgroup-add-rule <group name> tcp <from-port> <to-port> <cidr>
-    nova secgroup-add-rule <group name> udp <from-port> <to-port> <cidr>
+    quantum security-group-rule-create --protocol icmp <group id>
+    quantum security-group-rule-create --protocol tcp --port-range-min <from-port> --port-range-max <to-port> <group id>
+    quantum security-group-rule-create --protocol udp --port-range-min <from-port> --port-range-max <to-port> <group id>
 
 Example:
 
-    $ nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
-    $ nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
-
+    $ cd devstack
+    $ . ./openrc demo demo
+    $ quantum security-group-list
+    +--------------------------------------+---------+-------------+
+    | id                                   | name    | description |
+    +--------------------------------------+---------+-------------+
+    | a699094b-18e6-437f-97f8-754244bac679 | default | default     |
+    +--------------------------------------+---------+-------------+
+    $ quantum security-group-rule-create --protocol icmp a699094b-18e6-437f-97f8-754244bac679
+    $ quantum security-group-rule-create --protocol tcp --port-range-min 22 --port-range-max 22 a699094b-18e6-437f-97f8-754244bac679
 
 ### 3.4 Associate Floating IP
 
@@ -320,43 +337,36 @@ Associate Floating IP with VM.
 
 Example:
 
-    $ quantum net-list
-    +--------------------------------------+---------+--------------------------------------+
-    | id                                   | name    | subnets                              |
-    +--------------------------------------+---------+--------------------------------------+
-    | c265268c-7d86-4561-a30a-475fc8beddfe | ext_net | cf74c5a1-0c5b-4810-b7d4-98e6ea724680 |
-    | c426ba2c-de29-4744-a072-77e7bf6d87d9 | net1    | f18c803a-8420-484a-a975-23d7be479515 |
-    +--------------------------------------+---------+--------------------------------------+
-    $ quantum port-list
-    +--------------------------------------+------+-------------------+---------------------------------------------------------------------------------+
-    | id                                   | name | mac_address       | fixed_ips                                                                       |
-    +--------------------------------------+------+-------------------+---------------------------------------------------------------------------------+
-    | 2487aacc-bc52-4b28-b959-f20989288ec5 |      | fa:16:3e:27:2e:9e | {"subnet_id": "f18c803a-8420-484a-a975-23d7be479515", "ip_address": "10.0.0.3"} |
-    | 2643f293-6170-464e-9d7b-0057769ff01b |      | fa:16:3e:8e:19:c2 | {"subnet_id": "f18c803a-8420-484a-a975-23d7be479515", "ip_address": "10.0.0.1"} |
-    | 8d13c7cb-eeee-4744-97d8-1eacf16b7264 |      | fa:16:3e:0e:55:8b | {"subnet_id": "f18c803a-8420-484a-a975-23d7be479515", "ip_address": "10.0.0.2"} |
-    +--------------------------------------+------+-------------------+---------------------------------------------------------------------------------+
-    $ quantum floatingip-create c265268c-7d86-4561-a30a-475fc8beddfe
+    $ quantum floatingip-create public
     Created a new floatingip:
     +---------------------+--------------------------------------+
     | Field               | Value                                |
     +---------------------+--------------------------------------+
     | fixed_ip_address    |                                      |
     | floating_ip_address | 192.168.100.3                        |
-    | floating_network_id | c265268c-7d86-4561-a30a-475fc8beddfe |
-    | id                  | dcfeeb00-298f-4b17-9b85-b1918a2ae84d |
+    | floating_network_id | 489b9cbc-2cb4-455c-be88-01c60680158d |
+    | id                  | 57f641bc-7a58-488b-8f49-6905df949921 |
     | port_id             |                                      |
     | router_id           |                                      |
-    | tenant_id           | 1082ef1b89004ff58e6af9b9fac20026     |
+    | tenant_id           | 67c2261a332349c28a81c7fc6700b781     |
     +---------------------+--------------------------------------+
-    $ quantum floatingip-associate dcfeeb00-298f-4b17-9b85-b1918a2ae84d 2487aacc-bc52-4b28-b959-f20989288ec5
-    Associated floatingip dcfeeb00-298f-4b17-9b85-b1918a2ae84d
+    $ quantum port-list
+    +--------------------------------------+------+-------------------+---------------------------------------------------------------------------------+
+    | id                                   | name | mac_address       | fixed_ips                                                                       |
+    +--------------------------------------+------+-------------------+---------------------------------------------------------------------------------+
+    | 3c2e640e-8274-4d59-ba7f-9f926d4f5fcc |      | fa:16:3e:20:6f:19 | {"subnet_id": "2f8f8886-2ebc-4fb3-b355-bc76d5f633ed", "ip_address": "10.0.0.4"} |
+    | 4fc9ce34-2b91-45d5-b266-b8b41b199f7f |      | fa:16:3e:d6:25:25 | {"subnet_id": "2f8f8886-2ebc-4fb3-b355-bc76d5f633ed", "ip_address": "10.0.0.3"} |
+    | 62e83796-67ce-416c-b25b-5340ebfad39b |      | fa:16:3e:d1:df:e5 | {"subnet_id": "2f8f8886-2ebc-4fb3-b355-bc76d5f633ed", "ip_address": "10.0.0.1"} |
+    | a06db3e1-62d5-408f-b8a5-d3b6c90533c8 |      | fa:16:3e:79:e8:f4 | {"subnet_id": "2f8f8886-2ebc-4fb3-b355-bc76d5f633ed", "ip_address": "10.0.0.2"} |
+    +--------------------------------------+------+-------------------+---------------------------------------------------------------------------------+
+    $ quantum floatingip-associate 57f641bc-7a58-488b-8f49-6905df949921 4fc9ce34-2b91-45d5-b266-b8b41b199f7f
+    Associated floatingip 57f641bc-7a58-488b-8f49-6905df949921
     $ quantum floatingip-list
     +--------------------------------------+------------------+---------------------+--------------------------------------+
     | id                                   | fixed_ip_address | floating_ip_address | port_id                              |
     +--------------------------------------+------------------+---------------------+--------------------------------------+
-    | dcfeeb00-298f-4b17-9b85-b1918a2ae84d | 10.0.0.3         | 192.168.100.3       | 2487aacc-bc52-4b28-b959-f20989288ec5 |
+    | 57f641bc-7a58-488b-8f49-6905df949921 | 10.0.0.3         | 192.168.100.3       | 4fc9ce34-2b91-45d5-b266-b8b41b199f7f |
     +--------------------------------------+------------------+---------------------+--------------------------------------+
-
 
 ### 3.5 Access to VM from client host
 
@@ -380,11 +390,6 @@ Run ping and ssh login to VM via Floating IP from client.
     rtt min/avg/max/mdev = 0.718/2.055/13.216/3.720 ms
     $
     $ ssh cirros@192.168.100.3
-    The authenticity of host '192.168.100.3 (192.168.100.3)' can't be established.
-    RSA key fingerprint is a0:ed:1a:09:3a:35:21:5f:86:4e:8e:be:c0:c5:93:bd.
-    Are you sure you want to continue connecting (yes/no)? yes
-    Warning: Permanently added '192.168.100.3' (RSA) to the list of known hosts.
-
     cirros@192.168.100.3's password: cubswin:)
     $ ifconfig
     eth0      Link encap:Ethernet  HWaddr FA:16:3E:27:2E:9E
