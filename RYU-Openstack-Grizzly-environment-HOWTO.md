@@ -1,10 +1,8 @@
 ====================================
 Instructions for construction of Openstack grizzly environment with Ryu using devstack
 ====================================
-*IMPORTANT: As of this writing, OpenStack grizzly hasn't been released yet, and grizzly branch hasn't been created yet so that this won't work*
-*TODO: Once OpenStack grizzly is released, test this, fix it up if necessary, and remove this notice.*
 
-This document explains how to construct OpenStack grizzly environment with Ryu using customized devstack.
+This document explains how to construct OpenStack grizzly environment with Ryu using devstack.
 
 ## 1. System structure
 
