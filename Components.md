@@ -57,9 +57,12 @@ An implementation of sFlow and NetFlow.
 ## Third party libraries
 ### ryu/contrib/ovs
 Open vSwitch python binding.
+Used by ryu/lib/ovs.
 
 ### ryu/contrib/oslo/config
 Oslo configuration library.
+Used for ryu-manager's command-line options and configuration files.
 
 ### ryu/contrib/ncclient
 Python library for NETCONF clients.
+Used by ryu/lib/of_config.
