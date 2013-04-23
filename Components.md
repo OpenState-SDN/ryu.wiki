@@ -31,7 +31,28 @@ Basic OpenFlow handling including negotiation.
 ### ryu/ofproto
 
 ## Ryu applications
-### ryu/app
+### ryu/app/cbench.py
+A dumb OpenFlow 1.0 responder for benchmarking the controller framework.
+Intended to be used with oflops cbench.
+
+### ryu/app/simple_switch.py
+An OpenFlow 1.0 L2 learning switch implementation.
+
+### ryu/app/simple_isolation.py
+MAC address based isolation logic.
+
+### ryu/app/simple_vlan.py
+VLAN based isolation logic.
+
+### ryu/app/gre_tunnel.py
+Flow table updater for OpenStack integration.
+Despite of the name, this isn't GRE specific.
+
+### ryu/app/tunnel_port_updater.py
+Tunnel port updater for OpenStack integration.
+
+### ryu/app/rest.py
+Provide a basic set of REST API.
 
 ### ryu/topology
 Switch and link discovery module.
