@@ -1,6 +1,6 @@
 Welcome to the ryu wiki!
-* [Installing Ryu](https://github.com/osrg/ryu/wiki/Installing_Ryu)
-* [Invoking Ryu](https://github.com/osrg/ryu/wiki/Invoking_Ryu)
+* [Installing Ryu](https://github.com/osrg/ryu/wiki/Installing-Ryu)
+* [Invoking Ryu](https://github.com/osrg/ryu/wiki/Invoking-Ryu)
 * [API](https://github.com/osrg/ryu/wiki/API)
 * [Components](https://github.com/osrg/ryu/wiki/Components)
 * [OpenStack](https://github.com/osrg/ryu/wiki/OpenStack)
