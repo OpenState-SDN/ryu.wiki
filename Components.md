@@ -51,8 +51,34 @@ Despite of the name, this isn't GRE specific.
 ### ryu/app/tunnel_port_updater.py
 Tunnel port updater for OpenStack integration.
 
+### ryu/app/quantum_adapter.py
+Listen OpenFlow port status change notifications from switches.
+Consult ovsdb to retrieve the corresponding port uuid.
+Notify relevant parties, including quantum (via Ryu plug-in) and
+Ryu applications. (via Ryu Events)
+
 ### ryu/app/rest.py
 Provide a basic set of REST API.
+Used by OpenStack Ryu plug-in.
+* Network registration
+* End-point port management (OpenFlow port number, MAC address for anti-spoofing)
+
+### ryu/app/rest_conf_switch.py
+Provide a set of REST API for switch configurations.
+Used by OpenStack Ryu agent.
+* Per-switch Key-Value store
+
+### ryu/app/rest_quantum.py
+Provide a set of REST API for OpenStack quantum Ryu plug-in.
+Used by OpenStack Ryu plug-in.
+* Interface (uuid in ovsdb) registration
+* Manage interface association to a network.
+
+### ryu/app/rest_tunnel.py
+Provide a set of REST API for tunnel key management.
+Used by OpenStack Ryu plug-in.
+* Tunnel key registration for a network
+* Manage switches and their ports which are used to establish a tunnel
 
 ### ryu/topology
 Switch and link discovery module.
