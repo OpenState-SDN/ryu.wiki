@@ -69,7 +69,7 @@ Used by OpenStack Ryu agent.
 * Per-switch Key-Value store
 
 ### ryu/app/rest_quantum.py
-Provide a set of REST API for OpenStack quantum Ryu plug-in.
+Provide a set of REST API dedicated to OpenStack quantum Ryu plug-in.
 Used by OpenStack Ryu plug-in.
 * Interface (uuid in ovsdb) registration
 * Manage interface association to a network.
