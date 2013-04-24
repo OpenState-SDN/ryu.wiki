@@ -290,7 +290,7 @@ An instance has at least the following attributes.
 </table>
 ## ryu.controller.dpset.EventPortDelete
 An event class for switch port status notification.
-This event is generated when a new port is removed from a switch.
+This event is generated when a port is removed from a switch.
 For OpenFlow switches, one can get the same notification by observing
 ryu.controller.ofp_event.EventOFPPortStatus.
 An instance has at least the following attributes.
