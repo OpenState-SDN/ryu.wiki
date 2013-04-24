@@ -180,6 +180,10 @@ is used to check the interest.
 <td>ryu.controller.handler.MAIN_DISPATCHER</td>
 <td>Switch-features message received and sent set-config message</td>
 </tr>
+<tr>
+<td>ryu.controller.handler.DEAD_DISPATCHER</td>
+<td>Disconnect from the peer.  Or disconnecting due to some unrecoverable errors.</td>
+</tr>
 </table>
 
 ## ryu.controller.controller.Datapath
