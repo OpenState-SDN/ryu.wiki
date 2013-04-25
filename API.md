@@ -4,7 +4,7 @@
 
 ### Threads, events, and event queues
 
-Ryu applications are single-threaded entities which implements
+Ryu applications are single-threaded entities which implement
 various functionalities in Ryu.  Events are messages between them.
 
 Ryu applications send asynchronous events each other.
@@ -91,9 +91,8 @@ For example, OFPPacketIn has the following attributes.
 * msg.in_reason
 * msg.data
 
-
-
-
+See [OpenFlow in Ryu](https://github.com/osrg/ryu/wiki/OpenFlow-in-Ryu)
+for more info about OpenFlow messages.
 
 ## ryu.base.app_manager.RyuApp
 
@@ -329,5 +328,30 @@ An instance has at least the following attributes.
 <tr>
 <td>port</td>
 <td>port number</td>
+</tr>
+</table>
+## ryu.controller.network.EventNetworkPort
+An event class for port notification.
+This event is generated when a port is introduced to or removed from a network.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>network_id</td>
+<td>Network ID</td>
+</tr>
+<tr>
+<td>dpid</td>
+<td>OpenFlow Datapath ID of the switch to which the port belongs.</td>
+</tr>
+<tr>
+<td>port_no</td>
+<td>OpenFlow port number of the port</td>
+</tr>
+<tr>
+<td>add_del</td>
+<td>True for adding a port.  False for removing a port.</td>
 </tr>
 </table>
