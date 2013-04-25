@@ -4,10 +4,13 @@
 
 ### Threads, events, and event queues
 
-Ryu applications send asynchronous messages called events
-each other.
+Ryu applications are single-threaded entities which implements
+various functionalities in Ryu.  Events are messages between them.
+
+Ryu applications send asynchronous events each other.
 Besides that, there are some Ryu-internal event sources which
-are not Ryu applications.
+are not Ryu applications.  One of examples of such event sources
+is OpenFlow controller.
 While an event can currently contain arbitrary python objects,
 it's discouraged to pass complex objects (eg. unpickleable objects)
 between Ryu applications.
@@ -22,7 +25,9 @@ the event processing thread, it should be careful for blocking.
 I.e. while an event handler is blocked, no further events for
 the Ryu application will be processed.
 
-While synchronous requests uses the same machinary as ordinary
+There are kinds of events which are used to implement synchronous
+inter-application calls between Ryu applications.
+While such requests uses the same machinary as ordinary
 events, their replies are put on another queue dedicated to replies
 to avoid deadlock.
 (Because, unlike erlang, our queue doesn't support selective receive.)
