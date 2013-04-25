@@ -331,8 +331,9 @@ An instance has at least the following attributes.
 </tr>
 </table>
 ## ryu.controller.network.EventNetworkPort
-An event class for port notification.
-This event is generated when a port is introduced to or removed from a network.
+An event class for notification of port arrival and deperture.
+This event is generated when a port is introduced to or removed from a network
+by the REST API.
 An instance has at least the following attributes.
 <table>
 <tr>
@@ -353,5 +354,48 @@ An instance has at least the following attributes.
 <tr>
 <td>add_del</td>
 <td>True for adding a port.  False for removing a port.</td>
+</tr>
+</table>
+## ryu.controller.network.EventNetworkDel
+An event class for network deletion.
+This event is generated when a network is deleted by the REST API.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>network_id</td>
+<td>Network ID</td>
+</tr>
+</table>
+## ryu.controller.network.EventMacAddress
+An event class for end-point MAC address registration.
+This event is generated when a end-point MAC address is updated
+by the REST API.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>network_id</td>
+<td>Network ID</td>
+</tr>
+<tr>
+<td>dpid</td>
+<td>OpenFlow Datapath ID of the switch to which the port belongs.</td>
+</tr>
+<tr>
+<td>port_no</td>
+<td>OpenFlow port number of the port</td>
+</tr>
+<tr>
+<td>mac_address</td>
+<td>The new MAC address of the port</td>
+</tr>
+<tr>
+<td>add_del</td>
+<td>True if this event is a result of a port removal.  Otherwise True.</td>
 </tr>
 </table>
