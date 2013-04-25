@@ -27,7 +27,7 @@ Open the following URL with a browser:
 
 http://sourceforge.net/projects/ryu/files/vmimages/Grizzly/ryuvm3-1.qcow2/download
 
-The downloading automatically starts (the size is 328.9 MB).
+The downloading automatically starts (the size is 328.8 MB).
 
 Also you can download configuration file for VM and virtual network from the following
 URLs.
