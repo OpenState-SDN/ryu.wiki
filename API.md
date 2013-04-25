@@ -400,3 +400,63 @@ Otherwise the new MAC address.</td>
 <td>False if this event is a result of a port removal.  Otherwise True.</td>
 </tr>
 </table>
+## ryu.controller.tunnels.EventTunnelKeyAdd
+An event class for tunnel key registration.
+This event is generated when a tunnel key is registered or updated
+by the REST API.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>network_id</td>
+<td>Network ID</td>
+</tr>
+<tr>
+<td>tunnel_key</td>
+<td>Tunnel Key</td>
+</tr>
+</table>
+## ryu.controller.tunnels.EventTunnelKeyDel
+An event class for tunnel key registration.
+This event is generated when a tunnel key is removed by the REST API.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>network_id</td>
+<td>Network ID</td>
+</tr>
+<tr>
+<td>tunnel_key</td>
+<td>Tunnel Key</td>
+</tr>
+</table>
+## ryu.controller.tunnels.EventTunnelPort
+An event class for tunnel port registration.
+This event is generated when a tunnel port is added or removed by the REST API.
+An instance has at least the following attributes.
+<table>
+<tr>
+<th>Attribute</th><th>Description</th>
+</tr>
+<tr>
+<td>dpid</td>
+<td>OpenFlow Datapath ID</td>
+</tr>
+<tr>
+<td>port_no</td>
+<td>OpenFlow port number</td>
+</tr>
+<tr>
+<td>remote_dpid</td>
+<td>OpenFlow port number of the tunnel peer</td>
+</tr>
+<tr>
+<td>add_del</td>
+<td>True for adding a tunnel.  False for removal.</td>
+</tr>
+</table>
