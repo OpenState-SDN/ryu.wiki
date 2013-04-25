@@ -392,10 +392,11 @@ An instance has at least the following attributes.
 </tr>
 <tr>
 <td>mac_address</td>
-<td>The new MAC address of the port</td>
+<td>The old MAC address of the port if add_del is False.
+Otherwise the new MAC address.</td>
 </tr>
 <tr>
 <td>add_del</td>
-<td>True if this event is a result of a port removal.  Otherwise True.</td>
+<td>False if this event is a result of a port removal.  Otherwise True.</td>
 </tr>
 </table>
