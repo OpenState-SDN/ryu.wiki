@@ -1549,20 +1549,6 @@ class OFPBarrierRequest(MsgBase):
 
 This class has no special attribute.
 
-Example:
-```python
-    def send_barrier_request(self, datapath):
-        ofp = datapath.ofproto
-        ofp_parser = datapath.ofproto_parser
-
-        req = ofp_parser.OFPBarrierRequest(datapath)
-        datapath.send_msg(req)
-
-    @set_ev_cls(ofp_event.EventOFPBarrierReply, MAIN_DISPATCHER)
-    def barrier_reply_handler(self, ev):
-        self.logger.debug('OFPBarrierReply received')
-```
-
 For more details, see section of A.3.8 of the OpenFlow spec.
 
 Example:
