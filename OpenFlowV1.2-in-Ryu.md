@@ -85,6 +85,21 @@ Example:
 
         req = ofp_parser.OFPFeaturesRequest(datapath)
         datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+    def main_switch_features_handler(self, ev):
+        msg = ev.msg
+
+        ports = []
+        for _port_no, port in msg.ports.items():
+            ports.append('no=%s name=%s' % (port.port_no,
+                                            port.name.rstrip('\\0')))
+
+        self.logger.debug('OFPSwitchFeatures received: '
+                          'datapath_id = %016x n_buffers = %d '
+                          'n_tables = %d capabilities = %08x ports = %s',
+                          msg.datapath_id, msg.n_buffers, msg.n_tables,
+                          msg.capabilities, ports)
 ```
 
 
@@ -191,6 +206,28 @@ Example:
 
         req = ofp_parser.OFPGetConfigRequest(datapath)
         datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPGetConfigReply, MAIN_DISPATCHER)
+    def get_config_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        if msg.flags == ofp.OFPC_FRAG_NORMAL:
+            flags = 'NORMAL'
+        elif msg.flags == ofp.OFPC_FRAG_DROP:
+            flags = 'DROP'
+        elif msg.flags == ofp.OFPC_FRAG_REASM:
+            flags = 'REASM'
+        elif msg.flags == ofp.OFPC_FRAG_MASK:
+            flags = 'MASK'
+        elif msg.flags == ofp.OFPC_INVALID_TTL_TO_CONTROLLER:
+            flags = 'INVALID_TTL_TO_CONTROLLER'
+        else:
+            flags = 'unknown'
+        self.logger.debug('OFPGetConfigReply received: '
+                          'flags=%s miss_send_len=%d',
+                          flags, msg.miss_send_len)
 ```
 
 
@@ -238,6 +275,17 @@ OFPTC_TABLE_MISS_MASK
 </table>
 
 For more details, see section of A.3.3 of the OpenFlow spec.
+
+Example:
+```python
+    def send_table_mod(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPTableMod(datapath, 1,
+                                     ofp.OFPTC_TABLE_MISS_CONTROLLER)
+        datapath.send_msg(req)
+```
 
 
 ### Modify State Messages
@@ -364,6 +412,29 @@ OFPFF_RESET_COUNTS
 
 For more details, see section of A.3.4.1 of the OpenFlow spec.
 
+Example:
+```python
+    def send_flow_mod(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        match = ofp_parser.OFPMatch()
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL, 0)]
+        inst = [ofp_parser.OFPInstructionActions(ofp.OFPIT_APPLY_ACTIONS,
+                                                 actions)]
+        req = ofp_parser.OFPFlowMod(datapath=datapath,
+                                    cookie=0, cookie_mask=0,
+                                    table_id=0, command=ofp.OFPFC_ADD,
+                                    idle_timeout=0, hard_timeout=0,
+                                    priority=32768,
+                                    buffer_id=0xffffffff,
+                                    out_port=ofp.OFPP_ANY,
+                                    out_group=ofp.OFPG_ANY,
+                                    flags=ofp.OFPFF_SEND_FLOW_REM,
+                                    match=match, instructions=inst)
+        datapath.send_msg(req)
+```
+
 
 #### Modify Group Entry Message
 
@@ -428,6 +499,22 @@ OFPGT_FF
 
 For more details, see section of A.3.4.2 of the OpenFlow spec.
 
+Example:
+```python
+    def send_group_mod(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_NORMAL, 0)]
+        buckets = [ofp_parser.OFPBucket(len_=0, weight=0, watch_port=0,
+                                        watch_group=0, actions=actions)]
+        req = ofp_parser.OFPGroupMod(datapath=datapath,
+                                     command=ofp.OFPFC_ADD,
+                                     type_=ofp.OFPGT_ALL,
+                                     group_id=0,
+                                     buckets=buckets)
+        datapath.send_msg(req)
+```
 
 #### Port Modification Message
 
@@ -514,6 +601,24 @@ OFPPF_PAUSE_ASYM
 
 For more details, see section of A.3.4.3 of the OpenFlow spec.
 
+Example:
+```python
+    def send_port_mod(self, datapath, port):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPPortMod(
+            datapath=datapath, port_no=port.port_no, hw_addr=port.hw_addr,
+            config=0,
+            mask=(ofp.OFPPC_PORT_DOWN | ofp.OFPPC_NO_RECV |
+                  ofp.OFPPC_NO_FWD | ofp.OFPPC_NO_PACKET_IN),
+            advertise=(ofp.OFPPF_10MB_HD | ofp.OFPPF_100MB_FD |
+                       ofp.OFPPF_1GB_FD | ofp.OFPPF_COPPER |
+                       ofp.OFPPF_AUTONEG | ofp.OFPPF_PAUSE |
+                       ofp.OFPPF_PAUSE_ASYM))
+        datapath.send_msg(req)
+```
+
 
 ### Read State Messages
 
@@ -593,6 +698,32 @@ class OFPDescStatsRequest(OFPStatsRequest):
 
 For more details, see section of A.3.5.1 of the OpenFlow spec.
 
+Example:
+```python
+    def send_desc_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPDescStatsRequest(datapath)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_DESC:
+            self.show_desc_stats(msg.body)
+
+    def show_desc_stats(self, body):
+        self.logger.debug('DescStats: mfr_desc=%s hw_desc=%s sw_desc=%s '
+                          'serial_num=%s dp_desc=%s' %
+                          (body.mfr_desc, body.hw_desc, body.sw_desc,
+                           body.serial_num, body.dp_desc))
+```
+
 
 #### Individual Flow Statistics
 
@@ -667,6 +798,47 @@ class OFPFlowStatsRequest(OFPStatsRequest):
 
 For more details, see section of A.3.5.2 of the OpenFlow spec.
 
+Example:
+```python
+    def send_flow_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPFlowStatsRequest(
+            datapath=datapath, table_id=ofp.OFPTT_ALL,
+            out_port=ofp.OFPP_ANY, out_group=ofp.OFPG_ANY,
+            cookie=0, cookie_mask=0,
+            match=ofp_parser.OFPMatch())
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_FLOW:
+            self.show_flow_stats(msg.body)
+
+    def show_flow_stats(self, body):
+        flows = []
+        for stat in body:
+            flows.append('length=%d table_id=%s '
+                         'duration_sec=%d duration_nsec=%d '
+                         'priority=%d '
+                         'idle_timeout=%d hard_timeout=%d '
+                         'cookie=%d packet_count=%d byte_count=%d '
+                         'match=%s instructions=%s' %
+                         (stat.length, stat.table_id,
+                          stat.duration_sec, stat.duration_nsec,
+                          stat.priority,
+                          stat.idle_timeout, stat.hard_timeout,
+                          stat.cookie, stat.packet_count, stat.byte_count,
+                          stat.match, stat.instructions))
+        self.logger.debug('FlowStats: %s', flows)
+```
+
 
 #### Aggregate Flow Statistics
 
@@ -699,11 +871,6 @@ class OFPAggregateStatsRequest(OFPStatsRequest):
 </tr>
 
 <tr>
-<td>match</td>
-<td>Instance of <code>OFPMatch</code></td>
-</tr>
-
-<tr>
 <td>table_id</td>
 <td>ID of table to read</td>
 </tr>
@@ -727,6 +894,11 @@ class OFPAggregateStatsRequest(OFPStatsRequest):
 <td>cookie_mask</td>
 <td>Mask used to restrict the cookie bits that must match</td>
 </tr>
+
+<tr>
+<td>match</td>
+<td>Instance of <code>OFPMatch</code></td>
+</tr>
 </table>
 
 **OFPStatsReply**
@@ -742,6 +914,35 @@ class OFPAggregateStatsRequest(OFPStatsRequest):
 
 For more details, see section of A.3.5.3 of the OpenFlow spec.
 
+Example:
+```python
+    def send_aggregate_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPAggregateStatsRequest(
+            datapath=datapath, table_id=ofp.OFPTT_ALL,
+            out_port=ofp.OFPP_ANY, out_group=ofp.OFPG_ANY,
+            cookie=0, cookie_mask=0,
+            match=ofp_parser.OFPMatch())
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_AGGREGATE:
+            self.show_aggregate_stats(msg.body)
+
+    def show_aggregate_stats(self, body):
+        self.logger.debug('AggregateStats: '
+                          'packet_count=%d byte_count=%d flow_count=%d' %
+                           (body.packet_count, body.byte_count,
+                            body.flow_count))
+```
 
 #### Table Statistics
 
@@ -778,6 +979,34 @@ class OFPTableStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.4 of the OpenFlow spec.
+
+Example:
+```python
+    def send_table_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPTableStatsRequest(datapath)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_TABLE:
+            self.show_table_stats(msg.body)
+
+    def show_table_stats(self, body):
+        tables = []
+        for stat in body:
+            tables.append('table_id=%d name=%s matched_count=%d' %
+                          (stat.table_id, stat.name.rstrip('\0'),
+                           stat.matched_count))
+        self.logger.debug('TableStats: %s', tables)
+```
 
 
 #### Port Statistics
@@ -822,6 +1051,45 @@ class OFPPortStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.5 of the OpenFlow spec.
+
+Example:
+```python
+    def send_port_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPPortStatsRequest(datapath, ofp.OFPP_ANY)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_PORT:
+            self.show_port_stats(msg.body)
+
+    def show_port_stats(self, body):
+        ports = []
+        for stat in body:
+            ports.append('port_no=%d '
+                         'rx_packets=%d tx_packets=%d '
+                         'rx_bytes=%d tx_bytes=%d '
+                         'rx_dropped=%d tx_dropped=%d '
+                         'rx_errors=%d tx_errors=%d '
+                         'rx_frame_err=%d rx_over_err=%d rx_crc_err=%d '
+                         'collisions=%d' %
+                         (stat.port_no,
+                          stat.rx_packets, stat.tx_packets,
+                          stat.rx_bytes, stat.tx_bytes,
+                          stat.rx_dropped, stat.tx_dropped,
+                          stat.rx_errors, stat.tx_errors,
+                          stat.rx_frame_err, stat.rx_over_err, stat.rx_crc_err,
+                          stat.collisions))
+        self.logger.debug('PortStats: %s', ports)
+```
 
 
 #### Queue Statistics
@@ -873,6 +1141,36 @@ class OFPQueueStatsRequest(OFPStatsRequest):
 
 For more details, see section of A.3.5.6 of the OpenFlow spec.
 
+Example:
+```python
+    def send_queue_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPQueueStatsRequest(datapath, ofp.OFPP_ANY,
+                                              ofp.OFPQ_ALL)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_QUEUE:
+            self.show_queue_stats(msg.body)
+
+    def show_queue_stats(self, body):
+        queues = []
+        for stat in body:
+            queues.append('port_no=%d queue_id=%d '
+                          'tx_bytes=%d tx_packets=%d tx_errors=%d' %
+                          (stat.port_no, stat.queue_id,
+                           stat.tx_bytes, stat.tx_packets, stat.tx_errors))
+        self.logger.debug('QueueStats: %s', queues)
+```
+
 
 #### Group Statistics
 
@@ -918,6 +1216,37 @@ class OFPGroupStatsRequest(OFPStatsRequest):
 
 For more details, see section of A.3.5.7 of the OpenFlow spec.
 
+Example:
+```python
+    def send_group_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPGroupStatsRequest(datapath, ofp.OFPG_ALL)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_GROUP:
+            self.show_group_stats(msg.body)
+
+    def show_group_stats(self, body):
+        groups = []
+        for stat in body:
+            groups.append('length=%d group_id=%d '
+                          'ref_count=%d packet_count=%d byte_count=%d '
+                          'bucket_stats=%s' %
+                          (stat.length, stat.group_id,
+                           stat.ref_count, stat.packet_count, stat.byte_count,
+                           stat.bucket_stats))
+        self.logger.debug('GroupStats: %s', groups)
+```
+
 
 #### Group Description Statistics
 
@@ -955,6 +1284,36 @@ class OFPGroupDescStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.8 of the OpenFlow spec.
+
+Example:
+```python
+    def send_group_desc_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPGroupDescStatsRequest(datapath)
+        datapath.send_msg(req)
+
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_GROUP_DESC:
+            self.show_group_desc_stats(msg.body)
+
+    def show_group_desc_stats(self, body):
+        descs = []
+        for stat in body:
+            descs.append('length=%d type=%d group_id=%d '
+                         'bucket_stats=%s' %
+                         (stat.length, stat.type, stat.group_id,
+                          stat.bucket_stats))
+        self.logger.debug('GroupDescStats: %s', groups)
+```
 
 
 #### Group Features Statistics
@@ -994,6 +1353,33 @@ class OFPGroupFeaturesStatsRequest(OFPStatsRequest):
 </table>
 
 For more details, see section of A.3.5.9 of the OpenFlow spec.
+
+Example:
+```python
+    def send_group_features_stats_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPGroupFeaturesStatsRequest(datapath)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPStatsReply, MAIN_DISPATCHER)
+    def stats_reply_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        self.logger.debug('OFPStatsReply received:')
+        if msg.type == ofp.OFPST_GROUP_FEATURES:
+            self.show_group_features_stats(msg.body)
+
+    def show_group_features_stats(self, body):
+        self.logger.debug('GroupFeaturesStats: '
+                          'types=%d capabilities=0x%08x max_groups=%s '
+                          'actions=%s',
+                          body.types, body.capabilities, body.max_groups,
+                          body.actions)
+```
 
 
 ### Queue Configuration Messages
@@ -1040,14 +1426,15 @@ class OFPQueueGetConfigRequest(MsgBase):
 </tr>
 </table>
 
-For more details, see section of A.3.4 of the OpenFlow spec.
+For more details, see section of A.3.6 of the OpenFlow spec.
 
 Example:
 ```python
-    def send_queue_get_config_request(self, datapath, port):
+    def send_queue_get_config_request(self, datapath):
+        ofp = datapath.ofproto
         ofp_parser = datapath.ofproto_parser
 
-        req = ofp_parser.OFPQueueGetConfigRequest(datapath, port.port_no)    
+        req = ofp_parser.OFPQueueGetConfigRequest(datapath, ofp.OFPP_ANY)    
         datapath.send_msg(req)
 
     @set_ev_cls(ofp_event.EventOFPQueueGetConfigReply, MAIN_DISPATCHER)
@@ -1059,7 +1446,7 @@ Example:
 ```
 
 
-### Send Packet Message
+### Packet-Out Message
 
 The controller uses OFPPacketOut to send a packet out through the switch.
 
@@ -1093,7 +1480,7 @@ class OFPPacketOut(MsgBase):
 
 <tr>
 <td>in_port</td>
-<td>Packet's input port or <code>OFPP_CONTROLLER</code></td>
+<td>Packet&apos;s input port or <code>OFPP_CONTROLLER</code></td>
 </tr>
 
 <tr>
@@ -1106,6 +1493,32 @@ class OFPPacketOut(MsgBase):
 <td>Packet data</td>
 </tr>
 </table>
+
+For more details, see section of A.3.7 of the OpenFlow spec.
+
+Example:
+```python
+    @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+    def packet_in_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp_parser = dp.ofproto_parser
+
+        in_port = 0
+        for f in msg.match.fields:
+            if isinstance(f, ofp_parser.MTInPort):
+                in_port = f.value
+        self.send_packet_out(dp, msg.buffer_id, in_port)
+
+    def send_packet_out(self, datapath, buffer_id, in_port):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        actions = [ofp_parser.OFPActionOutput(ofp.OFPP_FLOOD, 0)]
+        req = ofp_parser.OFPPacketOut(datapath=datapath, buffer_id=buffer_id,
+                                      in_port=in_port, actions=actions)
+        datapath.send_msg(req)
+```
 
 
 ### Barrier Message
@@ -1135,6 +1548,22 @@ class OFPBarrierRequest(MsgBase):
 **OFPBarrierReply**
 
 This class has no special attribute.
+
+Example:
+```python
+    def send_barrier_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPBarrierRequest(datapath)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPBarrierReply, MAIN_DISPATCHER)
+    def barrier_reply_handler(self, ev):
+        self.logger.debug('OFPBarrierReply received')
+```
+
+For more details, see section of A.3.8 of the OpenFlow spec.
 
 Example:
 ```python
@@ -1197,6 +1626,22 @@ OFPCR_ROLE_SLAVE
 
 This class has no special attribute.
 
+For more details, see section of A.3.9 of the OpenFlow spec.
+
+Example:
+```python
+    def send_role_request(self, datapath):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPRoleRequest(datapath, ofp.OFPCR_ROLE_EQUAL, 0)
+        datapath.send_msg(req)
+
+    @set_ev_cls(ofp_event.EventOFPRoleReply, MAIN_DISPATCHER)
+    def role_reply_handler(self, ev):
+        self.logger.debug('OFPRoleReply received')
+```
+
 
 
 ## Asynchronous Messages
@@ -1254,6 +1699,34 @@ OFPR_INVALID_TTL
 </table>
 
 For more details, see section of A.4.1 of the OpenFlow spec.
+
+Example:
+```python
+    @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+    def packet_in_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        if msg.reason == ofp.OFPR_NO_MATCH:
+            reason = 'NO MATCH'
+        elif msg.reason == ofp.OFPR_ACTION:
+            reason = 'ACTION'
+        elif msg.reason == ofp.OFPR_INVALID_TTL:
+            reason = 'INVALID TTL'
+        else:
+            reason = 'unknown'
+
+        field = []
+        for f in msg.match.fields:
+            field.append('%s: value=%s' % (f.__class__.__name__, f.value))
+
+        self.logger.debug('OFPPacketIn received: '
+                          'buffer_id=%x len=%d reason=%s table_id=%d '
+                          'match.fields=%s data=%s',
+                          msg.buffer_id, msg.total_len, reason, msg.table_id,
+                          field, utils.hex_array(msg.data))
+```
 
 
 ### Flow Removed Message
@@ -1333,6 +1806,39 @@ OFPRR_GROUP_DELETE <br>
 
 For more details, see section of A.4.2 of the OpenFlow spec.
 
+Example:
+```python
+    @set_ev_cls(ofp_event.EventOFPFlowRemoved, MAIN_DISPATCHER)
+    def flow_removed_handler(self, ev):
+        msg = ev.msg
+        dp = msg.datapath
+        ofp = dp.ofproto
+
+        if msg.reason == ofp.OFPRR_IDLE_TIMEOUT:
+            reason = 'IDLE TIMEOUT'
+        elif msg.reason == ofp.OFPRR_HARD_TIMEOUT:
+            reason = 'HARD TIMEOUT'
+        elif msg.reason == ofp.OFPRR_DELETE:
+            reason = 'DELETE'
+        elif msg.reason == ofp.OFPRR_GROUP_DELETE:
+            reason = 'GROUP DELETE'
+        else:
+            reason = 'unknown'
+
+        field = []
+        for f in msg.match.fields:
+            field.append('%s: value=%s' % (f.__class__.__name__, f.value))
+
+        self.logger.debug('OFPFlowRemoved received: '
+                          'cookie=%d priority=%d reason=%s table_id=%d '
+                          'duration_sec=%d duration_nsec=%d '
+                          'idle_timeout=%d hard_timeout=%d '
+                          'packet_count=%d byte_count=%d match.fields=%s',
+                          msg.cookie, msg.priority, reason, msg.table_id,
+                          msg.duration_sec, msg.duration_nsec,
+                          msg.idle_timeout, msg.hard_timeout,
+                          msg.packet_count, msg.byte_count, field)
+```
 
 ### Port Status Message
 
@@ -1371,17 +1877,16 @@ Example:
         ofp = dp.ofproto
 
         if msg.reason == ofp.OFPPR_ADD:
-            self.logger.debug('OFPPortStatus received: port add: %s',
-                              msg.desc)
+            reason = 'ADD'
         elif msg.reason == ofp.OFPPR_DELETE:
-            self.logger.debug('OFPPortStatus received: port delete: %s',
-                              msg.desc)
+            reason = 'DELETE'
         elif msg.reason == ofp.OFPPR_MODIFY:
-            self.logger.debug('OFPPortStatus received: port modify: %s',
-                              msg.desc)
+            reason = 'MODIFY'
         else:
-            self.logger.debug('OFPPortStatus received: unknown reason: %s',
-                              msg.desc)
+            reason = 'unknown'
+
+        self.logger.debug('OFPPortStatus received: reason=%s desc=%s',
+                          reason, msg.desc)
 ```
 
 
@@ -1618,10 +2123,14 @@ OFPHello message is handled by Ryu framework, so Ryu application does not need t
 
 This class has no special attribute.
 
+For more details, see section of A.5.1 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPHello, HANDSHAKE_DISPATCHER)
     def hello_handler(self, ev):
+        msg = ev.msg
+
         self.logger.debug('OFPHello received: OF version=0x%02x', msg.version)
 ```
 
@@ -1643,15 +2152,26 @@ need to process it typically.
 </tr>
 </table>
 
+For more details, see section of A.5.2 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPEchoRequest,
                 [HANDSHAKE_DISPATCHER, CONFIG_DISPATCHER, MAIN_DISPATCHER])
     def echo_request_handler(self, ev):
         msg = ev.msg
-        
+        dp = msg.datapath
+
         self.logger.debug('OFPEchoRequest received: data=%s',
                           utils.hex_array(msg.data))
+
+    def send_echo_request(self, datapath, data):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        req = ofp_parser.OFPEchoRequest(datapath)
+        req.data = data
+        datapath.send_msg(req)
 ```
 
 
@@ -1670,6 +2190,8 @@ When OFPEchoRequest is received, you must return OFPEchoReply.
 </tr>
 </table>
 
+For more details, see section of A.5.3 of the OpenFlow spec.
+
 Example:
 ```python
     @set_ev_cls(ofp_event.EventOFPEchoReply,
@@ -1679,6 +2201,14 @@ Example:
 
         self.logger.debug('OFPEchoReply received: data=%s',
                           utils.hex_array(msg.data))
+
+    def send_echo_reply(self, datapath, data):
+        ofp = datapath.ofproto
+        ofp_parser = datapath.ofproto_parser
+
+        reply = ofp_parser.OFPEchoReply(datapath)
+        reply.data = data
+        datapath.send_msg(reply)
 ```
 
 
@@ -1701,6 +2231,7 @@ This is an experimenter extension message.
 </tr>
 </table>
 
+For more details, see section of A.5.4 of the OpenFlow spec.
 
 
 ## OpenFlow Matchs
@@ -1970,8 +2501,19 @@ class OFPMatch(object):
 </tr>
 </table>
 
-For more details, see section of A.2.3.7 of the OpenFlow spec.
+For more details, see section of A.2.3 of the OpenFlow spec.
 
+Example:
+```python
+# Ethernet broadcat frame
+match = ofp_parser.OFPMatch()
+match.set_dl_dst(ryu.lib.mac.haddr_to_bin('ff:ff:ff:ff:ff:ff'))
+
+# From port1 and source MAC address is '00:00:00:00:00:01'
+match = ofp_parser.OFPMatch()
+match.set_in_port(1)
+match.set_dl_src(ryu.lib.mac.haddr_to_bin('00:00:00:00:00:01'))
+```
 
 
 ## OpenFlow Instructions and Actions
