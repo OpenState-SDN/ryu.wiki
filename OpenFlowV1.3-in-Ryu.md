@@ -1,7 +1,5 @@
 # OpenFlow V1.3 messages
 
-***Work in progress***
-
 ## Controller-to-Switch Messages
 
 Ryu application can send these messages to the switch.
