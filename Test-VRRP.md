@@ -19,6 +19,7 @@ Please refer to it.
 
 The following command lines set up necessary bridges and interfaces.
 And then run RYU-VRRP:
+
     # ip netns add gateway1
     # ip netns add gateway2
 
