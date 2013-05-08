@@ -1,7 +1,5 @@
 # OpenFlow in Ryu
 
-***Work in progress***
-
 The communication processing and a handling of the foundational OpenFlow
 protocol, e.g. hello, echo, is implemented in Ryu framework. A user Ryu
 application can implement a handling of necessary OpenFlow event.
