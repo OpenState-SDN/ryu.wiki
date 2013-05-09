@@ -4,6 +4,7 @@ Welcome to the ryu wiki!
 * [API](https://github.com/osrg/ryu/wiki/API)
 * [Components](https://github.com/osrg/ryu/wiki/Components)
 * [OpenFlow in Ryu](https://github.com/osrg/ryu/wiki/OpenFlow-in-Ryu)
+* [Third-Party Tools, Etc.](https://github.com/osrg/ryu/wiki/Third-Party-Tools,-Etc.)
 * [OpenStack](https://github.com/osrg/ryu/wiki/OpenStack)
 * [OpenFlow tutorial](https://github.com/osrg/ryu/wiki/OpenFlow_Tutorial)
 * [Tests](https://github.com/osrg/ryu/wiki/Tests)
