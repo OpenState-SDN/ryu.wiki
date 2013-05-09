@@ -94,7 +94,7 @@ $ curl http://localhost:8080/firewall/rules/all
 
 <tr>
 <td>in_port</td>
-<td>input port to match with the rule</td>
+<td>Input port to match with the rule</td>
 </tr>
 
 <tr>
@@ -176,7 +176,7 @@ $ curl http://localhost:8080/firewall/rules/all
 
 <tr>
 <td>rule_id</td>
-<td>ID of the rule</td>
+<td>ID of the rule to be deleted</td>
 </tr>
 
 </table>
