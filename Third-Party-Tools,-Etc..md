@@ -15,7 +15,7 @@ $ PYTHONPATH=. ./bin/ryu-manager --verbose --wsapi-host=<HOST> --wsapi-port=<POR
 ```
 When wsapi-host / wsapi-port option is omitted, the REST API listen to "localhost:8080".
 
-You can set up the firewall by following REST API.
+You can control the firewall by following REST API.
 
 ### REST API
 
