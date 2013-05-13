@@ -34,7 +34,7 @@ to avoid deadlock.
 It's assumed that the number of in-flight synchronous requests from
 a Ryu application is at most 1.
 
-While threads and queues is currently implemented with gevent/greenlet,
+While threads and queues is currently implemented with eventlet/greenlet,
 a direct use of them in a Ryu application is strongly discouraged.
 
 ### Contexts

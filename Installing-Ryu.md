@@ -11,7 +11,7 @@
 Ryu requires the following software to run.
 
   * python 2.6+
-  * python-gevent
+  * python-eventlet
   * python-routes
   * python-webob
   * python-paramiko

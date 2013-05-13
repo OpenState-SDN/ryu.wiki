@@ -34,7 +34,7 @@ the followings would help.
 ## Prerequisites
 You will need the following installed in your environment that runs Ryu
 
-  * python-gevent>=0.13
+  * python-eventlet
   * python-routes
   * python-webob
   * python-paramiko
@@ -57,7 +57,7 @@ update apt soruces:
 
 install prereqs:
 
-    time sudo apt-get install python-gevent python-routes python-webob python-paramiko
+    time sudo apt-get install python-eventlet python-routes python-webob python-paramiko
 
 ## Getting Started
 ### running mininet
