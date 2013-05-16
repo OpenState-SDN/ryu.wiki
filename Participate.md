@@ -29,7 +29,7 @@ Of course, you are encouraged to add unit tests when you add new features
   avoided.
 
 - standard library + widely used library Basically widely used == OpenStack
-  adopted As usual there are exceptions. gevents. Or python binding library
+  adopted As usual there are exceptions. eventlet. Or python binding library
   for other component.
 
 
