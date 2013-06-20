@@ -44,7 +44,7 @@ Then you copy it to appropriate places:
 
 ## 3. Configure virtual networks
 
-Reload configuration files and start virtual networks.
+Define virtual networks from above xml files and start them.
 
     $ virsh net-define ryu_priv.xml
     Network ryu_priv defined from ryu_priv.xml
