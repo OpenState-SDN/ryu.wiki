@@ -41,14 +41,17 @@ Then you copy it to appropriate places:
 
     $ sudo cp ryuvm3-1.qcow2 /var/lib/libvirt/images/ryu1.qcow2
     $ sudo cp ryuvm3-1.qcow2 /var/lib/libvirt/images/ryu2.qcow2
-    $ sudo cp ryu1.xml ryu2.xml /etc/libvirt/qemu/
-    $ sudo cp ryu_pub.xml ryu_priv.xml /etc/libvirt/qemu/networks/
 
 ## 3. Configure virtual networks
 
 Reload configuration files and start virtual networks.
 
-    $ sudo service libvirt-bin reload
+    $ virsh net-define ryu_priv.xml
+    Network ryu_priv defined from ryu_priv.xml
+    
+    $ virsh net-define ryu_pub.xml
+    Network ryu_pub defined from ryu_pub.xml
+    
     $ virsh net-list --all
     Name                 State      Autostart
     -----------------------------------------
@@ -93,6 +96,9 @@ Add a route to the public network to access a floating IP address.
 
 Run virsh to start an all-in-one node VM.
 
+    $ virsh define ryu1.xml
+    Domain ryu1 defined from ryu1.xml
+    
     $ virsh start ryu1
     Domain ryu1 started
     
@@ -141,6 +147,9 @@ You can add a compute node in the same way as you did for the all-in-one node.
 
 Start a compute node VM.
 
+    $ virsh define ryu2.xml
+    Domain ryu2 defined from ryu2.xml
+    
     $ virsh start ryu2
     Domain ryu2 started
     
