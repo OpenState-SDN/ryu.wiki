@@ -14,7 +14,7 @@ This document describes how to integrate Ryu with snort.
     +-------+   +---------+   +-------+
 
 The above depicts Ryu and snort architecutre. Ryu receives snort alert
-packet via unix domain socket. To monitor packets betwenn HostA and
+packet via unix domain socket. To monitor packets between HostA and
 HostB, installing a flow that mirrors packets to snort.
 
 ### Ryu
