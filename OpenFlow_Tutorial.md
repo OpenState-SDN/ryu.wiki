@@ -179,12 +179,12 @@ favorite editor and edit them. And restart ryu.
 ryu/app/simple_switch.py is a good starting point.
 
 The first step tutorial is here.
-[The First Application](http://osrg.github.com/ryu/doc/writing_ryu_app.html).
+[The First Application](http://ryu.readthedocs.org/en/latest/writing_ryu_app.html).
 
 
 ### packets with ryu packet library
 Ryu also includes packet parser library.
-[Packet library](http://osrg.github.com/ryu/doc/library_packet.html).
+[Packet library](http://ryu.readthedocs.org/en/latest/library_packet.html).
 
 ### Python
 #### Python basics
