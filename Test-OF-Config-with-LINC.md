@@ -68,33 +68,31 @@ Here is the sample sys.config for test_of_config.py to run.
  {linc,
   [
    {of_config, enabled},
-
+   {capable_switch_ports,
+    [
+      {port, 1, [{interface, "linc-port"}]},
+      {port, 2, [{interface, "linc-port2"}]}
+    ]},
+   {capable_switch_queues,
+    [
+    ]},
    {logical_switches,
     [
      {switch, 0,
       [
        {backend, linc_us4},
-
        {controllers,
         [
          {"Switch0-DefaultController", "localhost", 6633, tcp}
         ]},
-
-       {ports,
-        [
-         {port, 1, [{interface, "linc-port"}]},
-         {port, 2, [{interface, "linc-port2"}]}
-        ]},
-
        {queues_status, disabled},
-
-       {queues,
-        [
-        ]}
+       {ports, [
+                {port, 1, {queues, []}},
+                {port, 2, {queues, []}}
+               ]}
       ]}
     ]}
   ]},
-
  {enetconf,
   [
    {capabilities, [{base, {1, 1}},
@@ -108,7 +106,6 @@ Here is the sample sys.config for test_of_config.py to run.
      {"linc", "linc"}
     ]}
   ]},
-
  {lager,
   [
    {handlers,
@@ -121,7 +118,6 @@ Here is the sample sys.config for test_of_config.py to run.
       ]}
     ]}
   ]},
-
  {sasl,
   [
    {sasl_error_logger, {file, "log/sasl-error.log"}},
@@ -129,7 +125,12 @@ Here is the sample sys.config for test_of_config.py to run.
    {error_logger_mf_dir, "log/sasl"},      % Log directory
    {error_logger_mf_maxbytes, 10485760},   % 10 MB max file size
    {error_logger_mf_maxfiles, 5}           % 5 files max
+  ]},
+ {sync,
+  [
+   {excluded_modules, [procket]}
   ]}
+ 
 ].
 ```
 
