@@ -88,7 +88,7 @@ So update the repository:
 ### running Ryu
 Then run the ryu as follows.
 
-    PYTHONPATH=. ./bin/ryu-manager ryu/app/simple_switch.py
+    PYTHONPATH=. ./cmd/ryu/manager ryu/app/simple_switch.py
 
 This example runs simple_siwtch ryu application. If you have your own
 ryu application, replace ryu/app/simple_switch.py with yours.
@@ -96,7 +96,7 @@ By adding --verbose option, you can observe more logs from Ryu.
 NOTE: The output is an example. As Ryu develops, the details of output might
 be slightly different from yours.:
 
-    PYTHONPATH=. ./bin/ryu-manager --verbose ryu/app/simple_switch.py
+    PYTHONPATH=. ./cmd/ryu/manager --verbose ryu/app/simple_switch.py
     loading app ryu/app/simple_switch.py
     loading app ryu.controller.ofp_handler
     instantiating app ryu.controller.ofp_handler

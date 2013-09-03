@@ -161,12 +161,12 @@ Run test_of_config app:
 	
 If you don't install ryu and are working in the git repo directly:
 
-    # PYTHONPATH=. ./bin/ryu-manager --verbose ryu/tests/integrated/test_of_config.py
+    # PYTHONPATH=. ./ryu/cmd/manager --verbose ryu/tests/integrated/test_of_config.py
 	
 Here is the sample output
 
 ```
-$ PYTHONPATH=. ./bin/ryu-manager --verbose ryu/tests/integrated/test_of_config.py
+$ PYTHONPATH=. ./ryu/cmd/manager --verbose ryu/tests/integrated/test_of_config.py
 loading app ryu/tests/integrated/test_of_config.py
 loading app ryu.controller.ofp_handler
 instantiating app ryu/tests/integrated/test_of_config.py of OFConfigClient
