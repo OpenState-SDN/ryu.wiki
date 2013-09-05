@@ -11,7 +11,7 @@ This firewall works as a packet filter for incoming traffic into the switch.
 Firewall App can start by the following command.
 
 ```shell
-$ PYTHONPATH=. ./ryu/cmd/manager --verbose --wsapi-host=<HOST> --wsapi-port=<PORT> ryu/app/rest_firewall.py
+$ PYTHONPATH=. ./bin/ryu-manager --verbose --wsapi-host=<HOST> --wsapi-port=<PORT> ryu/app/rest_firewall.py
 ```
 When wsapi-host / wsapi-port option is omitted, the REST API listen to "localhost:8080".
 

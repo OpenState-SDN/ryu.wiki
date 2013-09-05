@@ -4,7 +4,7 @@
 
     git clone git://github.com/osrg/ryu.git
     cd ryu
-    PYTHONPATH=. ./ryu/cmd/manager ryu/app/simple_switch.py
+    PYTHONPATH=. ./bin/ryu-manager ryu/app/simple_switch.py
 
 ## Requirements
 
