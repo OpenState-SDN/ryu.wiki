@@ -1,8 +1,8 @@
 ====================================
-Instructions for construction of Openstack grizzly environment with Ryu using devstack
+Instructions for construction of Openstack havana environment with Ryu using devstack
 ====================================
 
-This document explains how to construct OpenStack grizzly environment with Ryu using devstack.
+This document explains how to construct OpenStack havana environment with Ryu using devstack.
 
 ## 1. System structure
 
