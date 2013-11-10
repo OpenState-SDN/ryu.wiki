@@ -3,11 +3,8 @@ This page describes how to configure Quantum Ryu plugin with opentack.
 If you are not familiar with opentsack installation, please refer to
 openstack documentation
 
-* [OpenStack Documentation](http://docs.openstack.org/)
-* [Openstack Administration Guide](http://docs.openstack.org/run/)
-* [OpenStack Network Administration Guide](http://docs.openstack.org/trunk/openstack-network/admin/content/index.html).
-
-TODO: update links once the Grizzly branch is created.
+* [OpenStack Documentation](http://docs.openstack.org/grizzly/)
+* [OpenStack Network Administration Guide](http://docs.openstack.org/grizzly/openstack-network/admin/content/index.html).
 
 ## Configuration for OpenStack Grizzly
 
