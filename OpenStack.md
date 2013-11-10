@@ -1,6 +1,8 @@
 # Using Ryu Network Operating System with OpenStack as Network controller!
 
 ## Configurations of OpenStack with Ryu
+* Havana
+[Configurations of Openstack Havana with Ryu](https://github.com/osrg/ryu/wiki/configuration_openstack_havana_with_ryu)
 * Grizzly
 [Configurations of Openstack Grizzly with Ryu](https://github.com/osrg/ryu/wiki/configuration_openstack_grizzly_with_ryu)
 
@@ -11,6 +13,8 @@
 
 
 ## How to setup devstack with Ryu
+* Havana
+[Setup instructions for Ryu and OpenStack Havana using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Havana-environment-HOWTO)
 * Grizzly
 [Setup instructions for Ryu and OpenStack Grizzly using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Grizzly-environment-HOWTO)
 * Folsom
