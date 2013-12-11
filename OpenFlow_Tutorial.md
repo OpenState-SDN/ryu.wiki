@@ -9,7 +9,7 @@ except VM image.
 
 The VM in ovf format can be found here.
 
-* [Virtual Machine Image(zipped OVF format, 64-bit, Mininet 2.0)](http://people.valinux.co.jp/~yamahata/ryu/openflow-tutorial/OpenFlow_Tutorial_Ryu-ovf.zip).
+* [Virtual Machine Image(zipped OVF format, 64-bit, Mininet 2.0)](http://sourceforge.net/projects/ryu/files/vmimages/OpenFlowTutorial/).
 This can be import into virtualbox, VMWare or other popular virtualization
 programs.
 
