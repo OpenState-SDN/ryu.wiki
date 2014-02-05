@@ -21,6 +21,11 @@
 [Setup instructions for Ryu and OpenStack Folsom using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO)
 
 
+## Configurations of OpenStack with ML2 mechanism driver for Ryu
+* Havana
+[Configurations of Openstack Havana with ML2 mechanism driver for Ryu](https://github.com/osrg/ryu/wiki/Configurations-of-Openstack-Havana-with-ML2)
+
+
 ## Pre-setup VM image for easy try
 There are presetup VM image so that it can be easily tried.
 Those VM image files enable you to easily set up multi-node OpenStack environment with Ryu in your desktop machine.
