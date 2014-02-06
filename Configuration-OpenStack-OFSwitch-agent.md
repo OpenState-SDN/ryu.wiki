@@ -11,7 +11,8 @@ OpenStack documentation.
     Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofswitch
     Q_AGENT=ofswitch
 
-For example use a VLAN network on one node.
+For example, the following localrc snippet makes devstack
+configure a VLAN network.
 
     Q_PLUGIN=ml2
     ENABLE_TENANT_VLANS=True
