@@ -1,9 +1,27 @@
-# How to setup Openstack with OFSwitch agent (without devstack)
 
 This page describes how to configure OFSwitch agent, which uses Ryu
-as OpenFlow library, with opentack.
+as OpenFlow library, with OpenStack.
 If you are not familiar with OpenStack installation, please refer to
 OpenStack documentation.
+
+# Setup with devstack
+
+### localrc
+
+    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofswitch
+    Q_AGENT=ofswitch
+
+For example use a VLAN network on one node.
+
+    Q_PLUGIN=ml2
+    ENABLE_TENANT_VLANS=True
+    ML2_VLAN_RANGES=physnet1:100:199
+    PHYSICAL_NETWORK=physnet1
+    OVS_PHYSICAL_BRIDGE=br-eth0
+    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofswitch
+    Q_AGENT=ofswitch
+
+# Setup without devstack
 
 ## Network Node
 ### /etc/neutron/plugin/ml2/ml2_conf.ini
@@ -77,20 +95,3 @@ For example:
     Compiled Sep 23 2013 14:53:13
     OpenFlow versions 0x1:0x4
     $
-
-# How to setup with devstack
-
-### localrc
-
-    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofswitch
-    Q_AGENT=ofswitch
-
-For example use a VLAN network on one node.
-
-    Q_PLUGIN=ml2
-    ENABLE_TENANT_VLANS=True
-    ML2_VLAN_RANGES=physnet1:100:199
-    PHYSICAL_NETWORK=physnet1
-    OVS_PHYSICAL_BRIDGE=br-eth0
-    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofswitch
-    Q_AGENT=ofswitch
