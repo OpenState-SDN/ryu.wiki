@@ -1,4 +1,4 @@
-# How to setup Openstack with OFSwitch agent
+# How to setup Openstack with OFSwitch agent (without devstack)
 
 This page describes how to configure OFSwitch agent, which uses Ryu
 as OpenFlow library, with opentack.
@@ -78,7 +78,7 @@ For example:
     OpenFlow versions 0x1:0x4
     $
 
-# Configurations of devstack
+# How to setup with devstack
 
 ### localrc
 
