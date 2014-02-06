@@ -21,9 +21,9 @@
 [Setup instructions for Ryu and OpenStack Folsom using Devstack](https://github.com/osrg/ryu/wiki/RYU-Openstack-Folsom-environment-HOWTO) [(Japanese version)](https://github.com/osrg/ryu/wiki/RYU-OpenStack-Folsom-environment-Japanese-HOWTO)
 
 
-## Configurations of OpenStack with ML2 mechanism driver for Ryu
+## Configuration OpenStack OFSwitch agent
 * Havana
-[Configurations of Openstack Havana with ML2 mechanism driver for Ryu](https://github.com/osrg/ryu/wiki/Configurations-of-Openstack-Havana-with-ML2)
+[Configurations of Openstack Havana with OpenStack OFSwitch agent](https://github.com/osrg/ryu/wiki/Configuration-OpenStack-OFSwitch-agent)
 
 
 ## Pre-setup VM image for easy try
