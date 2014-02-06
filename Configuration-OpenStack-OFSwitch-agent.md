@@ -78,7 +78,7 @@ For example:
 
 # Configurations of devstack
 
-### localrc:
+### localrc
 
     Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofswitch
     Q_AGENT=ofswitch
