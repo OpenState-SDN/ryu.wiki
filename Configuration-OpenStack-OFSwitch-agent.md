@@ -6,7 +6,7 @@ If you are not familiar with OpenStack installation, please refer to
 OpenStack documentation.
 
 ## Network Node
-### /etc/neutron/plugin/ml2/ml2_conf.ini:
+### /etc/neutron/plugin/ml2/ml2_conf.ini
 Configure the following keys in addition to a [ML2 configuration](https://wiki.openstack.org/wiki/Neutron/ML2).  
 
 Specify ofswitch mechanism driver.
@@ -15,7 +15,7 @@ Specify ofswitch mechanism driver.
     mechanism_drivers = ofswitch
 
 ## Compute Node
-### /etc/neutron/plugin/ml2/ml2_conf.ini:
+### /etc/neutron/plugin/ml2/ml2_conf.ini
 
 Configure either GRE or VLAN.
 
@@ -42,7 +42,7 @@ You must create bridges preliminarily.
     # ovs-vsctl add-br br-int
     # ovs-vsctl add-br <physical-net-bridge-name>
 
-And if you want to connect other nodes:
+And if you want to connect other nodes,
 
     # ovs-vsctl add-port <physical-net-bridge-name> <interface>
 
