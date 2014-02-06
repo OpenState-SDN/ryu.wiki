@@ -23,7 +23,7 @@ configure a VLAN network.
 
 # Setup without devstack
 
-## Network Node
+## Neutron Server Node
 ### /etc/neutron/plugin/ml2/ml2_conf.ini
 Configure the following keys in addition to a [ML2 configuration](https://wiki.openstack.org/wiki/Neutron/ML2).  
 
