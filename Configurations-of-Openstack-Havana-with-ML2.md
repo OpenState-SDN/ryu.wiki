@@ -2,7 +2,7 @@
 This page describes how to configure ML2 mechanism driver for Ryu with opentack.  
 If you are not familiar with opentsack installation, please refer to openstack documentation.
 
-## Network Node
+## Neutron Server Node
 ### /etc/neutron/plugin/ml2/ml2_conf.ini:
 Configure the following keys in addition to a [ML2 configuration](https://wiki.openstack.org/wiki/Neutron/ML2).  
 Specify ryu as a mechanism driver.
