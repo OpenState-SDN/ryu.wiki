@@ -17,6 +17,8 @@ Specify ofswitch mechanism driver.
 ## Compute Node
 ### /etc/neutron/plugin/ml2/ml2_conf.ini:
 
+Configure either GRE or VLAN.
+
 #### GRE tunneling
 
     [ofs]
