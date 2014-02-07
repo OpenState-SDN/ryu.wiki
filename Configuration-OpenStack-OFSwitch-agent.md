@@ -84,7 +84,7 @@ For example use a VLAN network on an one node.
 ### Start the agent
 
     $ cd /opt/stack/neutron
-    $ python /opt/stack/ryu/bin/neutron_ofs_agent --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini
+    $ python /opt/stack/ryu/bin/neutron-ofswitch-agent --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini
 
 NOTE: The OpenFlow Switch agent requires OpenFlow 1.3
 Please check if your installation of OpenvSwich supports OpenFlow 1.3.
