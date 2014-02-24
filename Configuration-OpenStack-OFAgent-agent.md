@@ -1,4 +1,4 @@
-This page describes how to configure OFSwitch agent, which uses Ryu
+This page describes how to configure OFAgent agent, which uses Ryu
 as OpenFlow library, with OpenStack.
 If you are not familiar with OpenStack installation, please refer to
 OpenStack documentation.
@@ -34,12 +34,16 @@ Specify ofagent mechanism driver.
 
 ## Compute Node
 ### /etc/neutron/plugin/ml2/ml2_conf.ini
+Configure general options.
+
+    [agent]
+    get_datapath_retry_times = 60
 
 Configure either GRE or VLAN.
 
 #### GRE tunneling
 
-    [ofa]
+    [ovs]
     enable_tunneling=True
     local_ip=<physical-net-ip>
     
@@ -52,7 +56,7 @@ You must create a bridge preliminarily.
 
 #### VLAN network
 
-    [ofa]
+    [ovs]
     bridge_mappings = <physical-net-name>:<bridge-name>
 
 You must create bridges preliminarily.
@@ -78,7 +82,7 @@ For example use a VLAN network on an one node.
     [ml2_type_vlan]
     network_vlan_ranges = physnet1:100:199
 
-    [ofa]
+    [ovs]
     bridge_mappings = physnet1:br-eth1
 
 ### Start the agent
