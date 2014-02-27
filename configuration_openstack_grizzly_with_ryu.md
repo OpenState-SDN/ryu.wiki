@@ -64,9 +64,9 @@ devstack will create /etc/ryu/ryu.conf automatically for you.:
     # mac address based isolation
     # app_lists = ryu.app.simple_isolation,ryu.app.rest
     # vlan
-    #app_lists = ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.simple_vlan
+    #app_lists = ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.rest_conf_switch,ryu.app.simple_vlan
     # GRE tunneling
-    app_lists = ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.tunnel_port_updater,ryu.app.gre_tunnel
+    app_lists = ryu.app.quantum_adapter,ryu.app.rest,ryu.app.rest_quantum,ryu.app.rest_tunnel,ryu.app.rest_conf_switch,ryu.app.tunnel_port_updater,ryu.app.gre_tunnel
 
     # wsapi_host = $RYU_API_HOST
     # wsapi_port = $RYU_API_PORT
