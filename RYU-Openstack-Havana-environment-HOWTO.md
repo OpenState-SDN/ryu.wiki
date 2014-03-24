@@ -144,6 +144,7 @@ Configure ``devstack``.
 localrc:
 
     SERVICE_HOST=192.168.0.10
+    HOST_IP=192.168.0.10
     disable_service n-net
     enable_service neutron q-svc q-agt q-l3 q-dhcp q-meta q-lbaas
     enable_service ryu
