@@ -60,7 +60,6 @@ The following addresses are used in each host.
 
 On this document, we built both nodes on each VM using libvirt and KVM.
 We used the host system as the client, and added a route entry for access to a floating-ip.
-::
 
     $ sudo route add -net 192.168.100.0/24 gw 192.168.122.60
 
@@ -181,7 +180,7 @@ Configure ``devstack``.
     $ vi local.conf
 
 If you use the pre-configured version, you should only modify localrc.
-Comment-out *all-in-one node* block, and uncomment *compute node* block.
+Comment-out "all-in-one node" block, and uncomment "compute node" block.
 
 localrc:
 
@@ -233,6 +232,12 @@ localrc:
     NEUTRON_BRANCH=ofagent
 
 Please modify IP addresses (SERVICE_HOST, FLOATING_RANGE, PUBLIC_NETWORK_GATEWAY) if you need.
+
+local.conf:
+
+    [[post-config|/etc/neutron/plugins/ml2/ml2_conf.ini]]
+    [agent]
+    l2_population=True
 
 
 ## 3. Play OFAgent and OpenStack
