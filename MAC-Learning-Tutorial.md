@@ -38,3 +38,28 @@ As you can see from the output the switch is correctly working as supposed:
 
     mininet> xterm s1
 
+## OpenFlow comparison
+
+Now let's compare OpenState-based MAC Learning with OpenFlow. To do this we'll use a more complex topology.
+
+1) Launch simple_switch_13 app in RYU
+
+    $ ryu-manager ryu/ryu/app/simple_switch_13.py
+
+2) Start Mininet with a tree topology with:
+
+    sudo mn --topo tree,4 --mac --switch user --controller remote
+
+3) Ping from h1 to h16, inside Mininet:
+
+    mininet> h1 ping h16
+
+Note how the time to complete the first ping is longer than the followings. This is due to the time needed for the first packet to go to the controller and back:
+
+    PING 10.0.0.16 (10.0.0.16) 56(84) bytes of data.
+    64 bytes from 10.0.0.16: icmp_req=1 ttl=64 time=51.7 ms
+    64 bytes from 10.0.0.16: icmp_req=2 ttl=64 time=1.99 ms
+    64 bytes from 10.0.0.16: icmp_req=3 ttl=64 time=2.60 ms
+    64 bytes from 10.0.0.16: icmp_req=4 ttl=64 time=2.81 ms
+
+4) Restart Mininet with same topology and RYU with OpenState maclearning app. Execute the same test, do you notice any difference?
