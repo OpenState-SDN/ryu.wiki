@@ -38,6 +38,10 @@ As you can see from the output the switch is correctly working as supposed:
 
     mininet> xterm s1
 
+5) Inside s1 terminal:
+
+    # sudo dpctl unix:/tmp/s1 stats-flow
+
 ## OpenFlow comparison
 
 Now let's compare OpenState-based MAC Learning with OpenFlow. To do this we'll use a more complex topology.
