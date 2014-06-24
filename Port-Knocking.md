@@ -7,7 +7,8 @@ Before going further into this tutorial, you have to make sure you've already in
     $ ryu-manager ryu/ryu/app/openstate/portknock.py
 
 The port knock program composes of the following port sequence.
-PORT_LIST = [5123, 6234, 7345, 8456, 2000]
+
+`PORT_LIST = [5123, 6234, 7345, 8456, 2000]`
 
 2) Start Mininet with a single topology with 3 hosts:
 
