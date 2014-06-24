@@ -24,17 +24,17 @@ In h1 CLI go for the following command:
     $  nc -u 10.0.0.2 5123
 
 At this step if you send a text message on the h1 CLI you are not going to receive it at host h2.
-So far everything is going as expected. Continue with rest of the port sequence 6234, 7345,8456 and perform the same test process by sending a text msg like here:
+So far everything is going as expected. Continue with rest of the port sequence _6234, 7345, 8456_ and perform the same test process by sending a text msg like here:
 
-server side:                                  
+server side (h2):                                  
 
     $ nc -u -l -p 6234                         
 
-client side:
+client side (h1):
 
     $ nc -u 10.0.0.2 6234                     
 
 sending any message between client and server is not suppose to receive since there is still no data-plane between h1 and h2.
 
-the last attempting port:2000 should lead to installation of a forwarding rule toward the host h2 and accordingly receiving the data at any side.
+the last attempting port:2000 should lead to the installation of a forwarding rule toward the host h2 and accordingly receiving the data at any side.
 
