@@ -17,21 +17,21 @@ PORT_LIST = [5123, 6234, 7345, 8456, 2000]
 
 In host h2 run the server with the following commands:
 
-nc -u -l -p 5123
+    $  nc -u -l -p 5123
 
 In h1 CLI go for the following command:
 
-nc -u 10.0.0.2 5123
+    $  nc -u 10.0.0.2 5123
 
 At this step if you send a text message on the h1 CLI you are not going to receive it at the server side.
 So far everything is going as expected. Continue with rest of the port sequence and perform the same test process by sending a text msg for the following steps:
 
 server side:                                  client side                               Test msg
-nc -u -l -p 6234                           nc -u 10.0.0.2 6234                         Not receiving
+$ nc -u -l -p 6234                          $ nc -u 10.0.0.2 6234                      Not receiving
 
-nc -u -l -p 7345                           nc -u 10.0.0.2 7345                         Not receiving
+$ nc -u -l -p 7345                          $ nc -u 10.0.0.2 7345                      Not receiving
 
-nc -u -l -p 8456                           nc -u 10.0.0.2 8465                         Not receiving
+$ nc -u -l -p 8456                          $ nc -u 10.0.0.2 8465                      Not receiving
 
 nc -u -l -p 2000                           nc -u 10.0.0.2 2000                          Receiving
 
