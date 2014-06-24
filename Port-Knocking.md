@@ -36,5 +36,8 @@ client side (h1):
 
 sending any message between client and server is not suppose to receive since there is still no data-plane between h1 and h2.
 
-the last attempting port:2000 should lead to the installation of a forwarding rule toward the host h2 and accordingly receiving the data at any side.
+the last attempting port:2000 should lead to the installation of a forwarding rule toward the host h2 and accordingly receiving the data at any side. 
 
+By sending _dpctl_ command to the switch control the installed rules.
+
+    $ sudo dpctl unix:/tmp/s1 stats-flow table=0
