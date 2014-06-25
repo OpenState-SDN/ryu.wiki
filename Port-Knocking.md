@@ -27,9 +27,21 @@ Type something on stdin and then press return. In this case netcat will read fro
 5) Using netcat on h1 send packets to the following ports: 5123, 6234, 7345, 8456 (type something, press return and ctrl-c to exit the process). You can use nc as specified by the following command:
 
     h1#  nc -u 10.0.0.2 5123
-h1#  nc -u 10.0.0.2 5123
-h1#  nc -u 10.0.0.2 5123
+    ...
+    h1#  nc -u 10.0.0.2 6234
+    ...
+    h1#  nc -u 10.0.0.2 7345
+    ...
+    h1#  nc -u 10.0.0.2 8456
+    ...
 
-By sending _dpctl_ command to the switch control the installed rules.
+6) Finally, as we completed the knock sequence port 2000 should be open from h1 to h2.
+
+    h2#  nc -u 10.0.0.2 2000
+    ...
+
+You should see now h2 receiving packets on port 2000.
+
+To debug flow entries:
 
     $ sudo dpctl unix:/tmp/s1 stats-flow table=0
