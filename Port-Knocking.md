@@ -1,43 +1,34 @@
-In this tutorial Port knocking application leveraging OpenState features has been explained step by step.
+In this tutorial we'll show how to realize the Port Knocking application by leveraging OpenState features.
 
 Before going further into this tutorial, you have to make sure you've already installed the OpenState softswitch in Mininet as explained here <http://openstate-sdn.github.io/>. The completeness of this step leads Mininet to use OpenState as its OpenFlow user space switch. 
 
-1) Launch portknock application in Mininet by typing the following command:
+1) Launch portknock controller application in Mininet by typing the following command:
 
     $ ryu-manager ryu/ryu/app/openstate/portknock.py
 
-The port knock program composes of the following port sequence.
+The port knock program composes of the following port sequence, where to actually open the last port 2000 we must first "knock" the previous 4 ports.
 
 `PORT_LIST = [5123, 6234, 7345, 8456, 2000]`
 
-2) Start Mininet with a single topology with 3 hosts:
+2) Start Mininet with a single topology with 2 hosts:
 
-    $ sudo mn --topo single,3 --mac --switch user --controller remote -x
+    $ sudo mn --topo single,2 --mac --switch user --controller remote -x
 
-3) According to the port sequence you may need to use _nc_ which runs netcat tools to create a UDP connection toward the arbitrary server and port.
+3) To actually knock on UDP ports we'll use netcat on h1, while we run tcpdump on h2 to see on which port we do receive packets. Open a terminal on h2 using xterm, the inside the terminal of h2 run the following command:
 
-In host h2 run the server to listen on port 5123 with the following commands:
+    h2#  tcpdump -n
 
-    $  nc -u -l -p 5123
+4) Open a xterm temrinal for h1, and type the following command the following command:
 
-In h1 CLI go for the following command:
+    h1#  nc -u 10.0.0.2 2000
 
-    $  nc -u 10.0.0.2 5123
+Type something on stdin and then press return. In this case netcat will read from stdin and send the message as a UDP packet to the specified port. Type ctrl-c to exit the nc process. As you can see from h2 no packet is received.
 
-At this step if you send a text message on the h1 CLI you are not going to receive it at host h2.
-So far everything is going as expected. Continue with rest of the port sequence _6234, 7345, 8456_ and perform the same test process by sending a text msg like here:
+5) Using netcat on h1 send packets to the following ports: 5123, 6234, 7345, 8456 (type something, press return and ctrl-c to exit the process). You can use nc as specified by the following command:
 
-server side (h2):                                  
-
-    $ nc -u -l -p 6234                         
-
-client side (h1):
-
-    $ nc -u 10.0.0.2 6234                     
-
-sending any message between client and server is not suppose to receive since there is still no data-plane between h1 and h2.
-
-the last attempting port:2000 should lead to the installation of a forwarding rule toward the host h2 and accordingly receiving the data at any side. 
+    h1#  nc -u 10.0.0.2 5123
+h1#  nc -u 10.0.0.2 5123
+h1#  nc -u 10.0.0.2 5123
 
 By sending _dpctl_ command to the switch control the installed rules.
 
