@@ -40,7 +40,7 @@ As you can see from the output the switch is correctly working as supposed:
 
 5) Inside s1 terminal:
 
-    # sudo dpctl unix:/tmp/s1 stats-flow
+    # sudo dpctl -c unix:/tmp/s1 stats-flow
 
 ## OpenFlow comparison
 
