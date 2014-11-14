@@ -42,6 +42,8 @@ As you can see from the output the switch is correctly working as supposed:
 
     # sudo dpctl -c unix:/tmp/s1 stats-flow
 
+Note how the rules installed don't match any MAC address but just the current state of the packet.
+
 ## OpenFlow comparison
 
 Now let's compare OpenState-based MAC Learning with OpenFlow. To do this we'll use a more complex topology.
