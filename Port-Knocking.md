@@ -14,11 +14,12 @@ The port knock program composes of the following port sequence, where to actuall
 
     $ sudo mn --topo single,2 --mac --switch user --controller remote -x
 
-3) To actually knock on UDP ports we'll use netcat on h1, while we run tcpdump on h2 to see on which port we do receive packets. Open a terminal on h2 using xterm, the inside the terminal of h2 run the following command:
+3) To actually knock on UDP ports we'll use netcat on both h1 and h2.
+   On h2's terminal run the following command:
 
-    h2#  tcpdump -n
+    h2#  nc -lu 2000
 
-4) Open a xterm temrinal for h1, and type the following command the following command:
+4) On the h1's terminal type the following command:
 
     h1#  nc -u 10.0.0.2 2000
 
@@ -37,11 +38,18 @@ Type something on stdin and then press return. In this case netcat will read fro
 
 6) Finally, as we completed the knock sequence port 2000 should be open from h1 to h2.
 
-    h2#  nc -u 10.0.0.2 2000
+    h1#  nc -u 10.0.0.2 2000
     ...
 
-You should see now h2 receiving packets on port 2000.
+It is possible to avoid points 5 and 6 by executing the script "test_port_knocking" in h1.
+This script will test an incorrect sequence and then the correct one.
+You have to specify the following command in h1 xterm:
+
+    h1# ~/ryu/ryu/app/openstate/test_port_knocking.sh
+
+7) Type something on stdin and then press return.
+   You should see now h2 receiving packets on port 2000.
 
 To debug flow entries:
 
-    $ sudo dpctl unix:/tmp/s1 stats-flow table=0
+    $ sudo dpctl -c unix:/tmp/s1 stats-flow table=0
