@@ -1,7 +1,5 @@
 Server Load balancing is another interesting use case where states are necessary to ensure consistency in forwarding decisions for packets of a same transport layer flow (identified by TP.src,IP.dst,TCP.src,TCP.dst).
-In current OpenFlow this is handled via group tables and "switch-computed selection algorithm" whose con
-figuration and state management are external to OpenFlow. OpenState can be used to configure and execute
-the logic of forwarding consistency in the switches.
+In current OpenFlow this is handled via group tables and "switch-computed selection algorithm" whose configuration and state management are external to OpenFlow. OpenState can be used to configure and execute the logic of forwarding consistency in the switches.
 In this tutorial we'll show how to realize the Forwarding Consistency application by leveraging OpenState features.
 
 Before going further into this tutorial, you have to make sure you've already installed the OpenState softswitch in Mininet as explained here <http://openstate-sdn.github.io/>. The completeness of this step leads Mininet to use OpenState as its OpenFlow user space switch.
