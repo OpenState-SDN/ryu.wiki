@@ -4,7 +4,8 @@ In this tutorial we'll show how to realize the Forwarding Consistency applicatio
 
 Before going further into this tutorial, you have to make sure you've already installed the OpenState softswitch in Mininet as explained here <http://openstate-sdn.github.io/>. The completeness of this step leads Mininet to use OpenState as its OpenFlow user space switch.
 
-Server Load Balancing distributes the workloads across multiple replicas of the same server.
+Server Load Balancing distributes the workloads across multiple replicas of the same server. The selection of the server is performed by means of a new group entry type that select randomly one of the action buckets of a group entry.
+
 
 ![Server Load Balancing](https://github.com/Tesi-Luca-Davide/ryu/wiki/images/load_bal.png)
 
