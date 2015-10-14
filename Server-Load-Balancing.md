@@ -9,16 +9,6 @@ Server Load Balancing distributes the workloads across multiple replicas of the 
 
 ![Server Load Balancing](https://github.com/Tesi-Luca-Davide/ryu/wiki/images/load_bal.png)
 
-We have two ways to start the scenario:
-
-### Automated Simulation Startup
-
-Type the following command
-
-    $ sudo python ~/ryu/ryu/app/openstate/start_1_to_many.py
-
-Then follow the Step-by-step Simulation Startup from the point 4
-
 ### Step-by-step Simulation Startup
 
 1) Launch server load balancing controller application in Mininet by typing the following command:
@@ -76,3 +66,7 @@ To debug group entries:
 To debug group entries statistics:
 
     $ sudo dpctl -c tcp:127.0.0.1:6634 stats-group
+
+To debug state entries statistics:
+
+    $ sudo dpctl -c tcp:127.0.0.1:6634 stats-state
