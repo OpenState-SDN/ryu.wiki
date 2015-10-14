@@ -43,6 +43,9 @@ As you can see from the output the switch is correctly working as supposed:
     # sudo dpctl -c unix:/tmp/s1 stats-flow
 
 Note how the rules installed don't match any MAC address but just the current state of the packet.
+6) To query the state table, in s1 terminal write:
+
+    # sudo dpctl -c unix:/tmp/s1 stats-state
 
 ## OpenFlow comparison
 
