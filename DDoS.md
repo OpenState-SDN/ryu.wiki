@@ -76,12 +76,16 @@ From the two h1 terminals open some TCP connections towards h2.
     h1# hping3 -S -p 80 -i u5000 -o 28 10.0.0.2
     
 The execution order is extremely important so the suggestion is:
+
 -copy&paste the first command (nc) without pressing ENTER
+
 -copy&paste the second command (hping3) without pressing ENTER
--press ENTER in the nc terminal and rapidly press ENTER in the hping3 terminal
+
+-press ENTER in the nc terminal and then press ENTER in the hping3 terminal
+
 -within 30 seconds keep pressed ENTER in nc terminal
 
-Only 5% of attacking connections are not dropped (as in test 3), while the netcat connection is not interrupted  because it has been established before the attack!
+Only 5% of attacking connections are not dropped (as in test 3), while the netcat connection is not interrupted because it has been established before the attack!
 
 If we wait more than 30 seconds, the netcat connection expires (we have configured a 30 seconds idle timeout) and any message sent (or any ENTER long pressure) in netcat would be considered a new connection and would be dropped because established after the attack. It's possible to notice a new connection in state 1 in the state table!
 
