@@ -1,5 +1,3 @@
-# DOS detection
-
 ### Requirements:
 
 Install OpenState (refer to http://openstate-sdn.org/)

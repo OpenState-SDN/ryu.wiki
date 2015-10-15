@@ -1,5 +1,3 @@
-# Failure Recovery
-
 ### Requirements:
 
 Install OpenState (refer to http://openstate-sdn.org/)
