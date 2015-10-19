@@ -21,7 +21,7 @@ Server Load Balancing distributes the workloads across multiple replicas of the 
 
 3) To actually test the scenario we need to open 6 xterm (3 for h1 and one for h2, h3 and h4)
 
-    mininet> xterm h1 h1 h1 h2 h3 h4
+    mininet> xterm h1 h2 h3 h4
 
 4) Write inside the terminals of h2-h3-h4 the following commands to start the Echo Servers :
     
