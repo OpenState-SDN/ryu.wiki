@@ -27,7 +27,7 @@ In the remaining VM terminals type
 
 From a browser in your host machine open a browser
 
-    http://IP_VM:8080/osfaulttolerance/
+    http://IP_VM:8080/osfaulttolerance
     
 and click [Open Xterm] for host h1.
 In the h1 terminal start a ping to host h6:
